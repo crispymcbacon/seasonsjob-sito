@@ -216,6 +216,21 @@ import HeroEcosystem from './HeroEcosystem.astro';
       background: #fcfcfa url('/images/hero-space.webp') center / 100% 100%
         no-repeat;
     }
+    /* Deep-space vignette: darkens the edges, keeps a clear ellipse behind the copy
+       and fades out at the bottom so the hero still meets the next light section. */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 640px 400px at 50% 47%,
+        transparent 62%,
+        #0b142470 82%,
+        #0b1424d0 100%
+      );
+      mask-image: linear-gradient(to bottom, black 62%, transparent 92%);
+    }
     .hero-stars {
       display: block;
       position: absolute;

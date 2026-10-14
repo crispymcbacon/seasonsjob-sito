@@ -138,6 +138,20 @@ import HeroEcosystem from './HeroEcosystem.astro';
     color: #656c68;
     font-size: 0.8rem;
   }
+  /* Soft haze so orbiting planets fade out behind the label instead of colliding with it. */
+  .hero-explore::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -28px -56px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      #fcfcfa 55%,
+      #fcfcfad0 75%,
+      transparent
+    );
+  }
   .hero-explore > span:first-child {
     width: 1px;
     height: 27px;

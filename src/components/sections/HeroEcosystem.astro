@@ -1,25 +1,33 @@
 ---
 import HeroProduct from './HeroProduct.astro';
+import HeroPlanet from './HeroPlanet.astro';
 // The SVG strokes and moving planets share the same geometry.
 const tracks = [
   'M 227 418 C 147 225 409 35 738 58 C 1066 81 1271 306 1185 492 C 1117 639 774 706 465 610 C 350 570 260 498 227 418 Z',
   'M 284 559 C 107 393 364 114 653 95 C 1010 72 1253 412 1080 572 C 925 720 455 725 284 559 Z',
 ];
 const planets = [
-  { color: '#377ead', radius: 11, track: 0, duration: 58, start: 14 },
-  { color: '#629184', radius: 13, track: 1, duration: 76, start: 72 },
-  { color: '#b97579', radius: 8, track: 0, duration: 58, start: 59 },
-  { color: '#9586b4', radius: 6, track: 1, duration: 76, start: 35 },
+  { color: '#377ead', radius: 24, track: 0, duration: 58, start: 14 },
+  {
+    color: '#629184',
+    radius: 30,
+    track: 1,
+    duration: 76,
+    start: 72,
+    ring: true,
+  },
+  { color: '#b97579', radius: 16, track: 0, duration: 58, start: 59 },
+  { color: '#9586b4', radius: 11, track: 1, duration: 76, start: 35 },
 ];
 const mobileTracks = [
   'M 36 165 C 20 76 111 18 203 28 C 302 38 383 116 366 210 C 348 290 242 316 133 277 C 72 256 39 199 36 165 Z',
   'M 77 217 C 54 128 169 50 267 86 C 340 112 349 226 266 261 C 188 296 100 281 77 217 Z',
 ];
 const mobilePlanets = [
-  { ...planets[0], radius: 9, track: 0, start: 27 },
-  { ...planets[1], radius: 8, track: 0, start: 79 },
-  { ...planets[2], radius: 6, track: 1, start: 15 },
-  { ...planets[3], radius: 6, track: 1, start: 52 },
+  { ...planets[0], radius: 15, track: 0, start: 27 },
+  { ...planets[1], radius: 17, track: 0, start: 79 },
+  { ...planets[2], radius: 10, track: 1, start: 15 },
+  { ...planets[3], radius: 7, track: 1, start: 52 },
 ];
 const paths = [
   {
@@ -39,25 +47,12 @@ const paths = [
 
 <div class="ecosystem">
   <div class="orbit-layer" aria-hidden="true">
-    <svg viewBox="0 0 1440 750" preserveAspectRatio="none" class="orbits">
+    <svg
+      viewBox="0 0 1440 750"
+      preserveAspectRatio="xMidYMid slice"
+      class="orbits"
+    >
       <defs>
-        {planets.map((planet, i) => (
-          <radialGradient id={`hero-planet-${i}`} cx="32%" cy="28%" r="78%">
-            <stop
-              offset="0"
-              stop-color={`color-mix(in srgb, ${planet.color} 72%, #e1e9ed)`}
-            />
-            <stop offset=".42" stop-color={planet.color} />
-            <stop
-              offset=".8"
-              stop-color={`color-mix(in srgb, ${planet.color} 70%, #101a2b)`}
-            />
-            <stop
-              offset="1"
-              stop-color={`color-mix(in srgb, ${planet.color} 45%, #101a2b)`}
-            />
-          </radialGradient>
-        ))}
         <radialGradient id="hero-orbit-mask">
           <stop offset="0.38" stop-color="black" />
           <stop offset="0.77" stop-color="white" />
@@ -92,11 +87,10 @@ const paths = [
       </g>
       <g class="planets">
         {planets.map((planet, i) => (
-          <circle
-            class="planet"
-            r={planet.radius}
-            fill={`url(#hero-planet-${i})`}
-            style={`offset-path:path('${tracks[planet.track]}');--start:${planet.start}%;--duration:${planet.duration}s;--phase:${(-planet.duration * planet.start) / 100}s`}
+          <HeroPlanet
+            id={`hero-planet-${i}`}
+            {...planet}
+            track={tracks[planet.track]}
           />
         ))}
       </g>
@@ -126,21 +120,6 @@ const paths = [
       viewBox="0 0 400 320"
       preserveAspectRatio="xMidYMid meet"
     >
-      <defs>
-        {mobilePlanets.map((planet, i) => (
-          <radialGradient id={`mobile-planet-${i}`} cx="30%" cy="25%" r="80%">
-            <stop
-              offset="0"
-              stop-color={`color-mix(in srgb, ${planet.color} 55%, #edf4ff)`}
-            />
-            <stop offset=".45" stop-color={planet.color} />
-            <stop
-              offset="1"
-              stop-color={`color-mix(in srgb, ${planet.color} 45%, #101a2b)`}
-            />
-          </radialGradient>
-        ))}
-      </defs>
       <g fill="#ecf4ff">
         {Array.from({ length: 64 }, (_, i) => (
           <circle
@@ -167,11 +146,10 @@ const paths = [
         />
       </g>
       {mobilePlanets.map((planet, i) => (
-        <circle
-          class="planet"
-          r={planet.radius}
-          fill={`url(#mobile-planet-${i})`}
-          style={`offset-path:path('${mobileTracks[planet.track]}');--start:${planet.start}%;--duration:${planet.duration}s;--phase:${(-planet.duration * planet.start) / 100}s`}
+        <HeroPlanet
+          id={`mobile-planet-${i}`}
+          {...planet}
+          track={mobileTracks[planet.track]}
         />
       ))}
     </svg>
@@ -287,25 +265,9 @@ const paths = [
   .fixed-node {
     animation-play-state: paused;
   }
-  :global([data-motion='running']) .planet,
   :global([data-motion='running']) .flow-node,
   :global([data-motion='running']) .fixed-node {
     animation-play-state: running;
-  }
-  .planet {
-    stroke: none;
-    offset-distance: var(--start);
-    offset-rotate: 0deg;
-    animation: planet-orbit var(--duration) linear var(--phase) infinite;
-    animation-play-state: paused;
-  }
-  @keyframes planet-orbit {
-    from {
-      offset-distance: 0%;
-    }
-    to {
-      offset-distance: 100%;
-    }
   }
   @keyframes flow {
     to {
@@ -446,7 +408,7 @@ const paths = [
       animation-play-state: running;
     }
     .ecosystem::before {
-      top: -112px;
+      top: -36px;
       bottom: -52px;
       opacity: 0.96;
       background-color: #405875;
@@ -454,8 +416,8 @@ const paths = [
       mask-image: linear-gradient(
         to bottom,
         transparent,
-        black 36%,
-        black 70%,
+        black 26%,
+        black 72%,
         transparent 100%
       );
     }
@@ -464,7 +426,7 @@ const paths = [
     }
     .products {
       display: block;
-      height: 232px;
+      height: 300px;
     }
     .orbits {
       opacity: 0.7;
@@ -481,7 +443,7 @@ const paths = [
       height: 8px;
     }
     .orbit-layer {
-      inset: -6px -22px;
+      inset: -10px -18px;
     }
     .orange {
       left: 5%;
@@ -494,12 +456,11 @@ const paths = [
   }
   @media (max-width: 359px) {
     .products {
-      height: 244px;
+      height: 312px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .mobile-star:nth-child(9n),
-    .planet,
     .orbit-layer,
     .flow-node,
     .fixed-node {

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Pi ego
 .pi/ego
+
+# password file for /stats/
+stats.htpasswd

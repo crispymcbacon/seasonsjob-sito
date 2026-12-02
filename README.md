@@ -75,11 +75,35 @@ first genuinely interactive component is needed).
   browsers reject.
 - **Homepage only**: product pages, Chi siamo and Casi reali are still
   placeholders; the homepage is the first real implementation.
-- No analytics, no backend, no CMS — to be evaluated in later phases.
+- No client-side analytics, no backend, no CMS. Visits are counted from the
+  server log (see "Visit stats").
 - GSAP / Three.js / TresJS are intentionally not installed; add them only when
   a feature actually requires them.
 
 ### Deployment
 
 `pnpm build` outputs a fully static `dist/` directory, ready to be served by
-Nginx or Caddy. No server-side runtime is required.
+Nginx or Caddy. The only extra runtime is the optional `stats` container.
+
+### Visit stats
+
+`https://seasonsjob.it/stats/` is a password-protected dashboard built from the
+nginx access log by the `stats` container ([GoAccess](https://goaccess.io)):
+views and visitors per month, a full report with a world map by country, and a
+toggle between **real visitors** (no bots, no static files, only 200/304
+responses) and **all requests**. Reports refresh every 10 minutes.
+
+- IPs are anonymized by nginx before they are logged (last IPv4 octet zeroed,
+  IPv6 cut to 48 bits). Mention the server-side visit statistics in the privacy
+  policy.
+- Country data: DB-IP Lite (CC BY 4.0), downloaded when the container starts.
+- Set the password once on the server, next to `compose.yml` (the file is not
+  committed):
+
+  ```bash
+  printf 'admin:%s\n' "$(openssl passwd -6)" > stats.htpasswd
+  docker compose up -d --build
+  ```
+
+  Without this file `/stats/` returns an error and stays closed. If Docker
+  already created a `stats.htpasswd` directory, delete it first.

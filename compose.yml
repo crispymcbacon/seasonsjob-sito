@@ -5,6 +5,11 @@ services:
       dockerfile: Dockerfile
     container_name: seasonsjob-sito
     restart: unless-stopped
+    volumes:
+      - stats-logs:/var/log/nginx/stats
+      - stats-html:/srv/stats:ro
+      # Password for /stats/, not committed. See README "Visit stats".
+      - ./stats.htpasswd:/etc/nginx/stats.htpasswd:ro
     networks:
       - traefik_public
     labels:
@@ -23,6 +28,19 @@ services:
       - "traefik.http.middlewares.seasonsjob-sito-www-redirect.redirectregex.regex=^https://www\\.seasonsjob\\.it(.*)"
       - 'traefik.http.middlewares.seasonsjob-sito-www-redirect.redirectregex.replacement=https://seasonsjob.it$${1}'
       - 'traefik.http.middlewares.seasonsjob-sito-www-redirect.redirectregex.permanent=true'
+
+  # Builds the /stats/ reports (GoAccess) from the nginx access log.
+  stats:
+    build: ./stats
+    container_name: seasonsjob-stats
+    restart: unless-stopped
+    volumes:
+      - stats-logs:/logs:ro
+      - stats-html:/out
+
+volumes:
+  stats-logs:
+  stats-html:
 
 networks:
   traefik_public:

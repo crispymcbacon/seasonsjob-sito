@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>seasonsjob.it - stats</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 3rem;
+        padding: 1rem;
+      }
+      td,
+      th {
+        padding: 0.2rem 0.8rem;
+        border-bottom: 1px solid #ddd;
+        text-align: right;
+      }
+      iframe {
+        width: 100%;
+        height: 100vh;
+        border: 0;
+        border-top: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <label>
+          <input type="checkbox" id="filter" checked />
+          Real visitors only (hide bots, static files and errors)
+        </label>
+        <p>
+          <small>
+            Updated every 10 minutes. Visitors = unique visitors per day,
+            summed.<br />
+            <a href="https://db-ip.com">IP Geolocation by DB-IP</a>
+          </small>
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th id="hits">Page views</th>
+            <th>Visitors</th>
+          </tr>
+        </thead>
+        <tbody id="months"></tbody>
+      </table>
+    </header>
+    <iframe id="report" title="Full report"></iframe>
+    <script>
+      const filter = document.getElementById('filter');
+      const rows = document.getElementById('months');
+
+      async function show() {
+        const name = filter.checked ? 'real' : 'all';
+        document.getElementById('report').src = `${name}.html`;
+        let report = null;
+        try {
+          const res = await fetch(`${name}.json`, { cache: 'no-store' });
+          report = await res.json();
+        } catch {
+          // No report yet: shown below.
+        }
+        // Ignore a slow response if the toggle changed meanwhile.
+        if (name !== (filter.checked ? 'real' : 'all')) return;
+        rows.textContent = '';
+        document.getElementById('hits').textContent =
+          name === 'real' ? 'Page views' : 'Requests';
+        if (!report) {
+          rows.insertRow().insertCell().textContent = 'No data yet';
+          return;
+        }
+        const months = {};
+        for (const day of report.visitors.data) {
+          const month = (months[day.data.slice(0, 6)] ??= [0, 0]);
+          month[0] += day.hits.count;
+          month[1] += day.visitors.count;
+        }
+        for (const [month, [hits, visitors]] of Object.entries(months)
+          .sort()
+          .reverse()) {
+          const row = rows.insertRow();
+          for (const value of [
+            `${month.slice(0, 4)}-${month.slice(4)}`,
+            hits,
+            visitors,
+          ])
+            row.insertCell().textContent = value;
+        }
+      }
+
+      filter.addEventListener('change', show);
+      show();
+    </script>
+  </body>
+</html>

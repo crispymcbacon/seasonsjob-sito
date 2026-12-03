@@ -62,7 +62,7 @@ colors:
 typography:
   display:
     fontFamily: 'Fraunces'
-    fontWeight: 400
+    fontWeight: 600
     opticalSize: auto       # let the font use its display optical size at large sizes
     softness: 0             # default axis values; no wonky or soft variants
     use: marketing headlines and brand moments only
@@ -196,9 +196,10 @@ Two tiers.
 
 Website headlines, deck title slides, social graphics, document covers.
 
-- Display serif (`display`, Fraunces) for h1 and h2 only. Regular weight (400), never bold. Line-height 1.1 to 1.15, slight negative tracking (about -0.02em at display sizes), balanced line wrapping. Keep the font's default softness and wonk settings; do not use its soft or wonky variants.
-- **Emphasis:** only the hero headline of a page has an emphasized phrase, set in italic, regular weight, in `brand-700` (light) or `brand-300` (dark). Section headings MUST NOT use italic emphasis.
+- Display serif (`display`, Fraunces) for h1 and h2 only. Semibold weight (600), never heavier. Line-height 1.1 to 1.15, slight negative tracking (about -0.02em at display sizes), balanced line wrapping. Keep the font's default softness and wonk settings; do not use its soft or wonky variants.
+- **Emphasis:** only the hero headline of a page has an emphasized phrase, set in italic, same weight as the headline, in `brand-700` (light) or `brand-300` (dark). Section headings MUST NOT use italic emphasis.
 - **Supporting emerald (OPEN):** sections carry a little emerald through other elements instead of italic headings. Until decided: eyebrow dots, links, and icons in feature lists.
+- Smaller headings (h3, h4) in Source Sans 3 bold (700).
 - Body text in Source Sans 3 at `body` size, line-height 1.6, measure 60 to 70 characters.
 
 ### 4.2 Functional tier (product)

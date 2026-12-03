@@ -114,7 +114,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Display serif for h1 and h2 only. 600 by owner request (BRAND.md says 400). */
+  /* Display serif for h1 and h2 only, semibold. */
   h1,
   h2 {
     font-family: var(--font-display);

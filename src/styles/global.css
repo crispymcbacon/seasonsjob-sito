@@ -114,11 +114,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Display serif for h1 and h2 only, always regular weight. */
+  /* Display serif for h1 and h2 only. 600 by owner request (BRAND.md says 400). */
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     font-optical-sizing: auto;
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -127,14 +127,14 @@
 
   h3,
   h4 {
-    font-weight: 600;
+    font-weight: 700;
     text-wrap: balance;
   }
 
   /* Only the page's hero headline uses this italic emphasis. */
   h1 em {
     font-style: italic;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--color-brand-700);
   }
 

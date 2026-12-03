@@ -17,8 +17,9 @@ All brand tokens live in `src/styles/global.css` (`@theme`). Use the Tailwind ut
 
 ## Typography
 
-- Fraunces 400 (`font-display`) is applied by the base styles to `h1` and `h2` only. Do not use it for `h3`, product names in cards, nav or lockups, labels or product UI. The one exception is the product page hero, `SeasonsJob <em>Name</em>`, where the name is the page headline.
-- Source Sans 3 for everything else. `h3`/`h4` are sans semibold.
+- Fraunces 600 (`font-display`) is applied by the base styles to `h1` and `h2` only. Do not use it for `h3`, product names in cards, nav or lockups, labels or product UI. The one exception is the product page hero, `SeasonsJob <em>Name</em>`, where the name is the page headline.
+- Heading weights are heavier than BRAND.md (Fraunces 400, sans 600) on purpose: the owner asked for bolder titles.
+- Source Sans 3 for everything else. `h3`/`h4` are sans bold (700).
 - The page hero `h1` may wrap one phrase in `<em>`; the base style makes it italic `brand-700`. On a dark hero add `class="text-brand-300"`. No other heading uses `<em>`.
 - `.eyebrow`: sentence case, sans regular, `ink-muted`, with a 6px `brand-500` square dot (`brand-400` on dark).
 - `.micro-label`: the only uppercase text. Use it for tiny metadata (card meta, captions, logo-strip caption), never for headings or buttons.

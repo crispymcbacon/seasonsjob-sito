@@ -8,7 +8,7 @@ import type { IconName } from '@/components/ui/icon-set';
 import { LAVORO_APP } from '@/config/site';
 
 export interface Solution {
-  slug: 'lavoro' | 'comande' | 'procuro' | 'wine';
+  slug: 'lavoro' | 'comande' | 'procuro' | 'scorte';
   /** Product name, used as written by the company. */
   name: string;
   /** Operational area the product covers (people, operations, purchasing, inventory). */
@@ -51,8 +51,8 @@ export const SOLUTIONS: Solution[] = [
     icon: 'receipt-text',
   },
   {
-    slug: 'wine',
-    name: 'Wine',
+    slug: 'scorte',
+    name: 'Scorte',
     area: 'Inventario',
     tagline: 'La cantina, sempre aggiornata',
     description:
@@ -64,7 +64,7 @@ export const SOLUTIONS: Solution[] = [
       'Movimenti registrati al momento',
       'Scorte e riordini sotto controllo',
     ],
-    href: '/soluzioni/wine/',
+    href: '/soluzioni/scorte/',
     icon: 'wine',
   },
   {

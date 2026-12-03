@@ -2,7 +2,7 @@
 /**
  * Interactive "Soluzioni" tabbed preview for the homepage.
  *
- * One tab per SeasonsJob product (Lavoro, Comande, Procuro, Wine), each showing
+ * One tab per SeasonsJob product (Lavoro, Comande, Procuro, Scorte), each showing
  * a tablet mockup of that product in use. The markup for all four panels is
  * server-rendered; the only client-side JavaScript is a small progressive
  * enhancement that toggles the `hidden` class, so the content stays readable
@@ -26,7 +26,7 @@ type IconKey =
   | 'arrow-up-down'
   | 'archive';
 
-type TabId = 'comande' | 'lavoro' | 'procuro' | 'wine';
+type TabId = 'comande' | 'lavoro' | 'procuro' | 'scorte';
 
 import Icon from '@/components/ui/Icon.astro';
 
@@ -96,7 +96,7 @@ const photo = (id: string): string =>
 const TABS: Tab[] = [
   {
     id: 'comande',
-    label: 'Comande & Sala',
+    label: 'Comande e sala',
     product: 'Comande',
     href: '/soluzioni/comande/',
     context: 'Tavolo 14 — Sala Veranda',
@@ -116,7 +116,7 @@ const TABS: Tab[] = [
   },
   {
     id: 'lavoro',
-    label: 'Gestione Lavoro',
+    label: 'Gestione lavoro',
     product: 'Lavoro',
     href: '/soluzioni/lavoro/',
     context: 'Settimana 32 — 42 collaboratori attivi',
@@ -173,7 +173,7 @@ const TABS: Tab[] = [
   },
   {
     id: 'procuro',
-    label: 'Ordini & Fornitori',
+    label: 'Ordini e fornitori',
     product: 'Procuro',
     href: '/soluzioni/procuro/',
     context: 'Consegne di oggi — 5 ordini previsti',
@@ -229,10 +229,10 @@ const TABS: Tab[] = [
     contextCaption: 'Gestione acquisti merci, riordini e fornitori',
   },
   {
-    id: 'wine',
-    label: 'Cantina Digitale',
-    product: 'Wine',
-    href: '/soluzioni/wine/',
+    id: 'scorte',
+    label: 'Cantina digitale',
+    product: 'Scorte',
+    href: '/soluzioni/scorte/',
     context: 'Cantina principale — 428 etichette',
     status: 'Stato: Inventario aggiornato',
     alert: {
@@ -282,7 +282,7 @@ const TABS: Tab[] = [
       { label: 'Registra movimento', icon: 'arrow-up-down' },
       { label: 'Apri inventario', icon: 'archive' },
     ],
-    detailsLabel: 'Vedi dettagli SeasonsJob Wine',
+    detailsLabel: 'Vedi dettagli SeasonsJob Scorte',
     contextCaption: 'Carta dei vini digitale e inventario cantina',
   },
 ];
@@ -311,7 +311,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           role="tablist"
           aria-label="Soluzioni SeasonsJob"
           data-tabs-scroll
-          class="no-scrollbar inline-flex w-full max-w-full items-center justify-start gap-1 overflow-x-auto rounded-2xl border border-neutral-200/80 bg-white/80 p-1.5 pr-11 shadow-2xs backdrop-blur-xs sm:w-auto sm:justify-center sm:pr-1.5"
+          class="no-scrollbar inline-flex w-full max-w-full items-center justify-start gap-1 overflow-x-auto rounded-2xl border border-neutral-200 bg-white p-1.5 pr-11 shadow-2xs sm:w-auto sm:justify-center sm:pr-1.5"
         >
           {TABS.map((tab) => (
             <button
@@ -325,7 +325,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               class:list={[
                 'inline-flex shrink-0 cursor-pointer items-center rounded-xl px-3.5 py-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:px-4 sm:py-2 sm:text-sm',
                 tab.id === ACTIVE_BY_DEFAULT
-                  ? 'bg-[#333333] text-white'
+                  ? 'bg-action text-white'
                   : 'text-neutral-600 hover:bg-neutral-100 hover:text-ink',
               ]}
             >
@@ -338,7 +338,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           class="pointer-events-none absolute inset-y-1.5 right-1.5 flex items-center rounded-r-xl bg-gradient-to-l from-white via-white/95 to-transparent pl-5 pr-1 text-neutral-500 sm:hidden"
           aria-hidden="true"
         >
-          <span class="flex items-center gap-0.5 rounded-md bg-[#333333] px-1.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white shadow-2xs">
+          <span class="flex items-center gap-0.5 rounded-md bg-action px-1.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white shadow-2xs">
             Scorri
             <Icon name="arrow-right" class="size-3.5" />
           </span>
@@ -350,7 +350,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
   <!-- Tablet mockup: authentic iPad chassis with generous, perfectly identical borders on all 4 sides -->
   <div
     class:list={[
-      'relative mx-auto max-w-4xl rounded-[2.25rem] border border-neutral-800/90 bg-[#121614] p-4.5 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.38)] ring-1 ring-white/10 sm:rounded-[2.75rem] sm:p-6',
+      'relative mx-auto max-w-4xl rounded-[2.25rem] border border-neutral-800 bg-night p-4.5 shadow-md sm:rounded-[2.75rem] sm:p-6',
       !only && 'mt-7 sm:mt-9',
     ]}
   >
@@ -378,11 +378,11 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           /* =======================================================
                AUTHENTIC SEASONSJOB COMANDE IPAD APP UI (COMPACT)
                ======================================================= */
-          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#f7f9f8] shadow-xs">
-            {/* Top Green App Header */}
-            <div class="flex shrink-0 items-center justify-between bg-[#205a36] px-3.5 py-2.5 text-white sm:px-5 sm:py-3">
+          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-neutral-50 shadow-xs">
+            {/* Top App Header */}
+            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-3.5 py-2.5 text-ink sm:px-5 sm:py-3">
               <div class="flex items-center gap-2 sm:gap-3">
-                <span class="grid size-6.5 place-items-center rounded-lg bg-white/10 transition-colors">
+                <span class="grid size-6.5 place-items-center rounded-lg bg-neutral-100 transition-colors">
                   <svg
                     class="size-3.5 sm:size-4"
                     viewBox="0 0 24 24"
@@ -396,11 +396,11 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <polyline points="12 19 5 12 12 5" />
                   </svg>
                 </span>
-                <span class="text-xs font-bold tracking-tight sm:text-sm">
+                <span class="text-xs font-semibold tracking-tight sm:text-sm">
                   Info Comanda
                 </span>
                 <svg
-                  class="size-4 opacity-80 sm:size-4.5"
+                  class="size-4 text-comande sm:size-4.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -439,9 +439,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   </svg>
                   08 SET
                 </span>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase shadow-2xs sm:text-[11px]">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-neutral-700 uppercase sm:text-[11px]">
                   <svg
-                    class="size-2.5 text-amber-300"
+                    class="size-2.5 text-neutral-500"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -462,7 +462,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               {/* Comanda Modifica Title Row */}
               <div class="flex items-center justify-between gap-3">
                 <div>
-                  <span class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-neutral-400 uppercase sm:text-[11px]">
+                  <span class="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase sm:text-[11px]">
                     <svg
                       class="size-3"
                       viewBox="0 0 24 24"
@@ -479,14 +479,14 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </svg>
                     COMANDA
                   </span>
-                  <h3 class="mt-0.5 text-xl font-extrabold tracking-tight text-neutral-900 sm:text-2xl">
+                  <h3 class="mt-0.5 text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl">
                     Modifica #1596
                   </h3>
                 </div>
 
-                <div class="flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-[#fffdf0] px-3 py-1 text-xs font-bold text-amber-900 shadow-2xs">
+                <div class="flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-semibold text-neutral-700">
                   <svg
-                    class="size-3 text-amber-600 sm:size-3.5"
+                    class="size-3 text-neutral-500 sm:size-3.5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -503,7 +503,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
               {/* Course Title + Add Button */}
               <div class="flex items-center justify-between pt-0.5">
-                <div class="flex items-center gap-2 text-xs font-extrabold tracking-wider text-neutral-900 uppercase sm:text-sm">
+                <div class="flex items-center gap-2 text-sm font-semibold text-neutral-900">
                   <svg
                     class="size-4 text-neutral-800 sm:size-4.5"
                     viewBox="0 0 24 24"
@@ -517,12 +517,12 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <path d="M6 16h12" />
                     <path d="M9 4v3m3-4v3m3-4v3" />
                   </svg>
-                  <span>PRIMA PORTATA</span>
+                  <span>Prima portata</span>
                 </div>
 
                 <button
                   type="button"
-                  class="flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#205a36] px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1a4a2c]"
+                  class="flex cursor-pointer items-center gap-1.5 rounded-lg bg-action px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                 >
                   <svg
                     class="size-3"
@@ -543,9 +543,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               {/* Dish Cards List */}
               <div class="space-y-2.5 sm:space-y-3">
                 {COMANDE_DISHES.map((dish) => (
-                  <div class="flex flex-col justify-between gap-3 rounded-xl border border-neutral-200/90 bg-white p-3 shadow-2xs transition-all hover:border-neutral-300 sm:flex-row sm:items-center sm:p-4">
+                  <div class="flex flex-col justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-3 shadow-2xs transition-all hover:border-neutral-300 sm:flex-row sm:items-center sm:p-4">
                     <div class="flex flex-col">
-                      <h4 class="text-sm font-bold leading-snug text-neutral-900 sm:text-[0.9375rem]">
+                      <h4 class="text-sm font-semibold leading-snug text-neutral-900 sm:text-[0.9375rem]">
                         {dish.title}
                       </h4>
                       <p class="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-neutral-500">
@@ -562,7 +562,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </p>
                       <div class="mt-1.5">
                         {dish.hasActiveNote ? (
-                          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2563eb]">
+                          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-info">
                             <svg
                               class="size-3"
                               viewBox="0 0 24 24"
@@ -579,7 +579,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             Aggiungi note
                           </span>
                         ) : (
-                          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-400">
+                          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500">
                             <svg
                               class="size-3"
                               viewBox="0 0 24 24"
@@ -606,13 +606,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           type="button"
                           data-stepper-btn="minus"
                           aria-label={`Riduci quantità per ${dish.title}`}
-                          class="size-9 cursor-pointer rounded-lg border border-amber-200/70 bg-[#fffdf0] text-xl font-bold text-amber-900 shadow-2xs transition-colors hover:bg-amber-100/70 sm:size-10"
+                          class="size-9 cursor-pointer rounded-lg border border-neutral-300 bg-white text-xl font-semibold text-ink transition-colors hover:bg-neutral-50 sm:size-10"
                         >
                           −
                         </button>
                         <span
                           data-stepper-value
-                          class="w-6 text-center text-lg font-black text-neutral-900 sm:w-8 sm:text-2xl"
+                          class="w-6 text-center text-lg font-semibold text-neutral-900 sm:w-8 sm:text-2xl"
                         >
                           {dish.count}
                         </span>
@@ -620,7 +620,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           type="button"
                           data-stepper-btn="plus"
                           aria-label={`Aumenta quantità per ${dish.title}`}
-                          class="size-9 cursor-pointer rounded-lg bg-[#fbb01b] text-xl font-black text-neutral-950 shadow-xs transition-colors hover:bg-[#f5a70f] sm:size-10"
+                          class="size-9 cursor-pointer rounded-lg bg-action text-xl font-semibold text-white transition-colors hover:bg-action-hover sm:size-10"
                         >
                           +
                         </button>
@@ -632,13 +632,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             </div>
 
             {/* Bottom Tablet App Navigation Bar */}
-            <div class="mt-auto grid shrink-0 grid-cols-3 items-center border-t border-neutral-200/90 bg-white px-3 py-1.5 sm:px-5 sm:py-2">
+            <div class="mt-auto grid shrink-0 grid-cols-3 items-center border-t border-neutral-200 bg-white px-3 py-1.5 sm:px-5 sm:py-2">
               <button
                 type="button"
                 class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-800"
               >
                 <svg
-                  class="size-4 text-neutral-400 sm:size-4.5"
+                  class="size-4 text-neutral-500 sm:size-4.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -648,15 +648,15 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                 >
                   <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
-                <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
-                  HOME
+                <span class="text-[10px] font-semibold sm:text-[11px]">
+                  Home
                 </span>
               </button>
 
               <div class="flex justify-center">
-                <div class="flex flex-col items-center justify-center gap-0.5 rounded-lg bg-[#205a36] px-5 py-1.5 text-white shadow-2xs sm:px-7">
+                <div class="flex flex-col items-center justify-center gap-0.5 rounded-lg bg-comande-tint px-5 py-1.5 text-comande-on-tint sm:px-7">
                   <svg
-                    class="size-4 text-white sm:size-4.5"
+                    class="size-4 sm:size-4.5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -671,8 +671,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <line x1="3" y1="12" x2="3.01" y2="12" />
                     <line x1="3" y1="18" x2="3.01" y2="18" />
                   </svg>
-                  <span class="text-[9px] font-bold tracking-wider text-white uppercase sm:text-[10px]">
-                    LISTA
+                  <span class="text-[10px] font-semibold sm:text-[11px]">
+                    Lista
                   </span>
                 </div>
               </div>
@@ -682,7 +682,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                 class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-800"
               >
                 <svg
-                  class="size-4 text-neutral-400 sm:size-4.5"
+                  class="size-4 text-neutral-500 sm:size-4.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -693,8 +693,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <circle cx="12" cy="12" r="3" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
                 </svg>
-                <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
-                  IMPOSTAZIONI
+                <span class="text-[10px] font-semibold sm:text-[11px]">
+                  Impostazioni
                 </span>
               </button>
             </div>
@@ -703,13 +703,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           /* =======================================================
                AUTHENTIC SEASONSJOB LAVORO TABLET APP UI (RESPONSIVE)
                ======================================================= */
-          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#f7f9f8] shadow-xs">
-            {/* Top Green App Header */}
-            <div class="flex shrink-0 items-center justify-between bg-[#158154] px-3.5 py-2.5 text-white sm:px-5 sm:py-3">
+          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-neutral-50 shadow-xs">
+            {/* Top App Header */}
+            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-3.5 py-2.5 text-ink sm:px-5 sm:py-3">
               <div class="flex items-center gap-2 sm:gap-3">
                 <button
                   type="button"
-                  class="flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-bold text-white transition-colors hover:bg-white/10 sm:text-sm"
+                  class="flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-lavoro transition-colors hover:bg-neutral-100 sm:text-sm"
                 >
                   <svg
                     class="size-3.5 sm:size-4"
@@ -724,22 +724,22 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   </svg>
                   <span>Indietro</span>
                 </button>
-                <span class="hidden text-xs font-medium text-white/50 sm:inline-block">
+                <span class="hidden text-xs font-medium text-neutral-500 sm:inline-block">
                   /
                 </span>
-                <span class="hidden text-xs font-medium text-white/85 sm:inline-block">
+                <span class="hidden text-xs font-medium text-neutral-600 sm:inline-block">
                   Candidati · Cucina
                 </span>
               </div>
 
               <div class="flex items-center gap-2 sm:gap-3">
-                <span class="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase shadow-2xs sm:inline-flex">
-                  <span class="size-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                <span class="hidden items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-neutral-700 uppercase sm:inline-flex">
+                  <span class="size-1.5 rounded-full bg-success" />
                   Disponibile
                 </span>
                 <button
                   type="button"
-                  class="flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-neutral-800 shadow-2xs transition-colors hover:bg-neutral-100 sm:px-3.5 sm:py-1.5"
+                  class="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-3 py-1 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-50 sm:px-3.5 sm:py-1.5"
                 >
                   <svg
                     class="size-3.5 text-neutral-700"
@@ -762,7 +762,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-5 lg:p-6">
               <div class="grid grid-cols-1 gap-4 md:grid-cols-12 lg:gap-5">
                 {/* Left Column: Candidate Profile Overview */}
-                <div class="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs md:col-span-5 lg:col-span-4 lg:p-5">
+                <div class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs md:col-span-5 lg:col-span-4 lg:p-5">
                   <div class="flex flex-col items-center text-center md:items-start md:text-left">
                     {/* Avatar with white ring overlapping banner on mobile, cleanly nested on desktop */}
                     <div class="relative -mt-10 sm:-mt-12 md:-mt-9 size-20 sm:size-24 shrink-0 overflow-hidden rounded-full bg-white shadow-md ring-4 ring-white">
@@ -777,11 +777,11 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </div>
 
                     {/* Candidate Name & Role */}
-                    <h3 class="mt-2.5 text-xl font-extrabold tracking-tight text-neutral-900 sm:text-2xl">
+                    <h3 class="mt-2.5 text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl">
                       Matteo Moretti
                     </h3>
-                    <p class="mt-0.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#158154]">
-                      <span class="size-1.5 rounded-full bg-[#158154]" />
+                    <p class="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600">
+                      <span class="size-1.5 rounded-full bg-lavoro" />
                       Chef de Partie · Cucina
                     </p>
 
@@ -799,7 +799,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="mt-4 grid w-full grid-cols-4 gap-2">
                       <button
                         type="button"
-                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-neutral-200/90 bg-white px-2 py-2 text-xs font-bold text-neutral-800 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-neutral-200 bg-white px-2 py-2 text-xs font-semibold text-neutral-800 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
                       >
                         <svg
                           class="size-3.5 text-neutral-600"
@@ -817,7 +817,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                       <button
                         type="button"
-                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-neutral-200/90 bg-white px-2 py-2 text-xs font-bold text-neutral-800 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl border border-neutral-200 bg-white px-2 py-2 text-xs font-semibold text-neutral-800 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
                       >
                         <svg
                           class="size-3.5 text-neutral-600"
@@ -836,7 +836,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                       <button
                         type="button"
-                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#158154] px-2 py-2 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126c46]"
+                        class="flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-action px-2 py-2 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         <svg
                           class="size-3.5"
@@ -855,7 +855,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       <button
                         type="button"
                         aria-label="Condividi profilo"
-                        class="flex cursor-pointer items-center justify-center rounded-xl border border-neutral-200/90 bg-white p-2 text-neutral-700 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+                        class="flex cursor-pointer items-center justify-center rounded-xl border border-neutral-200 bg-white p-2 text-neutral-700 shadow-2xs transition-colors hover:border-neutral-300 hover:bg-neutral-50"
                       >
                         <svg
                           class="size-3.5"
@@ -880,18 +880,18 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <div class="mt-4 hidden border-t border-neutral-100 pt-3 md:block">
                     <div class="grid grid-cols-2 gap-2 text-[11px]">
                       <div class="rounded-lg bg-neutral-50 p-2">
-                        <span class="block font-medium text-neutral-400">
+                        <span class="block font-medium text-neutral-500">
                           Valutazione
                         </span>
-                        <span class="font-bold text-neutral-800">
+                        <span class="font-semibold text-neutral-800">
                           5.0 ★ (12 feed)
                         </span>
                       </div>
                       <div class="rounded-lg bg-neutral-50 p-2">
-                        <span class="block font-medium text-neutral-400">
+                        <span class="block font-medium text-neutral-500">
                           Esperienza
                         </span>
-                        <span class="font-bold text-neutral-800">
+                        <span class="font-semibold text-neutral-800">
                           6 stagioni
                         </span>
                       </div>
@@ -900,20 +900,20 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                 </div>
 
                 {/* Right Column: Interactive Sub-tabs & Structured Data */}
-                <div class="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs md:col-span-7 lg:col-span-8 lg:p-5">
+                <div class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs md:col-span-7 lg:col-span-8 lg:p-5">
                   <div>
                     {/* Sub-tabs Navigation */}
                     <div
                       role="tablist"
                       aria-label="Dettagli Candidato"
-                      class="no-scrollbar flex items-center gap-4 overflow-x-auto border-b border-neutral-200/80 pb-2.5 text-xs sm:gap-6 sm:text-sm"
+                      class="no-scrollbar flex items-center gap-4 overflow-x-auto border-b border-neutral-200 pb-2.5 text-xs sm:gap-6 sm:text-sm"
                     >
                       <button
                         type="button"
                         role="tab"
                         data-lavoro-tab="disponibilita"
                         aria-selected="true"
-                        class="cursor-pointer -mb-2.5 whitespace-nowrap border-b-2 border-neutral-900 pb-2.5 font-extrabold tracking-tight text-neutral-900 transition-colors"
+                        class="cursor-pointer -mb-2.5 whitespace-nowrap border-b-2 border-neutral-900 pb-2.5 font-semibold tracking-tight text-neutral-900 transition-colors"
                       >
                         Disponibilità
                       </button>
@@ -952,9 +952,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       class="mt-4 space-y-3 sm:space-y-3.5"
                     >
                       {/* Row 1: Ruolo */}
-                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
+                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
                         <div class="flex items-start gap-3">
-                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#158154]/10 text-[#158154]">
+                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-lavoro-tint text-lavoro">
                             <svg
                               class="size-4.5"
                               viewBox="0 0 24 24"
@@ -969,7 +969,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </svg>
                           </span>
                           <div>
-                            <p class="text-xs font-bold text-neutral-900">
+                            <p class="text-xs font-semibold text-neutral-900">
                               Cerco lavoro come:
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-neutral-800">
@@ -977,15 +977,15 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </p>
                           </div>
                         </div>
-                        <span class="mt-0.5 shrink-0 text-xs font-medium text-neutral-400">
+                        <span class="mt-0.5 shrink-0 text-xs font-medium text-neutral-500">
                           (Cucina)
                         </span>
                       </div>
 
                       {/* Row 2: Luogo */}
-                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
+                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
                         <div class="flex items-start gap-3">
-                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#158154]/10 text-[#158154]">
+                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-lavoro-tint text-lavoro">
                             <svg
                               class="size-4.5"
                               viewBox="0 0 24 24"
@@ -1000,7 +1000,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </svg>
                           </span>
                           <div>
-                            <p class="text-xs font-bold text-neutral-900">
+                            <p class="text-xs font-semibold text-neutral-900">
                               Cerco a:
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-neutral-900 underline decoration-dotted decoration-neutral-400 underline-offset-4">
@@ -1008,15 +1008,15 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </p>
                           </div>
                         </div>
-                        <span class="hidden items-center rounded-md border border-emerald-200/60 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-[#158154] sm:inline-flex">
+                        <span class="hidden items-center rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-semibold text-neutral-700 sm:inline-flex">
                           Disponibile a trasferta
                         </span>
                       </div>
 
                       {/* Row 3: Date */}
-                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
+                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
                         <div class="flex items-start gap-3">
-                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#158154]/10 text-[#158154]">
+                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-lavoro-tint text-lavoro">
                             <svg
                               class="size-4.5"
                               viewBox="0 0 24 24"
@@ -1040,7 +1040,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </svg>
                           </span>
                           <div>
-                            <p class="text-xs font-bold text-neutral-900">
+                            <p class="text-xs font-semibold text-neutral-900">
                               Sono disponibile:
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-neutral-800">
@@ -1054,9 +1054,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </div>
 
                       {/* Row 4: Alloggio */}
-                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
+                      <div class="flex items-start justify-between gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3 transition-colors hover:bg-neutral-50 sm:p-3.5">
                         <div class="flex items-start gap-3">
-                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#158154]/10 text-[#158154]">
+                          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-lavoro-tint text-lavoro">
                             <svg
                               class="size-4.5"
                               viewBox="0 0 24 24"
@@ -1073,7 +1073,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </svg>
                           </span>
                           <div>
-                            <p class="text-xs font-bold text-neutral-900">
+                            <p class="text-xs font-semibold text-neutral-900">
                               Alloggio:
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-neutral-800">
@@ -1081,7 +1081,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </p>
                           </div>
                         </div>
-                        <span class="hidden items-center rounded-md border border-amber-200/60 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 sm:inline-flex">
+                        <span class="hidden items-center rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-semibold text-neutral-700 sm:inline-flex">
                           Vitto + Alloggio
                         </span>
                       </div>
@@ -1092,9 +1092,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       data-lavoro-panel="esperienze"
                       class="mt-4 hidden space-y-2.5"
                     >
-                      <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
+                      <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
                         <div class="flex items-center justify-between">
-                          <h4 class="text-sm font-bold text-neutral-900">
+                          <h4 class="text-sm font-semibold text-neutral-900">
                             Capo Partita Primi Piatti
                           </h4>
                           <span class="text-xs font-semibold text-neutral-500">
@@ -1109,9 +1109,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           fresca e linea calda.
                         </p>
                       </div>
-                      <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
+                      <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
                         <div class="flex items-center justify-between">
-                          <h4 class="text-sm font-bold text-neutral-900">
+                          <h4 class="text-sm font-semibold text-neutral-900">
                             Demi Chef de Partie
                           </h4>
                           <span class="text-xs font-semibold text-neutral-500">
@@ -1126,9 +1126,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           risotti e secondi tipici.
                         </p>
                       </div>
-                      <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
+                      <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
                         <div class="flex items-center justify-between">
-                          <h4 class="text-sm font-bold text-neutral-900">
+                          <h4 class="text-sm font-semibold text-neutral-900">
                             Commis di Cucina
                           </h4>
                           <span class="text-xs font-semibold text-neutral-500">
@@ -1150,12 +1150,12 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       data-lavoro-panel="recensioni"
                       class="mt-4 hidden space-y-2.5"
                     >
-                      <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
+                      <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
                         <div class="flex items-center justify-between">
-                          <span class="text-xs font-bold text-amber-500">
+                          <span class="text-xs font-semibold text-neutral-700">
                             ★★★★★ 5.0
                           </span>
-                          <span class="text-[11px] text-neutral-400">
+                          <span class="text-[11px] text-neutral-500">
                             Marzo 2025
                           </span>
                         </div>
@@ -1164,16 +1164,16 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           Grande velocità nei picchi di sala e pulizia
                           impeccabile."
                         </p>
-                        <p class="mt-1 text-[11px] font-bold text-neutral-800">
+                        <p class="mt-1 text-[11px] font-semibold text-neutral-800">
                           Direzione F&B · Grand Hotel Bellevue
                         </p>
                       </div>
-                      <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
+                      <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
                         <div class="flex items-center justify-between">
-                          <span class="text-xs font-bold text-amber-500">
+                          <span class="text-xs font-semibold text-neutral-700">
                             ★★★★★ 5.0
                           </span>
-                          <span class="text-[11px] text-neutral-400">
+                          <span class="text-[11px] text-neutral-500">
                             Settembre 2024
                           </span>
                         </div>
@@ -1181,7 +1181,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           "Puntuale, rispettoso delle direttive e con ottima
                           gestione delle scorte. Molto consigliato."
                         </p>
-                        <p class="mt-1 text-[11px] font-bold text-neutral-800">
+                        <p class="mt-1 text-[11px] font-semibold text-neutral-800">
                           Chef Marco T. · Alpenresort Dolomiti
                         </p>
                       </div>
@@ -1193,30 +1193,30 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       class="mt-4 hidden space-y-2.5"
                     >
                       <div class="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                        <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
-                          <span class="block font-medium text-neutral-400">
+                        <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
+                          <span class="block font-medium text-neutral-500">
                             HACCP & Sicurezza
                           </span>
-                          <span class="font-bold text-neutral-800">
+                          <span class="font-semibold text-neutral-800">
                             Livello 3 Responsabile
                           </span>
                           <span class="mt-0.5 block text-[11px] text-neutral-500">
                             Valido fino a Dicembre 2027
                           </span>
                         </div>
-                        <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3">
-                          <span class="block font-medium text-neutral-400">
+                        <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3">
+                          <span class="block font-medium text-neutral-500">
                             Patente & Mezzo
                           </span>
-                          <span class="font-bold text-neutral-800">
+                          <span class="font-semibold text-neutral-800">
                             Patente B · Automunito
                           </span>
                           <span class="mt-0.5 block text-[11px] text-neutral-500">
                             Disponibilità a inizio rapido
                           </span>
                         </div>
-                        <div class="rounded-xl border border-neutral-100 bg-neutral-50/60 p-3 sm:col-span-2">
-                          <span class="block font-medium text-neutral-400">
+                        <div class="rounded-xl border border-neutral-100 bg-neutral-50 p-3 sm:col-span-2">
+                          <span class="block font-medium text-neutral-500">
                             Competenze linguistiche
                           </span>
                           <p class="mt-1 text-xs font-semibold text-neutral-800">
@@ -1232,10 +1232,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             </div>
 
             {/* Bottom Tablet App Navigation Bar */}
-            <div class="mt-auto grid shrink-0 grid-cols-4 items-center border-t border-neutral-200/90 bg-white px-3 py-1.5 sm:px-5 sm:py-2">
+            <div class="mt-auto grid shrink-0 grid-cols-4 items-center border-t border-neutral-200 bg-white px-3 py-1.5 sm:px-5 sm:py-2">
               <button
                 type="button"
-                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-400 transition-colors hover:text-neutral-800"
+                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-800"
               >
                 <svg
                   class="size-4 sm:size-4.5"
@@ -1249,13 +1249,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                   <polyline points="9 22 9 12 15 12 15 22" />
                 </svg>
-                <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
+                <span class="text-[10px] font-semibold sm:text-[11px]">
                   Home
                 </span>
               </button>
 
               <div class="flex justify-center">
-                <div class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-[#158154]">
+                <div class="flex flex-col items-center justify-center gap-0.5 py-0.5 text-lavoro">
                   <svg
                     class="size-4 sm:size-4.5"
                     viewBox="0 0 24 24"
@@ -1268,7 +1268,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <circle cx="11" cy="11" r="8" />
                     <path d="m21 21-4.3-4.3" />
                   </svg>
-                  <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
+                  <span class="text-[10px] font-semibold sm:text-[11px]">
                     Cerca
                   </span>
                 </div>
@@ -1276,7 +1276,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
               <button
                 type="button"
-                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-400 transition-colors hover:text-neutral-800"
+                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-800"
               >
                 <svg
                   class="size-4 sm:size-4.5"
@@ -1289,14 +1289,14 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                 >
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </svg>
-                <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
+                <span class="text-[10px] font-semibold sm:text-[11px]">
                   Chat
                 </span>
               </button>
 
               <button
                 type="button"
-                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-400 transition-colors hover:text-neutral-800"
+                class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-0.5 text-neutral-500 transition-colors hover:text-neutral-800"
               >
                 <svg
                   class="size-4 sm:size-4.5"
@@ -1310,7 +1310,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                   <circle cx="12" cy="7" r="4" />
                 </svg>
-                <span class="text-[9px] font-bold tracking-wider uppercase sm:text-[10px]">
+                <span class="text-[10px] font-semibold sm:text-[11px]">
                   Profilo
                 </span>
               </button>
@@ -1321,11 +1321,11 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                AUTHENTIC SEASONSJOB PROCURO IPAD APP UI (RESPONSIVE MASTER-DETAIL)
                ======================================================= */
           <div
-            class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#f8faf9] text-neutral-900 shadow-xs"
+            class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-neutral-50 text-neutral-900 shadow-xs"
             data-procuro-app
           >
             {/* Top App Bar with Brand, Hotel Selector & Actions */}
-            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200/90 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3">
+            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3">
               <div class="flex items-center gap-3">
                 {/* Mobile Menu Icon */}
                 <button
@@ -1350,20 +1350,20 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                 {/* Brand Logo */}
                 <div class="flex flex-col">
-                  <span class="text-[10px] font-bold tracking-wider text-[#0e7a4a] uppercase">
+                  <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                     SeasonsJob
                   </span>
-                  <span class="text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                  <span class="text-base font-semibold tracking-tight text-procuro sm:text-lg">
                     Procuro
                   </span>
                 </div>
 
                 {/* Desktop Hotel Selector */}
-                <div class="hidden items-center gap-2 border-l border-neutral-200/80 pl-3.5 md:flex">
-                  <span class="text-[9px] font-bold tracking-wider text-neutral-400 uppercase">
+                <div class="hidden items-center gap-2 border-l border-neutral-200 pl-3.5 md:flex">
+                  <span class="text-[9px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                     Hotel
                   </span>
-                  <div class="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-2.5 py-1 text-xs font-bold text-neutral-800 shadow-2xs">
+                  <div class="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-2.5 py-1 text-xs font-semibold text-neutral-800 shadow-2xs">
                     <svg
                       class="size-3.5 text-neutral-500"
                       viewBox="0 0 24 24"
@@ -1387,7 +1387,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </svg>
                     <span>Helvetia</span>
                     <svg
-                      class="size-3 text-neutral-400"
+                      class="size-3 text-neutral-500"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -1403,8 +1403,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
               {/* Desktop Quick Actions & Status */}
               <div class="flex items-center gap-2 sm:gap-2.5">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-[#0e7a4a]">
-                  <span class="size-1.5 rounded-full bg-[#0e7a4a] animate-pulse" />
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-700">
+                  <span class="size-1.5 rounded-full bg-success" />
                   Listini sincronizzati
                 </span>
               </div>
@@ -1413,7 +1413,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             {/* App Content Body */}
             <div class="no-scrollbar min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3 sm:space-y-3 sm:p-4.5 lg:p-5">
               {/* Breadcrumb back link */}
-              <div class="flex items-center gap-1.5 text-xs font-bold text-neutral-800 sm:text-sm">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 sm:text-sm">
                 <svg
                   class="size-3.5"
                   viewBox="0 0 24 24"
@@ -1429,16 +1429,18 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               </div>
 
               {/* Stepper Card 1: Avanzamento ordine */}
-              <div class="rounded-2xl border border-neutral-200/90 bg-white p-3.5 shadow-2xs sm:p-4.5">
+              <div class="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-2xs sm:p-4.5">
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="text-xs font-bold text-neutral-400">1</span>
-                      <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700 sm:text-[11px]">
+                      <span class="text-xs font-semibold text-neutral-500">
+                        1
+                      </span>
+                      <span class="inline-flex items-center rounded-full border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-800 sm:text-[11px]">
                         Abbinamento completato
                       </span>
                     </div>
-                    <h3 class="mt-1 font-serif text-lg font-bold tracking-tight text-neutral-900 sm:text-xl lg:text-2xl">
+                    <h3 class="mt-1 text-lg font-semibold tracking-tight text-neutral-900 sm:text-xl lg:text-2xl">
                       Abbinamento e revisione
                     </h3>
                   </div>
@@ -1515,8 +1517,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <span class="mx-2 h-px flex-1 bg-neutral-200 sm:mx-3" />
 
                   {/* Step 2: Abbinamento (active) */}
-                  <div class="flex shrink-0 items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-200 shadow-2xs">
-                    <span class="grid size-5 place-items-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+                  <div class="flex shrink-0 items-center gap-1.5 rounded-full bg-procuro-tint px-2.5 py-1 text-xs font-semibold text-procuro-on-tint ring-1 ring-procuro/30">
+                    <span class="grid size-5 place-items-center rounded-full bg-procuro text-[11px] font-semibold text-white">
                       2
                     </span>
                     <span class="whitespace-nowrap">
@@ -1528,8 +1530,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <span class="mx-2 h-px flex-1 bg-neutral-200 sm:mx-3" />
 
                   {/* Step 3: Ordini e bozze */}
-                  <div class="flex shrink-0 items-center gap-1.5 font-medium text-neutral-400">
-                    <span class="grid size-5.5 place-items-center rounded-full border border-dashed border-neutral-300 text-neutral-400">
+                  <div class="flex shrink-0 items-center gap-1.5 font-medium text-neutral-500">
+                    <span class="grid size-5.5 place-items-center rounded-full border border-dashed border-neutral-300 text-neutral-500">
                       <svg
                         class="size-3"
                         viewBox="0 0 24 24"
@@ -1559,8 +1561,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <span class="mx-2 h-px flex-1 bg-neutral-200 sm:mx-3" />
 
                   {/* Step 4: Ricezione */}
-                  <div class="flex shrink-0 items-center gap-1.5 font-medium text-neutral-400">
-                    <span class="grid size-5.5 place-items-center rounded-full border border-dashed border-neutral-300 text-neutral-400">
+                  <div class="flex shrink-0 items-center gap-1.5 font-medium text-neutral-500">
+                    <span class="grid size-5.5 place-items-center rounded-full border border-dashed border-neutral-300 text-neutral-500">
                       <svg
                         class="size-3"
                         viewBox="0 0 24 24"
@@ -1592,7 +1594,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h4 class="text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                    <h4 class="text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                       Abbinamento e revisione
                     </h4>
                     <p class="text-[11px] text-neutral-500">
@@ -1603,9 +1605,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   {/* Revision counter and progress */}
                   <div class="flex items-center gap-2.5">
                     <div class="hidden h-1.5 w-24 overflow-hidden rounded-full bg-neutral-200 sm:block">
-                      <div class="h-full w-0 bg-emerald-600" />
+                      <div class="h-full w-0 bg-success" />
                     </div>
-                    <span class="text-xs font-bold text-neutral-600">
+                    <span class="text-xs font-semibold text-neutral-600">
                       0 / 4 revisionate
                     </span>
                   </div>
@@ -1616,7 +1618,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
-                      class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200/90 bg-white px-2.5 py-1.5 text-xs font-bold text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50"
+                      class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50"
                     >
                       <svg
                         class="size-3.5 text-neutral-500"
@@ -1636,7 +1638,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </button>
                     <button
                       type="button"
-                      class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200/90 bg-white px-2.5 py-1.5 text-xs font-bold text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50"
+                      class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50"
                     >
                       <svg
                         class="size-3.5 text-neutral-500"
@@ -1654,10 +1656,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </button>
                     <button
                       type="button"
-                      class="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-900 bg-neutral-900 px-3 py-1.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-neutral-800 sm:inline-flex"
+                      class="hidden cursor-pointer items-center gap-1.5 rounded-lg bg-action px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-action-hover sm:inline-flex"
                     >
                       <svg
-                        class="size-3.5 text-emerald-400"
+                        class="size-3.5 text-white"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -1675,7 +1677,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <div class="flex items-center gap-1.5">
                     <button
                       type="button"
-                      class="cursor-pointer rounded-full bg-neutral-900 px-2.5 py-1 text-xs font-bold text-white shadow-2xs"
+                      class="cursor-pointer rounded-full bg-neutral-900 px-2.5 py-1 text-xs font-semibold text-white shadow-2xs"
                     >
                       Tutte 4
                     </button>
@@ -1703,16 +1705,16 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <button
                     type="button"
                     data-procuro-target="pasta"
-                    class="w-full cursor-pointer rounded-xl border border-neutral-200/90 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                    class="w-full cursor-pointer rounded-xl border border-neutral-200 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                   >
                     <div class="flex items-start justify-between gap-2">
                       <div>
-                        <p class="text-sm font-bold text-neutral-900">
+                        <p class="text-sm font-semibold text-neutral-900">
                           10 chili di pasta
                         </p>
                         <p class="text-xs text-neutral-500">Richiesto: 10 kg</p>
                       </div>
-                      <span class="inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700">
+                      <span class="inline-flex items-center rounded-md border border-warning/40 bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-neutral-800">
                         verifica unità
                       </span>
                     </div>
@@ -1722,16 +1724,16 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <button
                     type="button"
                     data-procuro-target="prosciutto"
-                    class="w-full cursor-pointer rounded-xl border-2 border-[#158154] bg-[#f0fdf4]/40 p-3.5 text-left shadow-2xs transition-all"
+                    class="w-full cursor-pointer rounded-xl border-2 border-procuro bg-procuro-tint p-3.5 text-left shadow-2xs transition-all"
                   >
                     <div class="flex items-start justify-between gap-2">
                       <div>
-                        <p class="text-sm font-bold text-neutral-900">
+                        <p class="text-sm font-semibold text-neutral-900">
                           un chilo di prosciutto cotto
                         </p>
                         <p class="text-xs text-neutral-500">Richiesto: 1 kg</p>
                       </div>
-                      <span class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                      <span class="inline-flex items-center rounded-md border border-info/30 bg-info/10 px-2 py-0.5 text-[11px] font-semibold text-neutral-800">
                         9 candidati
                       </span>
                     </div>
@@ -1741,16 +1743,16 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <button
                     type="button"
                     data-procuro-target="meloni"
-                    class="w-full cursor-pointer rounded-xl border border-neutral-200/90 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                    class="w-full cursor-pointer rounded-xl border border-neutral-200 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                   >
                     <div class="flex items-start justify-between gap-2">
                       <div>
-                        <p class="text-sm font-bold text-neutral-900">
+                        <p class="text-sm font-semibold text-neutral-900">
                           5 chili di meloni
                         </p>
                         <p class="text-xs text-neutral-500">Richiesto: 5 kg</p>
                       </div>
-                      <span class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                      <span class="inline-flex items-center rounded-md border border-info/30 bg-info/10 px-2 py-0.5 text-[11px] font-semibold text-neutral-800">
                         9 candidati
                       </span>
                     </div>
@@ -1760,16 +1762,16 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   <button
                     type="button"
                     data-procuro-target="anguria"
-                    class="w-full cursor-pointer rounded-xl border border-neutral-200/90 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                    class="w-full cursor-pointer rounded-xl border border-neutral-200 bg-white p-3.5 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                   >
                     <div class="flex items-start justify-between gap-2">
                       <div>
-                        <p class="text-sm font-bold text-neutral-900">
+                        <p class="text-sm font-semibold text-neutral-900">
                           10 chili di anguria
                         </p>
                         <p class="text-xs text-neutral-500">Richiesto: 10 kg</p>
                       </div>
-                      <span class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
+                      <span class="inline-flex items-center rounded-md border border-info/30 bg-info/10 px-2 py-0.5 text-[11px] font-semibold text-neutral-800">
                         5 candidati
                       </span>
                     </div>
@@ -1781,21 +1783,21 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   {/* Detail Panel 1: Prosciutto Cotto (Active) */}
                   <div
                     data-procuro-panel="prosciutto"
-                    class="rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:p-5"
+                    class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs sm:p-5"
                   >
                     <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                       <div>
-                        <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                           Richiesta · Riga 2
                         </span>
-                        <h4 class="mt-0.5 text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                        <h4 class="mt-0.5 text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                           un chilo di prosciutto cotto
                         </h4>
                         <p class="text-xs font-medium text-neutral-500">
                           Richiesto: 1 kg
                         </p>
                       </div>
-                      <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-700">
+                      <span class="inline-flex items-center rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-800">
                         suggeriti · 9 candidati
                       </span>
                     </div>
@@ -1803,15 +1805,15 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Candidate options */}
                     <div class="mt-4 space-y-2.5">
                       {/* Option 1 (Selected match) */}
-                      <div class="rounded-xl border-2 border-[#158154] bg-[#f0fdf4]/50 p-3 shadow-2xs transition-all sm:p-3.5">
+                      <div class="rounded-xl border-2 border-procuro bg-procuro-tint p-3 shadow-2xs transition-all sm:p-3.5">
                         <div class="flex items-start justify-between gap-2">
                           <div class="flex items-start gap-2.5">
                             {/* Selected radio */}
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-[#158154] bg-white">
-                              <span class="size-2.5 rounded-full bg-[#158154]" />
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-procuro bg-white">
+                              <span class="size-2.5 rounded-full bg-procuro" />
                             </span>
                             <div>
-                              <p class="text-xs font-extrabold tracking-tight text-neutral-900 sm:text-sm">
+                              <p class="text-xs font-semibold tracking-tight text-neutral-900 sm:text-sm">
                                 PROSCIUTTO COTTO NAZIONALE ALTA QUALITÀ ·
                                 22CT101
                               </p>
@@ -1821,13 +1823,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-black text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               5,40 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-bold text-[#158154]">
+                            <p class="text-[10px] font-semibold text-neutral-700">
                               consigliato · posizione 1
                             </p>
                           </div>
@@ -1841,7 +1843,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             {/* Unselected radio */}
                             <span class="mt-0.5 size-5 shrink-0 rounded-full border border-neutral-300 bg-white" />
                             <div>
-                              <p class="text-xs font-bold text-neutral-800 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-800 sm:text-sm">
                                 COTTO T/COSCIA S/POL FOGLIA D'ORO (Kg.8,0/9,0) ·
                                 41CT1004
                               </p>
@@ -1851,13 +1853,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-bold text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               6,03 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-medium text-neutral-400">
+                            <p class="text-[10px] font-medium text-neutral-500">
                               posizione 2
                             </p>
                           </div>
@@ -1870,7 +1872,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           <div class="flex items-start gap-2.5">
                             <span class="mt-0.5 size-5 shrink-0 rounded-full border border-neutral-300 bg-white" />
                             <div>
-                              <p class="text-xs font-bold text-neutral-800 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-800 sm:text-sm">
                                 COTTO TRANCIATO SPECIAL (Kg. 5,0) · 18CT095
                               </p>
                               <p class="text-[11px] font-medium text-neutral-500">
@@ -1879,13 +1881,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-bold text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               4,85 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-medium text-neutral-400">
+                            <p class="text-[10px] font-medium text-neutral-500">
                               posizione 3
                             </p>
                           </div>
@@ -1903,7 +1905,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </button>
                       <button
                         type="button"
-                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#158154] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126b46]"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-action px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         <svg
                           class="size-3.5"
@@ -1924,28 +1926,28 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   {/* Detail Panel 2: Pasta */}
                   <div
                     data-procuro-panel="pasta"
-                    class="hidden rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:p-5"
+                    class="hidden rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs sm:p-5"
                   >
                     <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                       <div>
-                        <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                           Richiesta · Riga 1
                         </span>
-                        <h4 class="mt-0.5 text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                        <h4 class="mt-0.5 text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                           10 chili di pasta
                         </h4>
                         <p class="text-xs font-medium text-neutral-500">
                           Richiesto: 10 kg
                         </p>
                       </div>
-                      <span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700">
+                      <span class="inline-flex items-center rounded-full border border-warning/40 bg-warning/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-800">
                         avviso · verifica unità
                       </span>
                     </div>
 
-                    <div class="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-xs text-amber-900">
-                      <p class="font-bold">Formato pasta non specificato</p>
-                      <p class="mt-0.5 text-[11px] leading-relaxed text-amber-800">
+                    <div class="mt-3 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs text-ink">
+                      <p class="font-semibold">Formato pasta non specificato</p>
+                      <p class="mt-0.5 text-[11px] leading-relaxed text-neutral-700">
                         La richiesta dal reparto cucina non indicava il calibro.
                         Seleziona il formato standard per confermare l'ordine
                         automatico.
@@ -1953,14 +1955,14 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </div>
 
                     <div class="mt-3 space-y-2.5">
-                      <div class="rounded-xl border-2 border-[#158154] bg-[#f0fdf4]/50 p-3 sm:p-3.5">
+                      <div class="rounded-xl border-2 border-procuro bg-procuro-tint p-3 sm:p-3.5">
                         <div class="flex items-start justify-between gap-2">
                           <div class="flex items-start gap-2.5">
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-[#158154] bg-white">
-                              <span class="size-2.5 rounded-full bg-[#158154]" />
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-procuro bg-white">
+                              <span class="size-2.5 rounded-full bg-procuro" />
                             </span>
                             <div>
-                              <p class="text-xs font-extrabold text-neutral-900 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                                 PENNE RIGATE N.73 (Conf. 5kg x 2) · BARILLA
                                 FOODSERVICE
                               </p>
@@ -1970,13 +1972,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-black text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               1,65 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-bold text-[#158154]">
+                            <p class="text-[10px] font-semibold text-neutral-700">
                               consigliato · posizione 1
                             </p>
                           </div>
@@ -1988,7 +1990,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           <div class="flex items-start gap-2.5">
                             <span class="mt-0.5 size-5 shrink-0 rounded-full border border-neutral-300 bg-white" />
                             <div>
-                              <p class="text-xs font-bold text-neutral-800 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-800 sm:text-sm">
                                 SPAGHETTI N.12 RISTORAZIONE (5kg x 2) · DE CECCO
                               </p>
                               <p class="text-[11px] font-medium text-neutral-500">
@@ -1997,13 +1999,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-bold text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               1,78 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-medium text-neutral-400">
+                            <p class="text-[10px] font-medium text-neutral-500">
                               posizione 2
                             </p>
                           </div>
@@ -2020,7 +2022,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </button>
                       <button
                         type="button"
-                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#158154] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-[#126b46]"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-action px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-action-hover"
                       >
                         <span>Salva e abbina</span>
                       </button>
@@ -2030,34 +2032,34 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   {/* Detail Panel 3: Meloni */}
                   <div
                     data-procuro-panel="meloni"
-                    class="hidden rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:p-5"
+                    class="hidden rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs sm:p-5"
                   >
                     <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                       <div>
-                        <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                           Richiesta · Riga 3
                         </span>
-                        <h4 class="mt-0.5 text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                        <h4 class="mt-0.5 text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                           5 chili di meloni
                         </h4>
                         <p class="text-xs font-medium text-neutral-500">
                           Richiesto: 5 kg
                         </p>
                       </div>
-                      <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-700">
+                      <span class="inline-flex items-center rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-800">
                         suggeriti · 9 candidati
                       </span>
                     </div>
 
                     <div class="mt-4 space-y-2.5">
-                      <div class="rounded-xl border-2 border-[#158154] bg-[#f0fdf4]/50 p-3 sm:p-3.5">
+                      <div class="rounded-xl border-2 border-procuro bg-procuro-tint p-3 sm:p-3.5">
                         <div class="flex items-start justify-between gap-2">
                           <div class="flex items-start gap-2.5">
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-[#158154] bg-white">
-                              <span class="size-2.5 rounded-full bg-[#158154]" />
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-procuro bg-white">
+                              <span class="size-2.5 rounded-full bg-procuro" />
                             </span>
                             <div>
-                              <p class="text-xs font-extrabold text-neutral-900 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                                 MELONE RETATO EXTRA (Collo circa 5-6 kg) · CAT.
                                 I
                               </p>
@@ -2067,13 +2069,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-black text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               1,95 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-bold text-[#158154]">
+                            <p class="text-[10px] font-semibold text-neutral-700">
                               consigliato · posizione 1
                             </p>
                           </div>
@@ -2085,7 +2087,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           <div class="flex items-start gap-2.5">
                             <span class="mt-0.5 size-5 shrink-0 rounded-full border border-neutral-300 bg-white" />
                             <div>
-                              <p class="text-xs font-bold text-neutral-800 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-800 sm:text-sm">
                                 MELONE GIALLO CANTALUPO EXTRA · TRENTINO
                               </p>
                               <p class="text-[11px] font-medium text-neutral-500">
@@ -2094,13 +2096,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-bold text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               2,15 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-medium text-neutral-400">
+                            <p class="text-[10px] font-medium text-neutral-500">
                               posizione 2
                             </p>
                           </div>
@@ -2117,7 +2119,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </button>
                       <button
                         type="button"
-                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#158154] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-[#126b46]"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-action px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-action-hover"
                       >
                         <span>Conferma abbinamento</span>
                       </button>
@@ -2127,34 +2129,34 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   {/* Detail Panel 4: Anguria */}
                   <div
                     data-procuro-panel="anguria"
-                    class="hidden rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:p-5"
+                    class="hidden rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs sm:p-5"
                   >
                     <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                       <div>
-                        <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                           Richiesta · Riga 4
                         </span>
-                        <h4 class="mt-0.5 text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
+                        <h4 class="mt-0.5 text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                           10 chili di anguria
                         </h4>
                         <p class="text-xs font-medium text-neutral-500">
                           Richiesto: 10 kg
                         </p>
                       </div>
-                      <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-700">
+                      <span class="inline-flex items-center rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-800">
                         suggeriti · 5 candidati
                       </span>
                     </div>
 
                     <div class="mt-4 space-y-2.5">
-                      <div class="rounded-xl border-2 border-[#158154] bg-[#f0fdf4]/50 p-3 sm:p-3.5">
+                      <div class="rounded-xl border-2 border-procuro bg-procuro-tint p-3 sm:p-3.5">
                         <div class="flex items-start justify-between gap-2">
                           <div class="flex items-start gap-2.5">
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-[#158154] bg-white">
-                              <span class="size-2.5 rounded-full bg-[#158154]" />
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-procuro bg-white">
+                              <span class="size-2.5 rounded-full bg-procuro" />
                             </span>
                             <div>
-                              <p class="text-xs font-extrabold text-neutral-900 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                                 ANGURIA BABY SENZA SEMI (Collo 10-12 kg) · CAT.
                                 I
                               </p>
@@ -2164,13 +2166,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-black text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               1,20 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-bold text-[#158154]">
+                            <p class="text-[10px] font-semibold text-neutral-700">
                               consigliato · posizione 1
                             </p>
                           </div>
@@ -2182,7 +2184,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                           <div class="flex items-start gap-2.5">
                             <span class="mt-0.5 size-5 shrink-0 rounded-full border border-neutral-300 bg-white" />
                             <div>
-                              <p class="text-xs font-bold text-neutral-800 sm:text-sm">
+                              <p class="text-xs font-semibold text-neutral-800 sm:text-sm">
                                 ANGURIA TONDA TRADIZIONALE A TRANCI · CAT. I
                               </p>
                               <p class="text-[11px] font-medium text-neutral-500">
@@ -2191,13 +2193,13 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                             </div>
                           </div>
                           <div class="shrink-0 text-right">
-                            <p class="text-xs font-bold text-neutral-900 sm:text-sm">
+                            <p class="text-xs font-semibold text-neutral-900 sm:text-sm">
                               0,98 €{' '}
                               <span class="text-[11px] font-normal text-neutral-500">
                                 / kg
                               </span>
                             </p>
-                            <p class="text-[10px] font-medium text-neutral-400">
+                            <p class="text-[10px] font-medium text-neutral-500">
                               posizione 2
                             </p>
                           </div>
@@ -2214,7 +2216,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </button>
                       <button
                         type="button"
-                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#158154] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-[#126b46]"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-action px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-action-hover"
                       >
                         <span>Conferma abbinamento</span>
                       </button>
@@ -2226,11 +2228,11 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           </div>
         ) : (
           /* =======================================================
-               AUTHENTIC APP SIMULATION: WINE (CANTINA DIGITALE)
+               AUTHENTIC APP SIMULATION: SCORTE (CANTINA DIGITALE)
                ======================================================= */
-          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#f8fafc]">
+          <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-neutral-50">
             {/* Top App Header */}
-            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200/80 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3">
+            <div class="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3">
               <div class="flex items-center gap-3">
                 {/* Mobile Menu Icon */}
                 <button
@@ -2255,20 +2257,20 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                 {/* Brand Logo */}
                 <div class="flex flex-col">
-                  <span class="text-[10px] font-bold tracking-wider text-[#0e7a4a] uppercase">
+                  <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                     SeasonsJob
                   </span>
-                  <span class="text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
-                    Wine
+                  <span class="text-base font-semibold tracking-tight text-scorte sm:text-lg">
+                    Scorte
                   </span>
                 </div>
 
                 {/* Location / Cellar selector */}
-                <div class="hidden items-center gap-2 border-l border-neutral-200/80 pl-3.5 md:flex">
-                  <span class="text-[9px] font-bold tracking-wider text-neutral-400 uppercase">
+                <div class="hidden items-center gap-2 border-l border-neutral-200 pl-3.5 md:flex">
+                  <span class="text-[9px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                     Cantina
                   </span>
-                  <div class="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-2.5 py-1 text-xs font-bold text-neutral-800 shadow-2xs">
+                  <div class="flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50/80 px-2.5 py-1 text-xs font-semibold text-neutral-800 shadow-2xs">
                     <svg
                       class="size-3.5 text-neutral-500"
                       viewBox="0 0 24 24"
@@ -2284,7 +2286,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     </svg>
                     <span>Cantina Principale · Helvetia</span>
                     <svg
-                      class="size-3 text-neutral-400"
+                      class="size-3 text-neutral-500"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -2300,8 +2302,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
               {/* Status Badge */}
               <div class="flex items-center gap-2 sm:gap-2.5">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-[#0e7a4a]">
-                  <span class="size-1.5 rounded-full bg-[#0e7a4a] animate-pulse" />
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-700">
+                  <span class="size-1.5 rounded-full bg-success" />
                   Inventario sincronizzato
                 </span>
               </div>
@@ -2312,7 +2314,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               {/* Header: Scansione Rapida */}
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/60 pb-2.5">
                 <div>
-                  <h3 class="text-xl font-black tracking-tight text-neutral-900 sm:text-2xl">
+                  <h3 class="text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl">
                     Scansione Rapida
                   </h3>
                   <p class="text-[11px] font-medium text-neutral-500 sm:text-xs">
@@ -2321,7 +2323,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                   </p>
                 </div>
                 <div class="hidden items-center gap-2 text-xs font-semibold text-neutral-500 sm:flex">
-                  <span class="inline-flex size-2 rounded-full bg-emerald-500" />
+                  <span class="inline-flex size-2 rounded-full bg-success" />
                   Scanner ottico pronto · Barcode / QR / NFC
                 </div>
               </div>
@@ -2335,7 +2337,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0284c7] px-3.5 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#0369a1]"
+                        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-action px-3.5 py-2.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         <svg
                           class="size-4"
@@ -2354,10 +2356,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                       <button
                         type="button"
-                        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-neutral-200/90 bg-[#f1f5f9] px-3.5 py-2.5 text-xs font-bold text-neutral-800 shadow-2xs transition-colors hover:bg-neutral-200/80"
+                        class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-3.5 py-2.5 text-xs font-semibold text-neutral-800 shadow-2xs transition-colors hover:bg-neutral-200/80"
                       >
                         <svg
-                          class="size-4 text-amber-500"
+                          class="size-4 text-neutral-600"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -2373,7 +2375,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                     <button
                       type="button"
-                      class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1e5d38] px-4 py-2.5 text-sm font-bold text-white shadow-2xs transition-colors hover:bg-[#16492c]"
+                      class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                     >
                       <svg
                         class="size-4"
@@ -2393,7 +2395,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                   {/* Section Label */}
                   <div class="pt-1">
-                    <p class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                    <p class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                       I miei ultimi movimenti
                     </p>
                   </div>
@@ -2403,43 +2405,43 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Card 1: Pinot Nero (Active default) */}
                     <button
                       type="button"
-                      data-wine-target="pinot-nero"
-                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-300 bg-[#f0fdf4]/30 p-3 text-left shadow-2xs ring-2 ring-[#158154] transition-all hover:shadow-xs"
+                      data-scorte-target="pinot-nero"
+                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-300 bg-scorte-tint p-3 text-left shadow-2xs ring-2 ring-scorte transition-all hover:shadow-xs"
                     >
                       {/* Red Left Accent Stripe */}
-                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-rose-500" />
+                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-neutral-300" />
 
                       <div class="ml-2 flex-1 space-y-1.5">
                         {/* Header Row */}
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <span class="text-xs font-black tracking-tight text-neutral-900">
+                            <span class="text-xs font-semibold tracking-tight text-neutral-900">
                               SCARICO
                             </span>
-                            <span class="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
+                            <span class="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold text-neutral-700">
                               Vendita
                             </span>
                           </div>
                           <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-medium text-neutral-400">
+                            <span class="text-[11px] font-medium text-neutral-500">
                               12 set, 13:48
                             </span>
-                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-black text-neutral-900">
+                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-900">
                               1{' '}
-                              <span class="ml-1 text-[9px] font-bold text-neutral-500 uppercase">
+                              <span class="ml-1 text-[9px] font-semibold text-neutral-500 uppercase">
                                 BT
                               </span>
                             </span>
                           </div>
                         </div>
 
-                        {/* Wine Row */}
+                        {/* Bottle row */}
                         <div class="flex items-center gap-2 text-xs">
-                          <span class="size-2 shrink-0 rounded-full bg-emerald-600" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="size-2 shrink-0 rounded-full bg-neutral-400" />
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Vino
                           </span>
-                          <span class="truncate font-bold text-neutral-900">
+                          <span class="truncate font-semibold text-neutral-900">
                             PINOT NERO Blauburgunder
                           </span>
                         </div>
@@ -2447,10 +2449,12 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                         {/* Vintage Row */}
                         <div class="flex items-center gap-2 text-xs">
                           <span class="size-2 shrink-0 rounded-full border border-neutral-400" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Annata
                           </span>
-                          <span class="font-bold text-neutral-900">2025</span>
+                          <span class="font-semibold text-neutral-900">
+                            2025
+                          </span>
                         </div>
                       </div>
                     </button>
@@ -2458,43 +2462,43 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Card 2: Balzicco */}
                     <button
                       type="button"
-                      data-wine-target="balzicco"
-                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200/90 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                      data-scorte-target="balzicco"
+                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                     >
                       {/* Red Left Accent Stripe */}
-                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-rose-500" />
+                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-neutral-300" />
 
                       <div class="ml-2 flex-1 space-y-1.5">
                         {/* Header Row */}
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <span class="text-xs font-black tracking-tight text-neutral-900">
+                            <span class="text-xs font-semibold tracking-tight text-neutral-900">
                               SCARICO
                             </span>
-                            <span class="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
+                            <span class="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold text-neutral-700">
                               Vendita
                             </span>
                           </div>
                           <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-medium text-neutral-400">
+                            <span class="text-[11px] font-medium text-neutral-500">
                               12 set, 13:47
                             </span>
-                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-black text-neutral-900">
+                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-900">
                               1{' '}
-                              <span class="ml-1 text-[9px] font-bold text-neutral-500 uppercase">
+                              <span class="ml-1 text-[9px] font-semibold text-neutral-500 uppercase">
                                 BT
                               </span>
                             </span>
                           </div>
                         </div>
 
-                        {/* Wine Row */}
+                        {/* Bottle row */}
                         <div class="flex items-center gap-2 text-xs">
-                          <span class="size-2 shrink-0 rounded-full bg-emerald-600" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="size-2 shrink-0 rounded-full bg-neutral-400" />
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Vino
                           </span>
-                          <span class="truncate font-bold text-neutral-900">
+                          <span class="truncate font-semibold text-neutral-900">
                             Balzicco Collio Friulano
                           </span>
                         </div>
@@ -2502,10 +2506,12 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                         {/* Vintage Row */}
                         <div class="flex items-center gap-2 text-xs">
                           <span class="size-2 shrink-0 rounded-full border border-neutral-400" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Annata
                           </span>
-                          <span class="font-bold text-neutral-900">2023</span>
+                          <span class="font-semibold text-neutral-900">
+                            2023
+                          </span>
                         </div>
                       </div>
                     </button>
@@ -2513,43 +2519,43 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Card 3: D.Vino */}
                     <button
                       type="button"
-                      data-wine-target="dvino"
-                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200/90 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                      data-scorte-target="dvino"
+                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                     >
                       {/* Red Left Accent Stripe */}
-                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-rose-500" />
+                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-neutral-300" />
 
                       <div class="ml-2 flex-1 space-y-1.5">
                         {/* Header Row */}
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <span class="text-xs font-black tracking-tight text-neutral-900">
+                            <span class="text-xs font-semibold tracking-tight text-neutral-900">
                               SCARICO
                             </span>
-                            <span class="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
+                            <span class="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold text-neutral-700">
                               Vendita
                             </span>
                           </div>
                           <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-medium text-neutral-400">
+                            <span class="text-[11px] font-medium text-neutral-500">
                               12 set, 13:47
                             </span>
-                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-black text-neutral-900">
+                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-900">
                               1{' '}
-                              <span class="ml-1 text-[9px] font-bold text-neutral-500 uppercase">
+                              <span class="ml-1 text-[9px] font-semibold text-neutral-500 uppercase">
                                 BT
                               </span>
                             </span>
                           </div>
                         </div>
 
-                        {/* Wine Row */}
+                        {/* Bottle row */}
                         <div class="flex items-center gap-2 text-xs">
-                          <span class="size-2 shrink-0 rounded-full bg-emerald-600" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="size-2 shrink-0 rounded-full bg-neutral-400" />
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Vino
                           </span>
-                          <span class="truncate font-bold text-neutral-900">
+                          <span class="truncate font-semibold text-neutral-900">
                             D.Vino Monferrato
                           </span>
                         </div>
@@ -2557,10 +2563,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                         {/* Vintage Row */}
                         <div class="flex items-center gap-2 text-xs">
                           <span class="size-2 shrink-0 rounded-full border border-neutral-400" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Annata
                           </span>
-                          <span class="font-bold text-neutral-900">NV</span>
+                          <span class="font-semibold text-neutral-900">NV</span>
                         </div>
                       </div>
                     </button>
@@ -2568,43 +2574,43 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Card 4: Trebbiano */}
                     <button
                       type="button"
-                      data-wine-target="trebbiano"
-                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200/90 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
+                      data-scorte-target="trebbiano"
+                      class="group relative flex w-full cursor-pointer overflow-hidden rounded-xl border border-neutral-200 bg-white p-3 text-left shadow-2xs transition-all hover:border-neutral-300 hover:shadow-xs"
                     >
                       {/* Red Left Accent Stripe */}
-                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-rose-500" />
+                      <span class="absolute inset-y-0 left-0 w-1.5 rounded-l bg-neutral-300" />
 
                       <div class="ml-2 flex-1 space-y-1.5">
                         {/* Header Row */}
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <span class="text-xs font-black tracking-tight text-neutral-900">
+                            <span class="text-xs font-semibold tracking-tight text-neutral-900">
                               SCARICO
                             </span>
-                            <span class="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
+                            <span class="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-semibold text-neutral-700">
                               Vendita
                             </span>
                           </div>
                           <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-medium text-neutral-400">
+                            <span class="text-[11px] font-medium text-neutral-500">
                               12 set, 13:45
                             </span>
-                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-black text-neutral-900">
+                            <span class="inline-flex items-center rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-900">
                               1{' '}
-                              <span class="ml-1 text-[9px] font-bold text-neutral-500 uppercase">
+                              <span class="ml-1 text-[9px] font-semibold text-neutral-500 uppercase">
                                 BT
                               </span>
                             </span>
                           </div>
                         </div>
 
-                        {/* Wine Row */}
+                        {/* Bottle row */}
                         <div class="flex items-center gap-2 text-xs">
-                          <span class="size-2 shrink-0 rounded-full bg-emerald-600" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="size-2 shrink-0 rounded-full bg-neutral-400" />
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Vino
                           </span>
-                          <span class="truncate font-bold text-neutral-900">
+                          <span class="truncate font-semibold text-neutral-900">
                             TREBBIANO - JASCI
                           </span>
                         </div>
@@ -2612,37 +2618,39 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                         {/* Vintage Row */}
                         <div class="flex items-center gap-2 text-xs">
                           <span class="size-2 shrink-0 rounded-full border border-neutral-400" />
-                          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
+                          <span class="text-[10px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                             Annata
                           </span>
-                          <span class="font-bold text-neutral-900">2024</span>
+                          <span class="font-semibold text-neutral-900">
+                            2024
+                          </span>
                         </div>
                       </div>
                     </button>
                   </div>
                 </div>
 
-                {/* Right Column: Wine Inspection & Cellar Detail Panel (md:col-span-5) */}
+                {/* Right Column: Bottle Inspection & Cellar Detail Panel (md:col-span-5) */}
                 <div class="md:col-span-5">
                   {/* Panel 1: Pinot Nero */}
                   <div
-                    data-wine-panel="pinot-nero"
-                    class="space-y-3 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs"
+                    data-scorte-panel="pinot-nero"
+                    class="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs"
                   >
                     <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
-                      <span class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                      <span class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                         Scheda Bottiglia
                       </span>
-                      <span class="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-800">
                         In Carta · Tavolo 14
                       </span>
                     </div>
 
                     <div>
-                      <span class="text-[10px] font-semibold text-rose-600 uppercase">
+                      <span class="micro-label text-[10px]">
                         Alto Adige DOC · Vino Rosso
                       </span>
-                      <h4 class="font-serif text-lg font-bold text-neutral-900">
+                      <h4 class="text-lg font-semibold text-neutral-900">
                         Pinot Nero Blauburgunder
                       </h4>
                       <p class="text-xs text-neutral-500">
@@ -2653,31 +2661,31 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     {/* Metrics 2x2 Grid */}
                     <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Giacenza cantina
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           18 BT{' '}
-                          <span class="text-[10px] font-semibold text-emerald-600">
+                          <span class="text-[10px] font-semibold text-neutral-800">
                             (Ottimale)
                           </span>
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Posizione
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           Scaffale B4 · R2
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Prezzo in carta
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           46,00 €{' '}
                           <span class="text-[10px] font-normal text-neutral-500">
                             (Cal. 8,50 €)
@@ -2686,20 +2694,20 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Temperatura
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           16° - 18° C
                         </p>
                       </div>
                     </div>
 
                     {/* Sommelier Service Notes */}
-                    <div class="rounded-xl border border-amber-200/60 bg-amber-50/50 p-2.5 text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                    <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5 text-xs">
+                      <div class="flex items-center gap-1.5 font-semibold text-ink">
                         <svg
-                          class="size-3.5 text-amber-600"
+                          class="size-3.5 text-neutral-500"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -2722,7 +2730,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="flex items-center gap-2 pt-1">
                       <button
                         type="button"
-                        class="flex-1 cursor-pointer rounded-xl bg-[#158154] py-2 text-center text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126b46]"
+                        class="flex-1 cursor-pointer rounded-xl bg-action py-2 text-center text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         Scarica 1 BT (Tavolo)
                       </button>
@@ -2737,23 +2745,23 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                   {/* Panel 2: Balzicco */}
                   <div
-                    data-wine-panel="balzicco"
-                    class="hidden space-y-3 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs"
+                    data-scorte-panel="balzicco"
+                    class="hidden space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs"
                   >
                     <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
-                      <span class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                      <span class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                         Scheda Bottiglia
                       </span>
-                      <span class="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-800">
                         In Carta · Servizio
                       </span>
                     </div>
 
                     <div>
-                      <span class="text-[10px] font-semibold text-emerald-600 uppercase">
+                      <span class="micro-label text-[10px]">
                         Friuli Colli Orientali DOC · Bianco
                       </span>
-                      <h4 class="font-serif text-lg font-bold text-neutral-900">
+                      <h4 class="text-lg font-semibold text-neutral-900">
                         Balzicco Collio Friulano
                       </h4>
                       <p class="text-xs text-neutral-500">
@@ -2763,31 +2771,31 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                     <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Giacenza cantina
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           24 BT{' '}
-                          <span class="text-[10px] font-semibold text-emerald-600">
+                          <span class="text-[10px] font-semibold text-neutral-800">
                             (Disponibile)
                           </span>
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Posizione
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           Scaffale A2 · R3
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Prezzo in carta
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           38,00 €{' '}
                           <span class="text-[10px] font-normal text-neutral-500">
                             (Cal. 7,00 €)
@@ -2796,19 +2804,19 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Temperatura
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           10° - 12° C
                         </p>
                       </div>
                     </div>
 
-                    <div class="rounded-xl border border-amber-200/60 bg-amber-50/50 p-2.5 text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                    <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5 text-xs">
+                      <div class="flex items-center gap-1.5 font-semibold text-ink">
                         <svg
-                          class="size-3.5 text-amber-600"
+                          class="size-3.5 text-neutral-500"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -2830,7 +2838,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="flex items-center gap-2 pt-1">
                       <button
                         type="button"
-                        class="flex-1 cursor-pointer rounded-xl bg-[#158154] py-2 text-center text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126b46]"
+                        class="flex-1 cursor-pointer rounded-xl bg-action py-2 text-center text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         Scarica 1 BT (Tavolo)
                       </button>
@@ -2845,23 +2853,23 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                   {/* Panel 3: D.Vino */}
                   <div
-                    data-wine-panel="dvino"
-                    class="hidden space-y-3 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs"
+                    data-scorte-panel="dvino"
+                    class="hidden space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs"
                   >
                     <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
-                      <span class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                      <span class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                         Scheda Bottiglia
                       </span>
-                      <span class="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-800">
                         In Carta · Sala
                       </span>
                     </div>
 
                     <div>
-                      <span class="text-[10px] font-semibold text-rose-600 uppercase">
+                      <span class="micro-label text-[10px]">
                         Monferrato Rosso DOC · Rosso
                       </span>
-                      <h4 class="font-serif text-lg font-bold text-neutral-900">
+                      <h4 class="text-lg font-semibold text-neutral-900">
                         D.Vino Monferrato
                       </h4>
                       <p class="text-xs text-neutral-500">
@@ -2871,31 +2879,31 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                     <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Giacenza cantina
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           14 BT{' '}
-                          <span class="text-[10px] font-semibold text-amber-600">
+                          <span class="text-[10px] font-semibold text-neutral-800">
                             (In esaurimento)
                           </span>
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Posizione
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           Scaffale C1 · R1
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Prezzo in carta
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           32,00 €{' '}
                           <span class="text-[10px] font-normal text-neutral-500">
                             (Cal. 6,50 €)
@@ -2904,19 +2912,19 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Temperatura
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           16° - 17° C
                         </p>
                       </div>
                     </div>
 
-                    <div class="rounded-xl border border-amber-200/60 bg-amber-50/50 p-2.5 text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                    <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5 text-xs">
+                      <div class="flex items-center gap-1.5 font-semibold text-ink">
                         <svg
-                          class="size-3.5 text-amber-600"
+                          class="size-3.5 text-neutral-500"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -2938,7 +2946,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="flex items-center gap-2 pt-1">
                       <button
                         type="button"
-                        class="flex-1 cursor-pointer rounded-xl bg-[#158154] py-2 text-center text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126b46]"
+                        class="flex-1 cursor-pointer rounded-xl bg-action py-2 text-center text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         Scarica 1 BT (Tavolo)
                       </button>
@@ -2953,23 +2961,23 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                   {/* Panel 4: Trebbiano */}
                   <div
-                    data-wine-panel="trebbiano"
-                    class="hidden space-y-3 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-2xs"
+                    data-scorte-panel="trebbiano"
+                    class="hidden space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xs"
                   >
                     <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
-                      <span class="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                      <span class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                         Scheda Bottiglia
                       </span>
-                      <span class="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-800">
                         In Carta · Terrazza
                       </span>
                     </div>
 
                     <div>
-                      <span class="text-[10px] font-semibold text-emerald-600 uppercase">
+                      <span class="micro-label text-[10px]">
                         Trebbiano d'Abruzzo DOC · Bio
                       </span>
-                      <h4 class="font-serif text-lg font-bold text-neutral-900">
+                      <h4 class="text-lg font-semibold text-neutral-900">
                         Trebbiano - Jasci
                       </h4>
                       <p class="text-xs text-neutral-500">
@@ -2979,31 +2987,31 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
                     <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Giacenza cantina
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           31 BT{' '}
-                          <span class="text-[10px] font-semibold text-emerald-600">
+                          <span class="text-[10px] font-semibold text-neutral-800">
                             (Ottimale)
                           </span>
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Posizione
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           Scaffale A6 · R2
                         </p>
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Prezzo in carta
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           29,00 €{' '}
                           <span class="text-[10px] font-normal text-neutral-500">
                             (Cal. 6,00 €)
@@ -3012,19 +3020,19 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                       </div>
 
                       <div class="rounded-xl border border-neutral-100 bg-neutral-50/70 p-2.5">
-                        <span class="text-[10px] font-bold text-neutral-400 uppercase">
+                        <span class="text-[10px] font-semibold text-neutral-500 uppercase">
                           Temperatura
                         </span>
-                        <p class="mt-0.5 font-extrabold text-neutral-900">
+                        <p class="mt-0.5 font-semibold text-neutral-900">
                           8° - 10° C
                         </p>
                       </div>
                     </div>
 
-                    <div class="rounded-xl border border-amber-200/60 bg-amber-50/50 p-2.5 text-xs">
-                      <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                    <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5 text-xs">
+                      <div class="flex items-center gap-1.5 font-semibold text-ink">
                         <svg
-                          class="size-3.5 text-amber-600"
+                          class="size-3.5 text-neutral-500"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -3047,7 +3055,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <div class="flex items-center gap-2 pt-1">
                       <button
                         type="button"
-                        class="flex-1 cursor-pointer rounded-xl bg-[#158154] py-2 text-center text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#126b46]"
+                        class="flex-1 cursor-pointer rounded-xl bg-action py-2 text-center text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-action-hover"
                       >
                         Scarica 1 BT (Tavolo)
                       </button>
@@ -3064,12 +3072,12 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             </div>
 
             {/* Bottom App Navigation Bar (4 tabs matching real screenshots) */}
-            <div class="mt-auto border-t border-neutral-200/90 bg-white px-4 py-2 sm:px-6">
+            <div class="mt-auto border-t border-neutral-200 bg-white px-4 py-2 sm:px-6">
               <div class="flex items-center justify-around">
                 {/* Tab 1: Scansione (Active) */}
                 <button
                   type="button"
-                  class="flex cursor-pointer flex-col items-center gap-1 text-[#158154]"
+                  class="flex cursor-pointer flex-col items-center gap-1 text-scorte"
                 >
                   <svg
                     class="size-5"
@@ -3088,7 +3096,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     <path d="M7 7h.01" />
                     <path d="M3 15h4v4H3z" />
                   </svg>
-                  <span class="text-[11px] font-black">Scansione</span>
+                  <span class="text-[11px] font-semibold">Scansione</span>
                 </button>
 
                 {/* Tab 2: Inventario */}
@@ -3169,7 +3177,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
       <a
         data-context-link
         href="/soluzioni/comande/"
-        class="inline-flex items-center gap-1 font-semibold text-brand-700 transition-colors hover:text-brand-800"
+        class="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline"
       >
         <span data-context-label>Scopri SeasonsJob Comande</span>
         <span aria-hidden="true">→</span>
@@ -3195,7 +3203,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
     Progressive enhancement for the tablist and stepper counter:
     The panels and counts are server-rendered static HTML, enhanced with zero external dependencies.
   */
-  const TAB_ACTIVE_CLASSES = ['bg-[#333333]', 'text-white'];
+  const TAB_ACTIVE_CLASSES = ['bg-action', 'text-white'];
   const TAB_INACTIVE_CLASSES = [
     'text-neutral-600',
     'hover:bg-neutral-100',
@@ -3221,10 +3229,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
       href: '/soluzioni/procuro/',
       label: 'Scopri SeasonsJob Procuro',
     },
-    wine: {
+    scorte: {
       caption: 'Carta dei vini digitale e inventario cantina',
-      href: '/soluzioni/wine/',
-      label: 'Scopri SeasonsJob Wine',
+      href: '/soluzioni/scorte/',
+      label: 'Scopri SeasonsJob Scorte',
     },
   };
 
@@ -3382,10 +3390,8 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
               b.setAttribute('aria-selected', isActive ? 'true' : 'false');
               b.classList.toggle('border-neutral-900', isActive);
               b.classList.toggle('text-neutral-900', isActive);
-              b.classList.toggle('font-extrabold', isActive);
               b.classList.toggle('border-transparent', !isActive);
               b.classList.toggle('text-neutral-500', !isActive);
-              b.classList.toggle('font-semibold', !isActive);
             });
             tabPanels.forEach((p) => {
               const isActive = p.dataset.lavoroPanel === target;
@@ -3416,9 +3422,9 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
             itemButtons.forEach((b) => {
               const isActive = b.dataset.procuroTarget === target;
               b.classList.toggle('border-2', isActive);
-              b.classList.toggle('border-[#158154]', isActive);
-              b.classList.toggle('bg-[#f0fdf4]/40', isActive);
-              b.classList.toggle('border-neutral-200/90', !isActive);
+              b.classList.toggle('border-procuro', isActive);
+              b.classList.toggle('bg-procuro-tint', isActive);
+              b.classList.toggle('border-neutral-200', !isActive);
               b.classList.toggle('bg-white', !isActive);
             });
             detailPanels.forEach((p) => {
@@ -3430,34 +3436,34 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
       });
   };
 
-  const initWineMasterDetail = (): void => {
+  const initScorteMasterDetail = (): void => {
     document
-      .querySelectorAll<HTMLElement>('[data-tab-panel="wine"]')
+      .querySelectorAll<HTMLElement>('[data-tab-panel="scorte"]')
       .forEach((panel) => {
-        if (panel.dataset.wineReady === 'true') return;
-        panel.dataset.wineReady = 'true';
+        if (panel.dataset.scorteReady === 'true') return;
+        panel.dataset.scorteReady = 'true';
 
         const itemButtons = Array.from(
-          panel.querySelectorAll<HTMLButtonElement>('[data-wine-target]'),
+          panel.querySelectorAll<HTMLButtonElement>('[data-scorte-target]'),
         );
         const detailPanels = Array.from(
-          panel.querySelectorAll<HTMLElement>('[data-wine-panel]'),
+          panel.querySelectorAll<HTMLElement>('[data-scorte-panel]'),
         );
 
         itemButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
-            const target = btn.dataset.wineTarget;
+            const target = btn.dataset.scorteTarget;
             itemButtons.forEach((b) => {
-              const isActive = b.dataset.wineTarget === target;
+              const isActive = b.dataset.scorteTarget === target;
               b.classList.toggle('ring-2', isActive);
-              b.classList.toggle('ring-[#158154]', isActive);
-              b.classList.toggle('bg-[#f0fdf4]/30', isActive);
+              b.classList.toggle('ring-scorte', isActive);
+              b.classList.toggle('bg-scorte-tint', isActive);
               b.classList.toggle('border-neutral-300', isActive);
-              b.classList.toggle('border-neutral-200/90', !isActive);
+              b.classList.toggle('border-neutral-200', !isActive);
               b.classList.toggle('bg-white', !isActive);
             });
             detailPanels.forEach((p) => {
-              const isActive = p.dataset.winePanel === target;
+              const isActive = p.dataset.scortePanel === target;
               p.classList.toggle('hidden', !isActive);
             });
           });
@@ -3473,7 +3479,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
     initSteppers();
     initLavoroSubtabs();
     initProcuroMasterDetail();
-    initWineMasterDetail();
+    initScorteMasterDetail();
   };
 
   initAll();

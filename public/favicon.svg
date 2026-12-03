@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#078660" />
-  <text
-    x="32"
-    y="43"
-    text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="34"
-    font-weight="700"
-    fill="#ffffff"
-  >S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -50 112 100" width="448" height="400" role="img" aria-label="SeasonsJob service bell mark">
+  <title>SeasonsJob service bell</title>
+  <g transform="translate(0,8)">
+    <path d="M-44,26 A44,44 0 0 1 44,26 Z" fill="#111111"/>
+    <rect x="-56" y="30" width="112" height="12" rx="3" fill="#111111"/>
+    <rect x="-5" y="-26" width="10" height="10" fill="#111111"/>
+    <path d="M0,-26 C-14,-34 -14,-50 0,-58 C14,-50 14,-34 0,-26 Z" fill="#0A8A62"/>
+    <path d="M-30,16 A32,32 0 0 1 -16,-6" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
 </svg>

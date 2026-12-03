@@ -58,11 +58,10 @@ const structuredData = {
       </a>
       <h1
         id="page-title"
-        class="mt-5 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.15] tracking-[-0.035em] text-ink"
+        class="mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] text-ink"
         data-page-enter="title"
       >
-        SeasonsJob{' '}
-        <em class="font-normal text-brand-700 italic">{solution.name}</em>
+        SeasonsJob <em>{solution.name}</em>
       </h1>
       <p
         class="mx-auto mt-5 text-xl font-semibold leading-snug text-ink"
@@ -71,15 +70,15 @@ const structuredData = {
         {solution.tagline}
       </p>
       <p
-        class="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-[#626765]"
+        class="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-neutral-600"
         data-page-enter="copy"
       >
         {solution.description}
       </p>
 
       {solution.statusNote && (
-        <p class="mx-auto mt-6 inline-flex items-center gap-2 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-2 text-sm font-medium text-brand-900">
-          <span class="size-2 rounded-full bg-brand-500" />
+        <p class="mx-auto mt-6 inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm font-medium text-neutral-700">
+          <span class="size-2 rounded-full bg-info" />
           {solution.statusNote}
         </p>
       )}
@@ -109,7 +108,7 @@ const structuredData = {
   </section>
 
   <section
-    class="border-b border-neutral-200/80 bg-neutral-50"
+    class="border-b border-neutral-200 bg-neutral-50"
     aria-labelledby="dettagli-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -124,7 +123,7 @@ const structuredData = {
           </p>
           <h2
             id="dettagli-title"
-            class="font-display mt-4 text-[1.75rem] leading-[1.2] text-ink sm:text-[2rem]"
+            class="mt-4 text-[1.75rem] leading-[1.2] text-ink sm:text-[2rem]"
           >
             {solution.intro}
           </h2>
@@ -165,24 +164,22 @@ const structuredData = {
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <h2
         id="altre-title"
-        class="font-display text-[1.75rem] leading-[1.15] text-ink sm:text-[2rem]"
+        class="text-[1.75rem] text-ink sm:text-[2rem]"
         data-reveal="title"
       >
-        Le altre{' '}
-        <em class="font-display font-normal text-brand-700 italic">
-          soluzioni
-        </em>
+        Le altre soluzioni
       </h2>
 
-      <ul class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-200/90 md:grid-cols-3">
+      <ul class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 md:grid-cols-3">
         {others.map((item) => (
-          <li class="group relative bg-white p-6 transition-colors hover:bg-neutral-50 sm:p-7">
-            <span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
+          <li
+            class="group relative bg-white p-6 transition-colors hover:bg-neutral-50 sm:p-7"
+            style={`--accent:var(--color-${item.slug});--tint:var(--color-${item.slug}-tint)`}
+          >
+            <span class="grid size-11 place-items-center rounded-xl bg-(--tint) text-(--accent)">
               <Icon name={item.icon} class="size-5" />
             </span>
-            <p class="mt-5 text-xs font-semibold tracking-[0.12em] text-brand-700 uppercase">
-              {item.area}
-            </p>
+            <p class="micro-label mt-5">{item.area}</p>
             <h3 class="mt-1 text-xl text-ink">
               <a href={item.href} class="after:absolute after:inset-0">
                 {item.name}

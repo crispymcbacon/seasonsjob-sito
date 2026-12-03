@@ -18,7 +18,7 @@ Prefer Astro components for static content. Do not introduce client-side JavaScr
 
 ## Design
 
-When working on UI, layout, typography, branding, visual styling, or motion, read `DESIGN.md` before making design decisions.
+When working on UI, layout, typography, branding, visual styling, motion, or copy, read `BRAND.md` (brand rules, source of truth) and `DESIGN.md` (how they map to this codebase) before making design decisions.
 
 Do not invent new visual conventions that conflict with it.
 

@@ -55,152 +55,135 @@ const FAQS = [
     set:html={JSON.stringify(structuredData)}
   ></script>
   <section
-    class="relative overflow-hidden border-b border-white/10 bg-night"
+    class="border-b border-night-border bg-night"
     aria-labelledby="scrivici-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-      <div class="relative">
-        <div
-          class="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-brand-500/20 blur-3xl"
+      <p class="eyebrow text-night-ink-secondary" data-page-enter="eyebrow">
+        <span
+          class="size-1.5 rounded-[2px] bg-brand-400"
           aria-hidden="true"
-        ></div>
-        <div
-          class="pointer-events-none absolute inset-0 dot-grid dot-grid--dark opacity-20"
-          aria-hidden="true"
-        ></div>
+        ></span>
+        Scrivici
+      </p>
+      <h1
+        id="scrivici-title"
+        class="mt-4 max-w-2xl text-[2.25rem] text-white sm:text-[2.75rem]"
+        data-page-enter="title"
+      >
+        Raccontaci cosa serve <em class="text-brand-300">alla tua struttura</em>
+      </h1>
+      <p
+        class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg"
+        data-page-enter="copy"
+      >
+        Compila i tre campi: si apre una email con le tue risposte, che puoi
+        modificare prima di inviare.
+      </p>
 
-        <div class="relative z-10">
-          <p class="eyebrow text-neutral-400" data-page-enter="eyebrow">
-            <span
-              class="size-1.5 rounded-[2px] bg-brand-400"
-              aria-hidden="true"
-            ></span>
-            Scrivici
-          </p>
-          <h1
-            id="scrivici-title"
-            class="font-display mt-4 max-w-2xl text-[2rem] leading-[1.15] text-white sm:text-[2.5rem]"
-            data-page-enter="title"
-          >
-            Raccontaci cosa serve{' '}
-            <em class="font-display font-normal text-brand-300 italic">
-              alla tua struttura
-            </em>
-          </h1>
-          <p
-            class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg"
-            data-page-enter="copy"
-          >
-            Compila i tre campi: si apre una email con le tue risposte, che puoi
-            modificare prima di inviare.
-          </p>
-
-          <div class="mt-9 grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <form
-              class="space-y-5 lg:col-span-8"
-              data-contact-form
-              data-email={CONTACT_EMAIL}
-              data-page-enter="actions"
+      <div class="mt-9 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <form
+          class="space-y-5 lg:col-span-8"
+          data-contact-form
+          data-email={CONTACT_EMAIL}
+          data-page-enter="actions"
+        >
+          <div>
+            <label
+              for="problema"
+              class="mb-2 block text-sm font-semibold text-white"
             >
-              <div>
-                <label
-                  for="problema"
-                  class="mb-2 block text-sm font-semibold text-white"
-                >
-                  01 · Qual è la difficoltà principale?
-                </label>
-                <textarea
-                  id="problema"
-                  name="problema"
-                  rows="4"
-                  required
-                  placeholder="Es. le comande sono ancora su fogli e in cucina arrivano incomplete…"
-                  class="w-full resize-y rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-base text-white placeholder:text-neutral-500 transition-colors hover:border-white/25 focus:border-brand-300 focus:outline-none"
-                ></textarea>
-              </div>
-
-              <div class="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    for="reparti"
-                    class="mb-2 block text-sm font-semibold text-white"
-                  >
-                    02 · Chi è coinvolto?
-                  </label>
-                  <input
-                    id="reparti"
-                    name="reparti"
-                    type="text"
-                    required
-                    placeholder="Reception, sala, cucina…"
-                    class="min-h-12 w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-base text-white placeholder:text-neutral-500 transition-colors hover:border-white/25 focus:border-brand-300 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    for="partenza"
-                    class="mb-2 block text-sm font-semibold text-white"
-                  >
-                    03 · Quando vorresti partire?
-                  </label>
-                  <input
-                    id="partenza"
-                    name="partenza"
-                    type="text"
-                    required
-                    placeholder="Il prima possibile, estate…"
-                    class="min-h-12 w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-base text-white placeholder:text-neutral-500 transition-colors hover:border-white/25 focus:border-brand-300 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div class="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center">
-                <button
-                  type="submit"
-                  class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 text-base font-medium text-ink shadow-sm transition-colors hover:bg-neutral-100 focus-visible:outline-white"
-                >
-                  Scrivi a SeasonsJob
-                  <Icon name="arrow-right" class="size-4" />
-                </button>
-                <p class="text-xs leading-relaxed text-neutral-500">
-                  Si apre il programma di posta con il messaggio già compilato.
-                </p>
-              </div>
-            </form>
-
-            <aside
-              class="border-t border-white/10 pt-7 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
-              data-page-enter="actions"
-            >
-              <span class="grid size-11 place-items-center rounded-xl border border-white/15 bg-white/10 text-brand-300">
-                <Icon name="mail" class="size-5" />
-              </span>
-              <h3 class="font-sans mt-5 text-base font-semibold tracking-tight text-white">
-                Preferisci scrivere liberamente?
-              </h3>
-              <a
-                href={EMAIL_HREF}
-                class="mt-2 inline-block text-lg font-semibold text-brand-300 underline decoration-white/20 decoration-2 underline-offset-4 transition-colors hover:text-white"
-              >
-                {CONTACT_EMAIL}
-              </a>
-              <div class="mt-6 rounded-xl border border-brand-400/25 bg-brand-500/10 p-4">
-                <p class="flex items-center gap-2 text-sm font-semibold text-white">
-                  <span
-                    class="size-2 rounded-[2px] bg-brand-400"
-                    aria-hidden="true"
-                  ></span>
-                  Telefono e WhatsApp
-                </p>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-300">
-                  Scrivici a info@seasonsjob.it e ti passiamo il contatto
-                  diretto.
-                </p>
-              </div>
-            </aside>
+              01 · Qual è la difficoltà principale?
+            </label>
+            <textarea
+              id="problema"
+              name="problema"
+              rows="4"
+              required
+              placeholder="Es. le comande sono ancora su fogli e in cucina arrivano incomplete…"
+              class="w-full resize-y rounded-xl border border-night-border bg-night-raised px-4 py-3 text-base text-white placeholder:text-night-ink-secondary transition-colors hover:border-neutral-500 focus:border-brand-400"
+            ></textarea>
           </div>
-        </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="reparti"
+                class="mb-2 block text-sm font-semibold text-white"
+              >
+                02 · Chi è coinvolto?
+              </label>
+              <input
+                id="reparti"
+                name="reparti"
+                type="text"
+                required
+                placeholder="Reception, sala, cucina…"
+                class="min-h-12 w-full rounded-xl border border-night-border bg-night-raised px-4 py-3 text-base text-white placeholder:text-night-ink-secondary transition-colors hover:border-neutral-500 focus:border-brand-400"
+              />
+            </div>
+
+            <div>
+              <label
+                for="partenza"
+                class="mb-2 block text-sm font-semibold text-white"
+              >
+                03 · Quando vorresti partire?
+              </label>
+              <input
+                id="partenza"
+                name="partenza"
+                type="text"
+                required
+                placeholder="Il prima possibile, estate…"
+                class="min-h-12 w-full rounded-xl border border-night-border bg-night-raised px-4 py-3 text-base text-white placeholder:text-night-ink-secondary transition-colors hover:border-neutral-500 focus:border-brand-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center">
+            <button
+              type="submit"
+              class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 text-base font-medium text-ink transition-colors duration-150 hover:bg-neutral-100"
+            >
+              Scrivi a SeasonsJob
+              <Icon name="arrow-right" class="size-4" />
+            </button>
+            <p class="text-xs leading-relaxed text-night-ink-secondary">
+              Si apre il programma di posta con il messaggio già compilato.
+            </p>
+          </div>
+        </form>
+
+        <aside
+          class="border-t border-night-border pt-7 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+          data-page-enter="actions"
+        >
+          <span class="grid size-11 place-items-center rounded-xl border border-night-border bg-night-raised text-brand-400">
+            <Icon name="mail" class="size-5" />
+          </span>
+          <h3 class="font-sans mt-5 text-base font-semibold tracking-tight text-white">
+            Preferisci scrivere liberamente?
+          </h3>
+          <a
+            href={EMAIL_HREF}
+            class="mt-2 inline-block text-lg font-semibold text-brand-400 underline decoration-brand-400/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-400"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          <div class="mt-6 rounded-xl border border-night-border bg-night-raised p-4">
+            <p class="flex items-center gap-2 text-sm font-semibold text-white">
+              <span
+                class="size-2 rounded-[2px] bg-brand-400"
+                aria-hidden="true"
+              ></span>
+              Telefono e WhatsApp
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-night-ink-secondary">
+              Scrivici a info@seasonsjob.it e ti passiamo il contatto diretto.
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -232,7 +215,7 @@ const FAQS = [
     });
   </script>
   <section
-    class="border-b border-neutral-200/80 bg-neutral-50"
+    class="border-b border-neutral-200 bg-neutral-50"
     aria-labelledby="dopo-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -247,16 +230,13 @@ const FAQS = [
           </p>
           <h2
             id="dopo-title"
-            class="font-display mt-4 text-[2rem] leading-[1.15] text-ink sm:text-[2.35rem]"
+            class="mt-4 text-[2rem] text-ink sm:text-[2.375rem]"
           >
-            Domande{' '}
-            <em class="font-display font-normal text-brand-700 italic">
-              frequenti
-            </em>
+            Domande frequenti
           </h2>
           <a
             href="/soluzioni/"
-            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"
           >
             Esplora tutte le soluzioni
             <Icon name="arrow-right" class="size-4" />
@@ -264,7 +244,7 @@ const FAQS = [
         </div>
 
         <div class="lg:col-span-8">
-          <dl class="divide-y divide-neutral-200/90 border-y border-neutral-200/90">
+          <dl class="divide-y divide-neutral-200 border-y border-neutral-200">
             {FAQS.map((item) => (
               <div class="grid gap-2 py-6 sm:grid-cols-5 sm:gap-8">
                 <dt class="font-semibold text-ink sm:col-span-2">

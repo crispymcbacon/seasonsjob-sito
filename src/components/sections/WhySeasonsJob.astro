@@ -1,47 +1,31 @@
 ---
 /*
-  "Perché SeasonsJob" section.
-  Dark section with a bento grid of light cards and UI fragments
-  showcasing sector-focused product principles.
+"Perché SeasonsJob" section.
+  Bento grid of cards with small product fragments showing
+  sector-focused product principles.
 */
 ---
 
-<section
-  id="perche-seasonsjob"
-  class="relative overflow-hidden bg-[#141816] text-white"
->
-  {/* Ambient emerald background glows */}
-  <div
-    class="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(7,134,96,0.22),transparent_70%)]"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="pointer-events-none absolute inset-x-0 -bottom-24 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(7,134,96,0.15),transparent_70%)]"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+<section id="perche-seasonsjob" class="border-b border-neutral-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
     {/* Section Header */}
     <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-      <p class="eyebrow text-neutral-400" data-reveal="fade">
+      <p class="eyebrow" data-reveal="fade">
         <span
-          class="size-1.5 rounded-[2px] bg-brand-400"
+          class="size-1.5 rounded-[2px] bg-brand-500"
           aria-hidden="true"
         ></span>
         Perché SeasonsJob
       </p>
       <h2
-        class="font-display mt-4 text-[2rem] leading-[1.15] text-white sm:text-[2.5rem] md:text-[2.875rem]"
+        class="mt-4 text-[2rem] text-ink sm:text-[2.375rem] md:text-[2.75rem]"
         data-reveal="title"
       >
-        Un modo di fare software{' '}
-        <em class="font-display font-normal text-brand-300 italic">
-          vicino a chi lo usa
-        </em>
+        Un modo di fare software vicino a chi lo usa
       </h2>
 
       <p
-        class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300"
+        class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600"
         data-reveal
         data-reveal-delay="1"
       >
@@ -50,22 +34,22 @@
       </p>
     </div>
 
-    {/* 3-Column Asymmetric Bento Grid - light cards on dark section */}
+    {/* 3-Column Asymmetric Bento Grid */}
     <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 sm:mt-16">
       {/* ================= COLUMN 1 ================= */}
       <div class="flex flex-col gap-6">
         {/* Card 1 (Taller): Nati dai flussi reali */}
         <div
           data-reveal="scale"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: Floating notification & service prompt */}
-          <div class="relative mb-8 flex min-h-[210px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[210px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             <div class="w-full max-w-[270px] space-y-3">
-              <div class="flex items-center justify-between text-[0.6875rem] font-semibold tracking-wider text-neutral-500 uppercase">
+              <div class="flex items-center justify-between text-[0.6875rem] font-semibold tracking-[0.08em] text-neutral-500 uppercase">
                 <span>Servizio di sala</span>
-                <span class="inline-flex items-center gap-1 text-brand-600">
-                  <span class="size-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                <span class="inline-flex items-center gap-1 text-neutral-600">
+                  <span class="size-1.5 rounded-full bg-info"></span>
                   In corso
                 </span>
               </div>
@@ -79,10 +63,10 @@
               </div>
 
               {/* System action confirmation */}
-              <div class="why-confirm rounded-xl border border-brand-500/30 bg-brand-50 p-3 text-[0.75rem] text-brand-800">
-                <p class="flex items-center gap-1.5 font-semibold text-brand-700">
+              <div class="why-confirm rounded-xl border border-neutral-200 bg-white p-3 text-[0.75rem] text-ink">
+                <p class="flex items-center gap-1.5 font-semibold">
                   <svg
-                    class="size-3.5 shrink-0 text-brand-600"
+                    class="size-3.5 shrink-0 text-success"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -92,7 +76,7 @@
                   </svg>
                   Comanda aggiornata in cucina
                 </p>
-                <p class="mt-0.5 text-[0.6875rem] text-brand-700/80">
+                <p class="mt-0.5 text-[0.6875rem] text-neutral-600">
                   Allergene segnalato · timer sincronizzato
                 </p>
               </div>
@@ -103,7 +87,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Nati dai flussi reali
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Partiamo da come si lavora in reception, in sala, in cucina e in
               cantina.
             </p>
@@ -113,14 +97,14 @@
         {/* Card 2 (Shorter): Solo settore alberghiero */}
         <div
           data-reveal="scale"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: Overlapping sector badges */}
-          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             <div class="relative flex items-center justify-center">
               {/* Document 1: HACCP */}
-              <div class="why-float relative z-0 -mr-4 -rotate-6 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-                <span class="block text-xs font-bold tracking-wider text-rose-600 uppercase">
+              <div class="relative z-0 -mr-4 -rotate-6 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+                <span class="block text-xs font-semibold tracking-[0.08em] text-neutral-700 uppercase">
                   HACCP
                 </span>
                 <span class="mt-1 block text-[0.6875rem] text-neutral-500">
@@ -129,8 +113,8 @@
               </div>
 
               {/* Document 2: Turni */}
-              <div class="why-float relative z-10 rotate-3 [animation-delay:-1.3s] rounded-xl border border-brand-500/40 bg-brand-50 p-4 shadow-md">
-                <span class="block text-xs font-bold tracking-wider text-brand-600 uppercase">
+              <div class="relative z-10 rotate-3 rounded-xl border border-lavoro/30 bg-lavoro-tint p-4 shadow-xs">
+                <span class="block text-xs font-semibold tracking-[0.08em] text-lavoro-on-tint uppercase">
                   CCNL
                 </span>
                 <span class="mt-1 block text-[0.6875rem] text-neutral-800 font-medium">
@@ -139,9 +123,9 @@
               </div>
 
               {/* Document 3: Cantina */}
-              <div class="why-float relative z-0 -ml-4 rotate-12 [animation-delay:-2.6s] rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-                <span class="block text-xs font-bold tracking-wider text-amber-600 uppercase">
-                  WINE
+              <div class="relative z-0 -ml-4 rotate-12 rounded-xl border border-neutral-200 bg-white p-4 shadow-xs">
+                <span class="block text-xs font-semibold tracking-[0.08em] text-scorte uppercase">
+                  Scorte
                 </span>
                 <span class="mt-1 block text-[0.6875rem] text-neutral-500">
                   428 referenze
@@ -154,7 +138,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Solo settore alberghiero
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Lavoriamo solo con hotel e ristoranti: stagionalità, turni
               spezzati, fornitori locali, ritmi del servizio.
             </p>
@@ -168,10 +152,10 @@
         <div
           data-reveal="scale"
           data-reveal-delay="1"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: one big action, one tap */}
-          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             <div class="w-full max-w-[220px] rounded-xl border border-neutral-200 bg-white p-3 shadow-sm">
               <div class="flex items-center justify-between text-[0.6875rem] text-neutral-500">
                 <span class="font-semibold text-neutral-800">
@@ -181,7 +165,7 @@
               </div>
 
               <div class="relative mt-3">
-                <div class="flex items-center justify-center gap-2 rounded-lg bg-brand-500 py-3 text-sm font-semibold text-white">
+                <div class="flex items-center justify-center gap-2 rounded-lg bg-action py-3 text-sm font-semibold text-white">
                   <svg
                     class="size-4"
                     viewBox="0 0 24 24"
@@ -201,7 +185,7 @@
                   class="absolute right-6 -bottom-3 grid place-items-center"
                   aria-hidden="true"
                 >
-                  <span class="absolute size-8 rounded-full bg-brand-500/25 motion-safe:animate-ping"></span>
+                  <span class="absolute size-8 rounded-full bg-neutral-900/15 motion-safe:animate-ping"></span>
                   <span class="relative size-4 rounded-full border-2 border-neutral-800 bg-white/70 shadow-md"></span>
                 </span>
               </div>
@@ -209,7 +193,7 @@
               <div class="mt-4 flex items-center justify-between text-[0.6875rem] text-neutral-500">
                 <span>Un tocco, niente menu</span>
                 <span class="flex gap-1" aria-hidden="true">
-                  <span class="size-1.5 rounded-full bg-brand-500"></span>
+                  <span class="size-1.5 rounded-full bg-neutral-700"></span>
                   <span class="size-1.5 rounded-full bg-neutral-200"></span>
                   <span class="size-1.5 rounded-full bg-neutral-200"></span>
                 </span>
@@ -221,7 +205,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Pratici, zero formazione
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Poche funzioni chiare, senza decine di opzioni che nessuno apre.
               Il personale li usa da subito, senza manuali.
             </p>
@@ -232,14 +216,13 @@
         <div
           data-reveal="scale"
           data-reveal-delay="1"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: Connected Node Flow Diagram */}
-          <div class="relative mb-8 flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             {/* Top trigger pill */}
             <div class="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 shadow-xs">
-              <span class="text-amber-600">⚡</span>
-              <span>Trigger: Comanda chiusa</span>
+              <span>Quando: comanda chiusa</span>
             </div>
 
             {/* Connecting dashed line */}
@@ -247,7 +230,7 @@
 
             {/* Central node cluster */}
             <div class="flex items-center gap-3">
-              <span class="why-glow grid size-9 place-items-center rounded-xl bg-brand-500 text-xs font-bold text-white shadow-sm">
+              <span class="grid size-9 place-items-center rounded-xl bg-brand-500 text-xs font-semibold text-white">
                 S
               </span>
               <span class="why-flow-x h-0.5 w-4"></span>
@@ -261,8 +244,8 @@
 
             {/* Bottom action pill */}
             <div class="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 shadow-xs">
-              <span class="text-brand-600">✓</span>
-              <span>Azione: Riconciliazione inventario</span>
+              <span class="text-success">✓</span>
+              <span>Poi: inventario aggiornato</span>
             </div>
           </div>
 
@@ -270,7 +253,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Reparti collegati
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Tavoli, acquisti, inventario: le informazioni passano da un
               reparto all'altro senza fogli sparsi o telefonate.
             </p>
@@ -284,10 +267,10 @@
         <div
           data-reveal="scale"
           data-reveal-delay="2"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: Search bar with floating contextual tags */}
-          <div class="relative mb-8 flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             {/* Search Input Bar */}
             <div class="flex w-full items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-600 shadow-xs">
               <svg
@@ -312,7 +295,7 @@
               <span class="rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[0.6875rem] font-medium text-neutral-600 shadow-xs">
                 Turno Sous Chef (Venerdì)
               </span>
-              <span class="why-glow rounded-full border border-brand-500/40 bg-brand-50 px-2.5 py-1 text-[0.6875rem] font-medium text-brand-700 shadow-xs">
+              <span class="rounded-full border border-comande/30 bg-comande-tint px-2.5 py-1 text-[0.6875rem] font-medium text-comande-on-tint shadow-xs">
                 Tavolo 14 · Sala Veranda
               </span>
               <span class="rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[0.6875rem] font-medium text-neutral-600 shadow-xs">
@@ -328,7 +311,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Controllo immediato
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Vedi turni, comande e fornitori mentre stai lavorando. Così
               intervieni subito, anche nel pieno del servizio.
             </p>
@@ -339,10 +322,10 @@
         <div
           data-reveal="scale"
           data-reveal-delay="2"
-          class="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 shadow-lg ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7"
         >
           {/* Visual: Performance Analytics Curve */}
-          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 p-4">
+          <div class="relative mb-8 flex min-h-[170px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             <div class="relative w-full max-w-[220px]">
               {/* Upward trending SVG curve */}
               <svg
@@ -391,7 +374,7 @@
             <h3 class="text-lg font-semibold text-neutral-900">
               Crescono con le strutture
             </h3>
-            <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#626765]">
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">
               Miglioriamo gli strumenti partendo da quello che ci chiedono le
               strutture dove lavoriamo.
             </p>
@@ -425,17 +408,11 @@
     .why-confirm {
       animation: why-confirm 6s ease-out infinite;
     }
-    .why-float {
-      animation: why-float 4s ease-in-out infinite;
-    }
     .why-flow-y {
       animation: why-flow-y 1s linear infinite;
     }
     .why-flow-x {
       animation: why-flow-x 1s linear infinite;
-    }
-    .why-glow {
-      animation: why-glow 2.4s ease-in-out infinite;
     }
     .why-caret {
       animation: why-caret 1s steps(1) infinite;
@@ -475,11 +452,6 @@
       opacity: 0;
     }
   }
-  @keyframes why-float {
-    50% {
-      translate: 0 -6px;
-    }
-  }
   @keyframes why-flow-y {
     to {
       background-position: 0 16px;
@@ -488,11 +460,6 @@
   @keyframes why-flow-x {
     to {
       background-position: 16px 0;
-    }
-  }
-  @keyframes why-glow {
-    50% {
-      box-shadow: 0 0 0 6px rgb(7 134 96 / 0.15);
     }
   }
   @keyframes why-caret {

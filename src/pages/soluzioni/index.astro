@@ -38,14 +38,13 @@ const structuredData = {
       </p>
       <h1
         id="page-title"
-        class="mt-5 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.15] tracking-[-0.035em] text-ink"
+        class="mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] text-ink"
         data-page-enter="title"
       >
-        Ogni reparto lavora meglio con lo{' '}
-        <em class="font-normal text-brand-700 italic">strumento giusto</em>
+        Ogni reparto lavora meglio con lo <em>strumento giusto</em>
       </h1>
       <p
-        class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#626765]"
+        class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600"
         data-page-enter="copy"
       >
         Quattro prodotti per il lavoro di ogni giorno: trovare le persone,
@@ -66,7 +65,7 @@ const structuredData = {
   </section>
 
   <section
-    class="border-b border-neutral-200/80 bg-white"
+    class="border-b border-neutral-200 bg-white"
     aria-labelledby="ecosistema-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -81,13 +80,10 @@ const structuredData = {
           </p>
           <h2
             id="ecosistema-title"
-            class="font-display mt-4 text-[2rem] leading-[1.15] text-ink sm:text-[2.5rem]"
+            class="mt-4 text-[2rem] text-ink sm:text-[2.375rem]"
             data-reveal="title"
           >
-            Quattro prodotti indipendenti,{' '}
-            <em class="font-display font-normal text-brand-700 italic">
-              pensati per stare insieme
-            </em>
+            Quattro prodotti indipendenti, pensati per stare insieme
           </h2>
           <p
             class="mt-5 text-lg leading-relaxed text-neutral-600"
@@ -100,24 +96,23 @@ const structuredData = {
         </div>
 
         <div class="lg:col-span-7">
-          <ol class="relative grid gap-px overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-200/90 sm:grid-cols-2">
+          <ol class="grid gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
             {SOLUTIONS.map((solution, index) => (
               <li
                 class="group relative bg-white p-6 transition-colors hover:bg-neutral-50 sm:p-7"
+                style={`--accent:var(--color-${solution.slug});--tint:var(--color-${solution.slug}-tint)`}
                 data-reveal="scale"
                 data-reveal-delay={String(index + 1)}
               >
                 <div class="flex items-start justify-between gap-4">
-                  <span class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                  <span class="grid size-11 place-items-center rounded-xl bg-(--tint) text-(--accent)">
                     <Icon name={solution.icon} class="size-5" />
                   </span>
-                  <span class="text-xs font-semibold tracking-[0.14em] text-neutral-400 uppercase">
+                  <span class="micro-label">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p class="mt-5 text-xs font-semibold tracking-[0.12em] text-brand-700 uppercase">
-                  {solution.area}
-                </p>
+                <p class="micro-label mt-5">{solution.area}</p>
                 <h3 class="mt-1 text-xl text-ink">{solution.name}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-neutral-600">
                   {solution.tagline}
@@ -138,7 +133,7 @@ const structuredData = {
 
   <section
     id="panoramica"
-    class="border-b border-neutral-200/80 bg-neutral-50"
+    class="border-b border-neutral-200 bg-neutral-50"
     aria-labelledby="panoramica-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -152,13 +147,10 @@ const structuredData = {
         </p>
         <h2
           id="panoramica-title"
-          class="font-display mt-4 text-[2rem] leading-[1.15] text-ink sm:text-[2.5rem] md:text-[2.75rem]"
+          class="mt-4 text-[2rem] text-ink sm:text-[2.375rem] md:text-[2.75rem]"
           data-reveal="title"
         >
-          Dalla stagione alla sala, fino a{' '}
-          <em class="font-display font-normal text-brand-700 italic">
-            magazzino e cantina
-          </em>
+          Dalla stagione alla sala, fino a magazzino e cantina
         </h2>
         <p
           class="mt-5 text-lg leading-relaxed text-neutral-600"
@@ -170,7 +162,7 @@ const structuredData = {
         </p>
       </div>
 
-      <div class="mt-14 divide-y divide-neutral-200/90 border-y border-neutral-200/90">
+      <div class="mt-14 divide-y divide-neutral-200 border-y border-neutral-200">
         {SOLUTIONS.map((solution, index) => {
           const visualFirst = index % 2 !== 0;
 
@@ -178,6 +170,7 @@ const structuredData = {
             <article
               id={solution.slug}
               class="scroll-mt-24 py-14 sm:py-16 lg:py-20"
+              style={`--accent:var(--color-${solution.slug});--tint:var(--color-${solution.slug}-tint)`}
               aria-labelledby={`${solution.slug}-title`}
             >
               <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -185,19 +178,17 @@ const structuredData = {
                   class:list={['lg:col-span-5', visualFirst && 'lg:order-2']}
                   data-reveal={visualFirst ? 'right' : 'left'}
                 >
-                  <div class="flex items-center gap-3 text-xs font-semibold tracking-[0.13em] uppercase">
-                    <span class="text-neutral-400">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                  <div class="micro-label flex items-center gap-3">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
                     <span
                       class="h-px w-8 bg-neutral-300"
                       aria-hidden="true"
                     ></span>
-                    <span class="text-brand-700">{solution.area}</span>
+                    <span>{solution.area}</span>
                   </div>
 
                   <div class="mt-5 flex items-center gap-3">
-                    <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-(--tint) text-(--accent)">
                       <Icon name={solution.icon} class="size-5" />
                     </span>
                     <div>
@@ -206,7 +197,7 @@ const structuredData = {
                       </p>
                       <h3
                         id={`${solution.slug}-title`}
-                        class="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]"
+                        class="text-[1.75rem] leading-tight text-ink sm:text-[2rem]"
                       >
                         {solution.name}
                       </h3>
@@ -245,8 +236,8 @@ const structuredData = {
                   </ul>
 
                   {solution.status === 'in-sviluppo' && (
-                    <p class="mt-6 inline-flex items-center gap-2 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-2 text-sm font-medium text-brand-900">
-                      <span class="size-2 rounded-full bg-brand-500"></span>
+                    <p class="mt-6 inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm font-medium text-neutral-700">
+                      <span class="size-2 rounded-full bg-info"></span>
                       {solution.statusNote}
                     </p>
                   )}
@@ -282,15 +273,10 @@ const structuredData = {
 
   <section class="bg-neutral-50" aria-labelledby="percorso-title">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-night px-6 py-10 shadow-[0_12px_36px_rgba(15,22,19,0.12)] sm:px-10 sm:py-12 lg:px-12 lg:py-14">
-        <div
-          class="pointer-events-none absolute inset-x-0 -top-24 h-64 bg-[radial-gradient(ellipse_60%_60%_at_70%_0%,rgba(7,134,96,0.24),transparent_70%)]"
-          aria-hidden="true"
-        ></div>
-
-        <div class="relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="rounded-2xl border border-night-border bg-night px-6 py-10 shadow-md sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-6">
-            <p class="eyebrow text-neutral-400" data-reveal="fade">
+            <p class="eyebrow text-night-ink-secondary" data-reveal="fade">
               <span
                 class="size-1.5 rounded-[2px] bg-brand-400"
                 aria-hidden="true"
@@ -299,13 +285,10 @@ const structuredData = {
             </p>
             <h2
               id="percorso-title"
-              class="font-display mt-4 text-[2rem] leading-[1.15] text-white sm:text-[2.5rem]"
+              class="mt-4 text-[2rem] text-white sm:text-[2.375rem]"
               data-reveal="title"
             >
-              Partiamo da come lavora la{' '}
-              <em class="font-display font-normal text-brand-300 italic">
-                tua struttura
-              </em>
+              Partiamo da come lavora la tua struttura
             </h2>
             <p
               class="mt-5 text-base leading-relaxed text-neutral-300 sm:text-lg"
@@ -319,11 +302,15 @@ const structuredData = {
               data-reveal
               data-reveal-delay="2"
             >
-              <Button href="/contatti/" variant="inverted">
+              <Button href="/contatti/" variant="inverted" size="lg">
                 Richiedi informazioni
                 <Icon name="arrow-right" class="size-4" />
               </Button>
-              <Button href="/casi-reali/" variant="inverted-secondary">
+              <Button
+                href="/casi-reali/"
+                variant="inverted-secondary"
+                size="lg"
+              >
                 Guarda i casi reali
               </Button>
             </div>
@@ -351,15 +338,15 @@ const structuredData = {
                 text: 'Configuriamo lo strumento e restiamo vicini durante l’avvio.',
               },
             ].map((item) => (
-              <li class="flex gap-4 border-b border-white/10 pb-6 last:border-0 last:pb-0">
-                <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/10 text-xs font-bold text-brand-300">
+              <li class="flex gap-4 border-b border-night-border pb-6 last:border-0 last:pb-0">
+                <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-night-border bg-night-raised text-xs font-semibold text-brand-400">
                   {item.step}
                 </span>
                 <div>
                   <h3 class="font-sans text-base font-semibold tracking-tight text-white">
                     {item.title}
                   </h3>
-                  <p class="mt-1 text-sm leading-relaxed text-neutral-400 sm:text-[0.9375rem]">
+                  <p class="mt-1 text-sm leading-relaxed text-night-ink-secondary sm:text-[0.9375rem]">
                     {item.text}
                   </p>
                 </div>

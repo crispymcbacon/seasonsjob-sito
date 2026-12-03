@@ -3,3 +3,5 @@ dist
 node_modules
 package-lock.json
 pnpm-lock.yaml
+# Synced verbatim from the brand team; keep identical to the source.
+BRAND.md

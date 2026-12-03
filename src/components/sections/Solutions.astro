@@ -6,12 +6,12 @@ import SolutionsTabs from '@/components/sections/SolutionsTabs.astro';
 
   The four products are presented as one connected ecosystem: a single
   interactive preview (Astro + vanilla JS, no framework hydration) that
-  switches between Lavoro, Comande, Procuro and Wine, with the copy above
+  switches between Lavoro, Comande, Procuro and Scorte, with the copy above
   explaining the idea the tabs then demonstrate.
 */
 ---
 
-<section id="soluzioni" class="border-b border-neutral-200/80 bg-neutral-50">
+<section id="soluzioni" class="border-b border-neutral-200 bg-neutral-50">
   <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
     <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
       <p class="eyebrow" data-reveal="fade">
@@ -19,13 +19,10 @@ import SolutionsTabs from '@/components/sections/SolutionsTabs.astro';
         quattro prodotti
       </p>
       <h2
-        class="font-display mt-5 text-[2.25rem] leading-[1.1] tracking-tight text-ink sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.5rem]"
+        class="mt-5 text-[2rem] text-ink sm:text-[2.375rem] md:text-[2.75rem]"
         data-reveal="title"
       >
-        Quattro strumenti,{' '}
-        <em class="font-display font-normal text-brand-700 italic">
-          uno per reparto
-        </em>
+        Quattro strumenti, uno per reparto
       </h2>
 
       <p
@@ -43,10 +40,7 @@ import SolutionsTabs from '@/components/sections/SolutionsTabs.astro';
     </div>
 
     <p class="mt-8 text-center text-[0.9375rem] text-neutral-500" data-reveal>
-      <a
-        href="/soluzioni/"
-        class="font-medium text-brand-700 transition-colors hover:text-brand-600"
-      >
+      <a href="/soluzioni/" class="font-medium text-brand-700 hover:underline">
         Scopri tutte le soluzioni
       </a>
     </p>

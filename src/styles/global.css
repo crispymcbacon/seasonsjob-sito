@@ -1,34 +1,94 @@
 @import '@fontsource-variable/source-sans-3/wght.css';
-@import '@fontsource-variable/merriweather/wght.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
 @import 'tailwindcss';
 
 /*
-  SeasonsJob design tokens.
-  Colour, typography and radii follow DESIGN.md: one brand hue (#078660) plus
-  neutral surfaces. The brand scale only provides tints/shades of that hue,
-  it does not introduce additional accents.
+  SeasonsJob design tokens, with the exact values from BRAND.md.
+  The Tailwind neutral scale is remapped onto the brand's warm stone neutrals,
+  so every `neutral-*` utility resolves to a brand token.
 */
 @theme {
   --font-sans:
     'Source Sans 3 Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-display:
-    'Merriweather Variable', ui-serif, Georgia, 'Times New Roman', serif;
+    'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
 
-  --color-brand-50: #ecf7f2;
-  --color-brand-100: #d3ede2;
-  --color-brand-200: #a5dbc7;
-  --color-brand-300: #6cc3a4;
-  --color-brand-400: #35a67f;
+  --color-brand-50: #e7fbf1;
+  --color-brand-100: #d1f5e3;
+  --color-brand-200: #a9e8cb;
+  --color-brand-300: #7cd2ad;
+  --color-brand-400: #46b68b;
   --color-brand-500: #078660;
-  --color-brand-600: #067052;
-  --color-brand-700: #055a42;
-  --color-brand-800: #04402f;
-  --color-brand-900: #032b20;
+  --color-brand-600: #056f4f;
+  --color-brand-700: #04583e;
+  --color-brand-800: #08402d;
+  --color-brand-900: #0a2b1e;
+
+  /* neutral-50 surface, 200 border, 300 border-strong, 400 disabled (never
+     readable copy), 500 ink-muted, 600 ink-secondary, 700 action,
+     800 action-hover, 900 ink. */
+  --color-neutral-50: #f8f7f4;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e4e3e0;
+  --color-neutral-300: #d5d4d1;
+  --color-neutral-400: #a3a29f;
+  --color-neutral-500: #706f6c;
+  --color-neutral-600: #5c5b58;
+  --color-neutral-700: #333333;
+  --color-neutral-800: #1f1f1f;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0e1310;
 
   --color-ink: #171717;
-  /* Deep, slightly green-tinted neutral used for the one dark section. */
-  --color-night: #0f1613;
+  --color-surface: #f8f7f4;
+  --color-surface-warm: #fdfcf9;
+  --color-action: #333333;
+  --color-action-hover: #1f1f1f;
+
+  /* Dark: at most one section per page. */
+  --color-night: #0e1310;
+  --color-night-surface: #131a17;
+  --color-night-raised: #1c2420;
+  --color-night-border: #28302c;
+  --color-night-ink: #f5f5f4;
+  --color-night-ink-secondary: #a3a3a3;
+  --color-night-brand: #46b68b;
+
+  /* Product accents: identity only, never buttons or large fills.
+     `-tint` background, `-on-tint` text on tint, `-night` accent on dark. */
+  --color-lavoro: #096849;
+  --color-lavoro-tint: #e8f8f0;
+  --color-lavoro-on-tint: #005c40;
+  --color-lavoro-night: #77cca6;
+  --color-procuro: #8062af;
+  --color-procuro-tint: #f5f1ff;
+  --color-procuro-on-tint: #554076;
+  --color-procuro-night: #c2a9ee;
+  --color-scorte: #a26a07;
+  --color-scorte-tint: #fcf2e5;
+  --color-scorte-on-tint: #6a4400;
+  --color-scorte-night: #dfad6d;
+  --color-comande: #b35537;
+  --color-comande-tint: #fff0eb;
+  --color-comande-on-tint: #763927;
+  --color-comande-night: #efa189;
+
+  /* Status only; never brand or product colors for these. */
+  --color-success: #38853e;
+  --color-warning: #d0901e;
+  --color-danger: #c53732;
+  --color-info: #3275b4;
+
+  /* Light shadows only: small controls, and layered panels. */
+  --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 8px 30px rgba(0, 0, 0, 0.04);
 
   --radius-lg: 0.625rem;
   --radius-xl: 0.875rem;
@@ -54,14 +114,28 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Display serif for h1 and h2 only, always regular weight. */
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.011em;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Only the page's hero headline uses this italic emphasis. */
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-brand-700);
   }
 
   /* Readable measure for running copy; layout rows are left unconstrained. */
@@ -82,10 +156,9 @@
     background-color: var(--color-brand-100);
   }
 
-  /* Single visible focus style for keyboard users, readable on light and dark. */
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -111,7 +184,16 @@
     gap: 0.625rem;
     font-size: 1.125rem;
     font-weight: 400;
-    color: #777777;
+    color: var(--color-neutral-500);
+  }
+
+  /* Tiny uppercase metadata only (card meta, captions); never headings. */
+  .micro-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-neutral-500);
   }
 
   /* Lucide SVGs are inlined at build time; the wrapper controls the size. */
@@ -125,30 +207,10 @@
     height: 100%;
   }
 
-  /* Warm off-white page hero with faint pastel tints, shared by inner pages. */
+  /* Warm off-white page hero, shared by inner pages. */
   .page-hero {
-    border-bottom: 1px solid #eae9e5;
-    background:
-      radial-gradient(ellipse at 3% 22%, #edf3f880, transparent 32%),
-      radial-gradient(ellipse at 97% 25%, #f0ecf780, transparent 30%),
-      radial-gradient(ellipse at 8% 90%, #edf4ef80, transparent 30%),
-      radial-gradient(ellipse at 93% 85%, #f8eeea80, transparent 28%), #fcfcfa;
-  }
-
-  /* Faint dot texture used as a background in the hero and the closing CTA. */
-  .dot-grid {
-    --dot-color: var(--color-neutral-300);
-    background-image: radial-gradient(
-      circle,
-      var(--dot-color) 1px,
-      transparent 1.5px
-    );
-    background-size: 22px 22px;
-    mask-image: radial-gradient(65% 65% at 50% 45%, #000 0%, transparent 100%);
-  }
-
-  .dot-grid--dark {
-    --dot-color: color-mix(in oklab, #fff 14%, transparent);
+    border-bottom: 1px solid var(--color-neutral-200);
+    background-color: var(--color-surface-warm);
   }
 }
 
@@ -156,7 +218,7 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-page-enter] {
     --page-enter-y: 0.75rem;
-    animation: page-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: page-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   [data-page-enter='eyebrow'] {
@@ -166,8 +228,8 @@
 
   [data-page-enter='title'] {
     --page-enter-y: 1.5rem;
+    animation-duration: 700ms;
     animation-delay: 150ms;
-    animation-duration: 850ms;
   }
 
   [data-page-enter='copy'] {
@@ -203,8 +265,8 @@
     transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
       scale(var(--reveal-scale));
     transition:
-      opacity 700ms ease-out,
-      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 500ms ease-out,
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
 
@@ -249,7 +311,7 @@
   }
 
   html.reveal-ready [data-reveal].is-visible {
-    animation: reveal-element-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal-element-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
     transition: none;
   }
 
@@ -272,7 +334,7 @@
   /* Keyframes make section-title entrances reliable even when a heading is
      already near the viewport when the observer starts. */
   html.reveal-ready [data-reveal='title'].is-visible {
-    animation: section-title-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: section-title-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
     transition: none;
   }
 

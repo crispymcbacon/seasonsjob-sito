@@ -28,7 +28,7 @@ const PARTNERS = [
 <BaseLayout title={title} description={description} canonical="/chi-siamo/">
   {/* Founders: asymmetric split — story & partners left, photo placeholder right */}
   <section
-    class="border-b border-neutral-200/80 bg-white"
+    class="border-b border-neutral-200 bg-white"
     aria-labelledby="fondatori-title"
   >
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
@@ -44,13 +44,10 @@ const PARTNERS = [
 
           <h1
             id="fondatori-title"
-            class="font-display mt-4 text-[2rem] leading-[1.15] text-ink sm:text-[2.35rem]"
+            class="mt-4 text-[2.25rem] text-ink sm:text-[2.75rem]"
             data-page-enter="title"
           >
-            Guidata da chi la usa{' '}
-            <em class="font-display font-normal text-brand-700 italic">
-              sul campo
-            </em>
+            Guidata da chi la usa <em>sul campo</em>
           </h1>
 
           <div
@@ -94,7 +91,7 @@ const PARTNERS = [
             ))}
           </ul>
 
-          <div class="mt-10 border-t border-neutral-200/80 pt-6" data-reveal>
+          <div class="mt-10 border-t border-neutral-200 pt-6" data-reveal>
             <Button href="/contatti/" variant="secondary">
               Parla con noi <Icon name="arrow-right" class="size-4" />
             </Button>
@@ -103,7 +100,7 @@ const PARTNERS = [
 
         {/* Founders' photo: framed showcase */}
         <div class="lg:col-span-6" data-reveal="right" data-reveal-delay="1">
-          <div class="relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-50/60 p-4 shadow-xs sm:p-6">
+          <div class="relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-xs sm:p-6">
             {/* Corner crosshairs registration marks */}
             <div
               class="pointer-events-none absolute top-3 left-3 size-3.5 border-t-2 border-l-2 border-brand-500/50"
@@ -122,7 +119,7 @@ const PARTNERS = [
               aria-hidden="true"
             ></div>
 
-            <div class="relative z-10 aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200/80 bg-white">
+            <div class="relative z-10 aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200 bg-white">
               <img
                 src="/images/about/founders.webp"
                 alt="Tomasz Grabarczuk e Agustin Campagnolo, soci di SeasonsJob"

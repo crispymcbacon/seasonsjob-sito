@@ -1,6 +1,6 @@
 ---
 /*
-  "Casi reali" / Scenari di implementazione sul campo.
+"Casi reali" / Scenari di implementazione sul campo.
   Asymmetric 2-column layout: left column contains section narrative & vertical
   facility selectors; right column features the detailed framed architectural showcase.
 */
@@ -84,17 +84,17 @@ const USE_CASES: UseCase[] = [
     imageWidth: 550,
     imageHeight: 309,
     scenarioTitle: 'Inventario della cantina e assistenza AI sul vino',
-    badge: 'Wine & AI',
+    badge: 'Scorte & AI',
     impact:
       'Ogni bottiglia sotto controllo, dall’inventario alle domande sul vino',
     summary:
-      'Taverna Al Boccale tiene l’inventario della cantina con SeasonsJob Wine. Il personale scansiona una bottiglia per vedere se c’è e chiede all’AI dettagli o disponibilità.',
-    modules: ['SeasonsJob Wine', 'Inventario bottiglie', 'Scansione e AI'],
+      'Taverna Al Boccale tiene l’inventario della cantina con SeasonsJob Scorte. Il personale scansiona una bottiglia per vedere se c’è e chiede all’AI dettagli o disponibilità.',
+    modules: ['SeasonsJob Scorte', 'Inventario bottiglie', 'Scansione e AI'],
   },
 ];
 ---
 
-<section id="casi-reali" class="border-b border-neutral-200/80 bg-white">
+<section id="casi-reali" class="border-b border-neutral-200 bg-neutral-50">
   <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
     <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
       {/* Left Column: Contextual Header + Vertical Facility Selector */}
@@ -107,11 +107,10 @@ const USE_CASES: UseCase[] = [
           Casi reali
         </p>
         <h2
-          class="font-display mt-4 text-[2rem] leading-[1.15] text-ink sm:text-[2.35rem]"
+          class="mt-4 text-[2rem] text-ink sm:text-[2.375rem]"
           data-reveal="title"
         >
-          Dove si usano{' '}
-          <em class="font-display font-normal text-brand-700 italic">oggi</em>
+          Dove si usano oggi
         </h2>
 
         <p
@@ -144,13 +143,13 @@ const USE_CASES: UseCase[] = [
                 'uc-trigger group flex w-full cursor-pointer items-center justify-between rounded-xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900',
                 index === 0
                   ? 'border-neutral-900 bg-neutral-900 text-white shadow-sm'
-                  : 'border-neutral-200/80 bg-neutral-50/60 text-neutral-700 hover:border-neutral-300 hover:bg-white',
+                  : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300',
               ]}
             >
               <div class="flex items-center gap-3">
                 <span
                   class:list={[
-                    'uc-indicator grid size-8 place-items-center rounded-lg text-xs font-bold transition-colors',
+                    'uc-indicator grid size-8 place-items-center rounded-lg text-xs font-semibold transition-colors',
                     index === 0
                       ? 'bg-white/15 text-white'
                       : 'bg-white border border-neutral-200 text-neutral-500 group-hover:border-neutral-300 group-hover:text-ink',
@@ -190,10 +189,10 @@ const USE_CASES: UseCase[] = [
           ))}
         </div>
 
-        <div class="mt-8 border-t border-neutral-200/80 pt-6">
+        <div class="mt-8 border-t border-neutral-200 pt-6">
           <a
             href="/contatti/"
-            class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"
           >
             Vuoi vedere come funzionerebbe da te?
             <span aria-hidden="true">→</span>
@@ -203,31 +202,7 @@ const USE_CASES: UseCase[] = [
 
       {/* Right Column: Framed Showcase Container */}
       <div class="lg:col-span-7" data-reveal="right" data-reveal-delay="1">
-        <div class="relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-50/60 p-4 sm:p-7 lg:p-9 shadow-xs">
-          {/* Corner crosshairs registration marks */}
-          <div
-            class="pointer-events-none absolute top-3 left-3 size-3.5 border-t-2 border-l-2 border-brand-500/50"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="pointer-events-none absolute top-3 right-3 size-3.5 border-t-2 border-r-2 border-brand-500/50"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="pointer-events-none absolute bottom-3 left-3 size-3.5 border-b-2 border-l-2 border-brand-500/50"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="pointer-events-none absolute bottom-3 right-3 size-3.5 border-b-2 border-r-2 border-brand-500/50"
-            aria-hidden="true"
-          ></div>
-
-          {/* Background ambient dot grid */}
-          <div
-            class="usecase-grid pointer-events-none absolute inset-0 opacity-35"
-            aria-hidden="true"
-          ></div>
-
+        <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-7 lg:p-9">
           {/* Panels */}
           {USE_CASES.map((uc, index) => (
             <div
@@ -235,14 +210,14 @@ const USE_CASES: UseCase[] = [
               role="tabpanel"
               aria-labelledby={`uc-tab-${uc.id}`}
               class:list={[
-                'uc-panel relative z-10 rounded-xl border border-neutral-200/90 bg-white p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-opacity duration-200',
+                'uc-panel rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 transition-opacity duration-200',
                 index !== 0 && 'hidden',
               ]}
             >
               {/* Facility Header */}
               <div class="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-100 pb-5">
                 <div class="flex items-center gap-3">
-                  <div class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-neutral-200/80 bg-white p-1 shadow-xs">
+                  <div class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-neutral-200 bg-white p-1 shadow-xs">
                     <img
                       src={uc.logo}
                       alt={uc.logoAlt}
@@ -277,7 +252,7 @@ const USE_CASES: UseCase[] = [
               <div class="py-6">
                 <div class="flex items-center gap-2">
                   <span class="size-1.5 rounded-full bg-brand-500"></span>
-                  <h4 class="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+                  <h4 class="text-sm font-semibold text-ink">
                     {uc.scenarioTitle}
                   </h4>
                 </div>
@@ -315,11 +290,10 @@ const USE_CASES: UseCase[] = [
     'shadow-sm',
   ];
   const INACTIVE_BTN = [
-    'border-neutral-200/80',
-    'bg-neutral-50/60',
+    'border-neutral-200',
     'text-neutral-700',
+    'bg-white',
     'hover:border-neutral-300',
-    'hover:bg-white',
   ];
 
   const ACTIVE_INDICATOR = ['bg-white/15', 'text-white'];
@@ -414,20 +388,3 @@ const USE_CASES: UseCase[] = [
     document.addEventListener('DOMContentLoaded', initUseCaseSplit);
   }
 </script>
-
-<style>
-  .usecase-grid {
-    background-image: radial-gradient(#d4d4d8 1.25px, transparent 1.25px);
-    background-size: 20px 20px;
-    mask-image: radial-gradient(
-      ellipse 70% 70% at 50% 50%,
-      black 20%,
-      transparent 80%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 70% 70% at 50% 50%,
-      black 20%,
-      transparent 80%
-    );
-  }
-</style>

@@ -8,7 +8,7 @@ import type { IconName } from '@/components/ui/icon-set';
 import { LAVORO_APP } from '@/config/site';
 
 export interface Solution {
-  slug: 'lavoro' | 'comande' | 'procuro' | 'wine';
+  slug: 'lavoro' | 'comande' | 'procuro' | 'scorte';
   /** Product name, used as written by the company. */
   name: string;
   /** Operational area the product covers (people, operations, purchasing, inventory). */
@@ -51,21 +51,21 @@ export const SOLUTIONS: Solution[] = [
     icon: 'receipt-text',
   },
   {
-    slug: 'wine',
-    name: 'Wine',
+    slug: 'scorte',
+    name: 'Scorte',
     area: 'Inventario',
-    tagline: 'La cantina, sempre aggiornata',
+    tagline: 'Dispensa, cantina e magazzino sempre in ordine',
     description:
-      'Gestione digitale dell’inventario vini: giacenze, posizioni e movimenti registrati man mano che avvengono.',
+      'Gestione digitale dell’inventario di dispensa, cantina e magazzino: giacenze, posizioni e movimenti registrati man mano che avvengono.',
     intro:
-      'Dalle giacenze alla posizione di ogni bottiglia, senza fogli da rincorrere.',
+      'Dalle giacenze alla posizione di ogni articolo, senza fogli da rincorrere.',
     benefits: [
-      'Etichette e annate facili da trovare',
+      'Articoli, etichette e lotti facili da trovare',
       'Movimenti registrati al momento',
       'Scorte e riordini sotto controllo',
     ],
-    href: '/soluzioni/wine/',
-    icon: 'wine',
+    href: '/soluzioni/scorte/',
+    icon: 'package',
   },
   {
     slug: 'lavoro',

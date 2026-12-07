@@ -1,7 +1,7 @@
 ---
 title: 'Inventario della cantina e assistenza AI sul vino'
 summary: >-
-  Taverna Al Boccale tiene l’inventario della cantina con SeasonsJob Wine.
+  Taverna Al Boccale tiene l’inventario della cantina con SeasonsJob Scorte.
   Il personale scansiona una bottiglia per vedere se c’è e chiede all’AI
   dettagli o disponibilità.
 facility: 'Taverna Al Boccale'
@@ -12,10 +12,10 @@ image: '/images/cases/taverna-al-boccale.webp'
 imageAlt: 'Sala interna della Taverna Al Boccale'
 imageWidth: 550
 imageHeight: 309
-badge: 'Wine & AI'
+badge: 'Scorte & AI'
 impact: 'Cantina sotto controllo e risposte al tavolo in pochi secondi'
 modules:
-  - 'SeasonsJob Wine'
+  - 'SeasonsJob Scorte'
   - 'Inventario bottiglie'
   - 'Scansione e AI'
 stats:
@@ -63,7 +63,7 @@ clienti sui vini.
 
 ## La soluzione
 
-Con **SeasonsJob Wine** la cantina è un inventario digitale: ogni bottiglia
+Con **SeasonsJob Scorte** la cantina è un inventario digitale: ogni bottiglia
 registrata e aggiornata. Il personale scansiona un'etichetta per vedere se il
 vino c'è e chiede all'AI caratteristiche e disponibilità, anche al tavolo.
 

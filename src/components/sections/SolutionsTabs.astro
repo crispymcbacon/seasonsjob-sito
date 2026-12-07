@@ -2,7 +2,7 @@
 /**
  * Interactive "Soluzioni" tabbed preview for the homepage.
  *
- * One tab per SeasonsJob product (Lavoro, Comande, Procuro, Wine), each showing
+ * One tab per SeasonsJob product (Lavoro, Comande, Procuro, Scorte), each showing
  * a tablet mockup of that product in use. The markup for all four panels is
  * server-rendered; the only client-side JavaScript is a small progressive
  * enhancement that toggles the `hidden` class, so the content stays readable
@@ -26,7 +26,7 @@ type IconKey =
   | 'arrow-up-down'
   | 'archive';
 
-type TabId = 'comande' | 'lavoro' | 'procuro' | 'wine';
+type TabId = 'comande' | 'lavoro' | 'procuro' | 'scorte';
 
 import Icon from '@/components/ui/Icon.astro';
 
@@ -229,10 +229,10 @@ const TABS: Tab[] = [
     contextCaption: 'Gestione acquisti merci, riordini e fornitori',
   },
   {
-    id: 'wine',
-    label: 'Cantina Digitale',
-    product: 'Wine',
-    href: '/soluzioni/wine/',
+    id: 'scorte',
+    label: 'Scorte e magazzino',
+    product: 'Scorte',
+    href: '/soluzioni/scorte/',
     context: 'Cantina principale — 428 etichette',
     status: 'Stato: Inventario aggiornato',
     alert: {
@@ -282,8 +282,8 @@ const TABS: Tab[] = [
       { label: 'Registra movimento', icon: 'arrow-up-down' },
       { label: 'Apri inventario', icon: 'archive' },
     ],
-    detailsLabel: 'Vedi dettagli SeasonsJob Wine',
-    contextCaption: 'Carta dei vini digitale e inventario cantina',
+    detailsLabel: 'Vedi dettagli SeasonsJob Scorte',
+    contextCaption: 'Inventario di dispensa, cantina e magazzino',
   },
 ];
 
@@ -2226,7 +2226,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
           </div>
         ) : (
           /* =======================================================
-               AUTHENTIC APP SIMULATION: WINE (CANTINA DIGITALE)
+               AUTHENTIC APP SIMULATION: SCORTE (CANTINA DIGITALE)
                ======================================================= */
           <div class="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#f8fafc]">
             {/* Top App Header */}
@@ -2259,7 +2259,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
                     SeasonsJob
                   </span>
                   <span class="text-base font-extrabold tracking-tight text-neutral-900 sm:text-lg">
-                    Wine
+                    Scorte
                   </span>
                 </div>
 
@@ -3221,10 +3221,10 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
       href: '/soluzioni/procuro/',
       label: 'Scopri SeasonsJob Procuro',
     },
-    wine: {
-      caption: 'Carta dei vini digitale e inventario cantina',
-      href: '/soluzioni/wine/',
-      label: 'Scopri SeasonsJob Wine',
+    scorte: {
+      caption: 'Inventario di dispensa, cantina e magazzino',
+      href: '/soluzioni/scorte/',
+      label: 'Scopri SeasonsJob Scorte',
     },
   };
 
@@ -3432,7 +3432,7 @@ const panelId = (id: TabId): string => `soluzioni-panel-${id}`;
 
   const initWineMasterDetail = (): void => {
     document
-      .querySelectorAll<HTMLElement>('[data-tab-panel="wine"]')
+      .querySelectorAll<HTMLElement>('[data-tab-panel="scorte"]')
       .forEach((panel) => {
         if (panel.dataset.wineReady === 'true') return;
         panel.dataset.wineReady = 'true';

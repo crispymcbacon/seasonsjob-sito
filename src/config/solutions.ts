@@ -54,18 +54,18 @@ export const SOLUTIONS: Solution[] = [
     slug: 'scorte',
     name: 'Scorte',
     area: 'Inventario',
-    tagline: 'La cantina, sempre aggiornata',
+    tagline: 'Dispensa, cantina e magazzino sempre in ordine',
     description:
-      'Gestione digitale dell’inventario vini: giacenze, posizioni e movimenti registrati man mano che avvengono.',
+      'Gestione digitale dell’inventario di dispensa, cantina e magazzino: giacenze, posizioni e movimenti registrati man mano che avvengono.',
     intro:
-      'Dalle giacenze alla posizione di ogni bottiglia, senza fogli da rincorrere.',
+      'Dalle giacenze alla posizione di ogni articolo, senza fogli da rincorrere.',
     benefits: [
-      'Etichette e annate facili da trovare',
+      'Articoli, etichette e lotti facili da trovare',
       'Movimenti registrati al momento',
       'Scorte e riordini sotto controllo',
     ],
     href: '/soluzioni/scorte/',
-    icon: 'wine',
+    icon: 'package',
   },
   {
     slug: 'lavoro',

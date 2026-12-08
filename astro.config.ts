@@ -18,6 +18,11 @@ export default defineConfig({
     vue(),
   ],
 
+  // Product renamed from Wine to Scorte; keep the old URL working.
+  redirects: {
+    '/soluzioni/wine': '/soluzioni/scorte',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

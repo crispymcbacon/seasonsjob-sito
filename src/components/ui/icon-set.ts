@@ -14,7 +14,7 @@ import mail from 'lucide-static/icons/mail.svg?raw';
 import menu from 'lucide-static/icons/menu.svg?raw';
 import receiptText from 'lucide-static/icons/receipt-text.svg?raw';
 import users from 'lucide-static/icons/users.svg?raw';
-import wine from 'lucide-static/icons/wine.svg?raw';
+import packageIcon from 'lucide-static/icons/package.svg?raw';
 import x from 'lucide-static/icons/x.svg?raw';
 
 export const ICONS = {
@@ -25,9 +25,9 @@ export const ICONS = {
   'clipboard-list': clipboardList,
   mail,
   menu,
+  package: packageIcon,
   'receipt-text': receiptText,
   users,
-  wine,
   x,
 } as const;
 

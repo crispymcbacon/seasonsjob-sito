@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="-56 -58 112 100">
+  <title>SeasonsJob bell, eyes centred</title>
+  <path d="M-44,26 A44,44 0 0 1 44,26 Z" fill="#111111"/>
+  <rect x="-56" y="30" width="112" height="12" rx="3" fill="#111111"/>
+  <rect x="-5" y="-26" width="10" height="10" fill="#111111"/>
+  <path d="M0,-26 C-14,-34 -14,-50 0,-58 C14,-50 14,-34 0,-26 Z" fill="#0A8A62"/>
+  <rect x="-16.5" y="-2" width="11" height="20" rx="5.5" fill="#FFFFFF"/>
+  <rect x="5.5" y="-2" width="11" height="20" rx="5.5" fill="#FFFFFF"/>
+</svg>

@@ -11,6 +11,7 @@
  * The floors are deliberately not wired to each other: the products are
  * independent tools, so nothing here shows data moving between them.
  */
+import Icon from '@/components/ui/Icon.astro';
 import { SOLUTIONS, type Solution } from '@/config/solutions';
 
 type Slug = Solution['slug'];
@@ -495,7 +496,12 @@ const guide = (x: number) =>
         <a href={floor.href} class="eco-link">
           <span class="eco-label">
             <span class="eco-text">
-              <span class="eco-name">{floor.name}</span>
+              <span class="eco-name">
+                <span class="eco-icon">
+                  <Icon name={floor.icon} class="size-full" />
+                </span>
+                {floor.name}
+              </span>
               <span class="eco-area">{NOTES[floor.slug]}</span>
               {floor.status === 'in-sviluppo' && (
                 <span class="eco-status">In sviluppo</span>
@@ -524,7 +530,7 @@ const guide = (x: number) =>
     position: relative;
     container-type: inline-size;
     width: 100%;
-    max-width: 26rem;
+    max-width: 28.5rem;
     margin-inline: auto;
     aspect-ratio: 360 / 480;
   }
@@ -615,9 +621,23 @@ const guide = (x: number) =>
   }
 
   .eco-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
     font-size: clamp(1.0625rem, 5cqw, 1.375rem);
     font-weight: 700;
     color: var(--color-ink);
+  }
+
+  /* Product icon in its accent, on the matching tint. */
+  .eco-icon {
+    flex: none;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 0.3em;
+    background-color: var(--tint);
+    padding: 0.22em;
+    color: var(--accent);
   }
 
   .eco-link:hover .eco-name {

@@ -241,6 +241,44 @@
   }
 }
 
+/*
+  Homepage header: the bell with eyes sits in the nav at the top of the page
+  and turns into the full logo once the hero logo scrolls away. Browsers
+  without scroll-driven animations show the full logo only.
+*/
+.brand-mark {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .brand-swap .brand-mark {
+    display: block;
+    animation: brand-mark-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 9rem 14rem;
+  }
+
+  .brand-swap .brand-logo {
+    animation: brand-logo-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 9rem 14rem;
+  }
+}
+
+@keyframes brand-mark-out {
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes brand-logo-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;

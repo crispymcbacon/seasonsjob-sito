@@ -1,7 +1,7 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { SOLUTIONS } from '@/config/solutions';
+import HeroEcosystem from '@/components/sections/HeroEcosystem.astro';
 ---
 
 <section
@@ -37,43 +37,6 @@ import { SOLUTIONS } from '@/config/solutions';
       </div>
     </div>
 
-    <ul
-      class="grid gap-3 sm:grid-cols-2"
-      aria-label="I prodotti dell’ecosistema SeasonsJob"
-      data-page-enter="actions"
-    >
-      {SOLUTIONS.map((solution) => (
-        <li
-          style={`--accent:var(--color-${solution.slug});--tint:var(--color-${solution.slug}-tint)`}
-        >
-          <a
-            href={solution.href}
-            class="flex h-full flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs transition-colors duration-150 hover:border-neutral-300"
-          >
-            <span class="flex items-center justify-between gap-3">
-              <span
-                class="grid size-10 place-items-center rounded-lg bg-(--tint) text-(--accent)"
-                aria-hidden="true"
-              >
-                <Icon name={solution.icon} class="size-5" />
-              </span>
-              {solution.status === 'in-sviluppo' && (
-                <span class="rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 text-xs text-neutral-600">
-                  In sviluppo
-                </span>
-              )}
-            </span>
-            <span>
-              <span class="block text-lg font-bold text-ink">
-                {solution.name}
-              </span>
-              <span class="mt-1 block text-[0.9375rem] leading-snug text-neutral-600">
-                {solution.tagline}
-              </span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <HeroEcosystem />
   </div>
 </section>

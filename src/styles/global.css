@@ -253,13 +253,19 @@
 @supports (animation-timeline: scroll()) {
   .brand-swap .brand-mark {
     display: block;
-    animation: brand-mark-out linear both;
+    /* Longhands on purpose: the minifier folds a timeline into the `animation`
+       shorthand, which browsers reject. */
+    animation-name: brand-mark-out;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: 9rem 14rem;
   }
 
   .brand-swap .brand-logo {
-    animation: brand-logo-in linear both;
+    animation-name: brand-logo-in;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: 9rem 14rem;
   }

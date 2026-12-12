@@ -1,1074 +1,251 @@
 ---
-/**
- * Hero visual: the structure as an exploded isometric stack, one floor per
- * product. Each floor is a link to its product page.
- *
- * The geometry is written in 3D floor coordinates (x, y on the floor, z up)
- * and projected to 2:1 isometric SVG at build time, so no client JavaScript is
- * shipped. Motion is CSS only and lives behind `prefers-reduced-motion`; the
- * resting state of every animated piece is the fully populated scene.
- *
- * The floors are deliberately not wired to each other: the products are
- * independent tools, so nothing here shows data moving between them.
- */
-import Icon from '@/components/ui/Icon.astro';
 import { SOLUTIONS, type Solution } from '@/config/solutions';
 
-type Slug = Solution['slug'];
-type Tone = 'slab' | 'wall' | 'stone' | 'paper' | 'accent' | 'ink';
+import lavoro from '@/assets/hero/lavoro.svg?raw';
+import comande from '@/assets/hero/comande.svg?raw';
+import procuro from '@/assets/hero/procuro.svg?raw';
+import scorte from '@/assets/hero/scorte.svg?raw';
 
-/** Top to bottom, like a building: staff, service, purchasing, cellar. */
-const ORDER: Slug[] = ['lavoro', 'comande', 'procuro', 'scorte'];
-
-/** What each product looks after, in a few words, next to its floor. */
-const NOTES: Record<Slug, string> = {
-  lavoro: 'Personale stagionale',
-  comande: 'Sala e cucina',
-  procuro: 'Fornitori e ordini',
-  scorte: 'Cantina e magazzino',
-};
-
-/** Design box of the whole scene and of a single floor layer (SVG units). */
-const SCENE = { w: 360, h: 480 };
-const LAYER = { x: -250, y: -40, w: 360, h: 160 };
-const FIRST_FLOOR_Y = 44;
-const FLOOR_GAP = 104;
-const SIZE = 100;
-const WALL = 30;
-
-const round = (n: number) => Math.round(n * 10) / 10;
-/** 2:1 isometric projection; (0,0,0) is the back corner of the floor. */
-const pt = (x: number, y: number, z = 0) =>
-  `${round(x - y)},${round((x + y) / 2 - z)}`;
-const poly = (cls: string, points: string[]) =>
-  `<polygon class="${cls}" points="${points.join(' ')}"/>`;
-const group = (cls: string, ...parts: string[]) =>
-  `<g class="${cls}">${parts.join('')}</g>`;
-
-/** Cuboid with its three visible faces. */
-function box(
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  d: number,
-  h: number,
-  tone: Tone,
-) {
-  const t = z + h;
-  return (
-    poly(`${tone} left`, [
-      pt(x, y + d, t),
-      pt(x + w, y + d, t),
-      pt(x + w, y + d, z),
-      pt(x, y + d, z),
-    ]) +
-    poly(`${tone} right`, [
-      pt(x + w, y, t),
-      pt(x + w, y + d, t),
-      pt(x + w, y + d, z),
-      pt(x + w, y, z),
-    ]) +
-    poly(`${tone} top`, [
-      pt(x, y, t),
-      pt(x + w, y, t),
-      pt(x + w, y + d, t),
-      pt(x, y + d, t),
-    ])
-  );
-}
-
-/** Flat quad lying at height z. */
-const onTop = (
-  cls: string,
-  z: number,
-  x: number,
-  y: number,
-  w: number,
-  d: number,
-) =>
-  poly(cls, [
-    pt(x, y, z),
-    pt(x + w, y, z),
-    pt(x + w, y + d, z),
-    pt(x, y + d, z),
-  ]);
-
-/** Quad on a vertical plane of constant x (faces the lower right). */
-const onX = (
-  cls: string,
-  x: number,
-  y1: number,
-  y2: number,
-  z1: number,
-  z2: number,
-) => poly(cls, [pt(x, y1, z2), pt(x, y2, z2), pt(x, y2, z1), pt(x, y1, z1)]);
-
-/** Quad on a vertical plane of constant y (faces the lower left). */
-const onY = (
-  cls: string,
-  y: number,
-  x1: number,
-  x2: number,
-  z1: number,
-  z2: number,
-) => poly(cls, [pt(x1, y, z2), pt(x2, y, z2), pt(x2, y, z1), pt(x1, y, z1)]);
-
-/** Upright cylinder; `r` is the radius on the floor. */
-function cyl(
-  x: number,
-  y: number,
-  z: number,
-  r: number,
-  h: number,
-  tone: Tone,
-) {
-  const cx = round(x - y);
-  const cy = round((x + y) / 2 - z - h);
-  const rx = round(r * 1.414);
-  const ry = round(r * 0.707);
-  return (
-    `<path class="${tone} left" d="M${round(cx - rx)} ${cy}v${h}A${rx} ${ry} 0 0 0 ${round(cx + rx)} ${round(cy + h)}v${-h}Z"/>` +
-    `<ellipse class="${tone} top" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`
-  );
-}
-
-/** Flat disc lying at height z. */
-const disc = (cls: string, x: number, y: number, z: number, r: number) =>
-  `<ellipse class="${cls}" cx="${round(x - y)}" cy="${round((x + y) / 2 - z)}" rx="${round(r * 1.414)}" ry="${round(r * 0.707)}"/>`;
-
-/** Abstract standing token (a game piece, not a figure); `toque` adds a chef's hat. */
-function token(x: number, y: number, cls = '', toque = false) {
-  const cx = round(x - y);
-  const cy = round((x + y) / 2);
-  return group(
-    `token ${cls}`,
-    `<ellipse class="ground" cx="${cx}" cy="${cy}" rx="5.5" ry="2.6"/>`,
-    `<path class="accent right" d="M${cx - 4.2} ${cy - 0.5}L${cx - 2.8} ${cy - 11}Q${cx} ${cy - 13} ${cx + 2.8} ${cy - 11}L${cx + 4.2} ${cy - 0.5}Q${cx} ${cy + 1.8} ${cx - 4.2} ${cy - 0.5}Z"/>`,
-    `<circle class="accent left" cx="${cx}" cy="${cy - 15.5}" r="3.7"/>`,
-    toque
-      ? `<path class="paper top" d="M${cx - 3.4} ${cy - 17.6}v-3.2a2.4 2.4 0 0 1 1.6 -4a2.6 2.6 0 0 1 3.6 0a2.4 2.4 0 0 1 1.6 4v3.2Z"/>`
-      : '',
-  );
-}
-
-/** Printed order slip hanging from the kitchen rail (back-right wall). */
-function slip(x: number, len: number, cls = '') {
-  const top = 26.6;
-  const lines = Array.from({ length: Math.floor((len - 2.6) / 2.2) }, (_, i) =>
-    onY(
-      'ink-line',
-      0,
-      x + 1.5,
-      x + (i === 0 ? 6 : i % 3 === 2 ? 5.5 : 9),
-      top - 2.9 - i * 2.2,
-      top - (i === 0 ? 1.5 : 2) - i * 2.2,
-    ),
-  );
-  return group(
-    `slip ${cls}`,
-    onY(cls ? 'sheet mark' : 'sheet', 0, x, x + 10.5, top - len, top),
-    ...lines,
-  );
-}
-
-/** Serving cloche on its plate. */
-function cloche(x: number, y: number, z: number, cls = '') {
-  const cx = round(x - y);
-  const cy = round((x + y) / 2 - z);
-  const rx = 4.4;
-  const top = round(cy - 6.4);
-  return group(
-    `cloche ${cls}`,
-    disc('plate', x, y, z, 3.9),
-    `<path class="accent left" d="M${round(cx - rx)} ${cy}C${round(cx - rx)} ${top} ${round(cx + rx)} ${top} ${round(cx + rx)} ${cy}A${rx} 2.2 0 0 1 ${round(cx - rx)} ${cy}Z"/>`,
-    `<circle class="accent right" cx="${cx}" cy="${round(cy - 5.4)}" r="1.1"/>`,
-  );
-}
-
-/** Round table with four stools; `extra` is whatever sits next to the cloche. */
-const diner = (x: number, y: number, extra: string, cls = '') =>
-  box(x - 2.5, y - 13, 0, 5, 5, 5, 'stone') +
-  box(x - 13, y - 2.5, 0, 5, 5, 5, 'stone') +
-  cyl(x, y, 0, 8, 9, 'paper') +
-  cloche(x - 2.6, y - 2.6, 9.05, cls) +
-  extra +
-  box(x + 8, y - 2.5, 0, 5, 5, 5, 'stone') +
-  box(x - 2.5, y + 8, 0, 5, 5, 5, 'stone');
-
-/** Wheel on a side face (a vertical plane of constant y). */
-const wheel = (x: number, y: number) => {
-  const [cx, cy] = [round(x - y), round((x + y) / 2 - 2.8)];
-  return (
-    `<ellipse class="ink right" cx="${cx}" cy="${cy}" rx="3" ry="3.3"/>` +
-    `<ellipse class="stone top" cx="${cx}" cy="${cy}" rx="1.1" ry="1.3"/>`
-  );
-};
-
-/** Slab plus the two back walls shared by every floor. */
-const shell =
-  box(-3, -3, -8, SIZE + 3, SIZE + 3, 8, 'slab') +
-  box(-3, -3, 0, 3, SIZE + 3, WALL, 'wall') +
-  box(0, -3, 0, SIZE, 3, WALL, 'wall');
-
-/**
- * Rooms, each listed back to front (painter's order). On every floor but the
- * top one the back corner sits behind the floor above, so wall content starts
- * around 36 units from that corner.
- */
-const ROOMS: Record<Slug, string> = {
-  // Staff room: shift board filling up, candidate cards, people arriving.
-  lavoro: [
-    // Shift board (back-right wall).
-    onY('sheet', 0, 22, 82, 6, 27),
-    ...[0, 1, 2, 3, 4].flatMap((c) =>
-      [0, 1, 2].map((r) => {
-        const filling: Record<string, string> = {
-          '1-2': 'pop-a',
-          '3-1': 'pop-b',
-          '2-0': 'pop-c',
-        };
-        const on = filling[`${c}-${r}`];
-        const fixed = ['0-2', '0-1', '2-2', '4-0', '1-0'].includes(`${c}-${r}`);
-        const x = 25 + c * 11.2;
-        const z = 8 + r * 6.2;
-        return onY(
-          on ? `cell on ${on}` : fixed ? 'cell on' : 'cell',
-          0,
-          x,
-          x + 9,
-          z,
-          z + 4.6,
-        );
-      }),
-    ),
-    // Candidate cards (back-left wall).
-    ...[64, 80].map((y, i) =>
-      group(
-        i ? 'pop-b' : '',
-        onX(i ? 'sheet mark' : 'sheet', 0, y, y + 13, 9, 26),
-        onX('cell on', 0, y + 3.5, y + 9.5, 18, 23.5),
-        onX('line', 0, y + 2, y + 11, 14.6, 15.6),
-        onX('line', 0, y + 2, y + 8, 11.8, 12.8),
-      ),
-    ),
-    // Lockers.
-    box(2, 12, 0, 9, 46, 24, 'stone'),
-    ...[23.5, 35, 46.5].map((y) => onX('line', 11, y, y + 0.8, 1.5, 22.5)),
-    ...[14, 25.5, 37, 48.5].map((y) =>
-      onX('cell on', 11, y + 6.6, y + 8, 11, 14),
-    ),
-    // Plant.
-    cyl(92, 10, 0, 3.4, 6, 'stone'),
-    '<circle class="accent top" cx="82" cy="38.5" r="5.2"/>',
-    '<circle class="accent left" cx="84.5" cy="41" r="3.4"/>',
-    token(38, 34, '', true),
-    token(68, 28, 'pop-a'),
-    token(86, 34),
-    token(26, 54, '', true),
-    box(50, 56, 0, 28, 16, 9, 'paper'),
-    onTop('screen', 9.1, 55, 59, 8, 9),
-    onTop('sheet', 9.1, 68, 60, 7, 9),
-    onTop('ink-line', 9.15, 69.5, 62, 4, 0.8),
-    onTop('ink-line', 9.15, 69.5, 64.4, 4, 0.8),
-    token(40, 84, 'pop-b'),
-    token(88, 58, 'pop-c', true),
-    token(66, 88),
-  ].join(''),
-
-  // Restaurant: tables under cloches, orders printed and hung on the rail.
-  comande: [
-    onTop('zone', 0.05, 30, 28, 67, 68),
-    // Order screen above the pass (back-left wall).
-    onX('screen', 0, 40, 77, 16, 27),
-    ...[0, 1, 2].flatMap((c) =>
-      [0, 1].map((r) =>
-        onX(
-          { '0-1': 'tile on', '1-1': 'tile on', '0-0': 'tile on pop-c' }[
-            `${c}-${r}` as '0-1'
-          ] ?? 'tile',
-          0,
-          42.5 + c * 11.3,
-          52 + c * 11.3,
-          17.3 + r * 4.9,
-          21 + r * 4.9,
-        ),
-      ),
-    ),
-    // Ticket rail: printed orders, full height (back-right wall).
-    onY('line', 0, 36, 100, 26.6, 27.4),
-    slip(38, 15),
-    slip(50.5, 20.5),
-    slip(63, 12.5),
-    slip(75.5, 18, 'pop-b'),
-    slip(88, 14.5),
-    // Kitchen pass: pot, pan, a dish ready to go, the printer feeding a slip.
-    box(2, 36, 0, 12, 61, 13, 'stone'),
-    cyl(8, 44, 13, 3.2, 4, 'accent'),
-    cyl(8, 55, 13, 2.6, 2.4, 'ink'),
-    cloche(8, 68, 13.05),
-    group(
-      'feed',
-      onX('sheet', 5, 83, 89.5, 19, 27.5),
-      onX('ink-line', 5, 84.2, 88.3, 24.8, 25.7),
-      onX('ink-line', 5, 84.2, 87, 22.8, 23.7),
-      onX('ink-line', 5, 84.2, 88.3, 20.8, 21.7),
-    ),
-    box(3, 80, 13, 8, 12, 5.5, 'ink'),
-    // Dining room; the order is keyed in on a handheld at the front table.
-    diner(50, 42, disc('plate', 53.2, 45.2, 9.05, 2.3)),
-    diner(44, 80, disc('plate', 47.2, 83.2, 9.05, 2.3)),
-    diner(
-      80,
-      62,
-      onTop('screen', 9.1, 81.5, 61, 5, 7) +
-        onTop('tile on pop-a', 9.15, 82.4, 62.2, 3.2, 4.6),
-      'pop-c',
-    ),
-  ].join(''),
-
-  // Purchasing: spend chart, supplier comparison, the buyer's desk, a delivery.
-  procuro: [
-    // Spend by supplier (back-left wall).
-    onX('sheet', 0, 36, 96, 4, 27),
-    onX('line', 0, 40, 92, 6.4, 7),
-    ...[6, 11, 8, 15, 10, 17.5].map((h, i) =>
-      onX(
-        [
-          'cell on',
-          'cell on pop-a',
-          'cell',
-          'cell on pop-b',
-          'cell',
-          'cell on',
-        ][i],
-        0,
-        42 + i * 8.4,
-        47.6 + i * 8.4,
-        7,
-        7 + h,
-      ),
-    ),
-    // Supplier comparison: rating, price, the chosen offer outlined
-    // (back-right wall).
-    onY('sheet', 0, 36, 96, 4, 27),
-    ...[0, 1, 2].flatMap((r) => {
-      const z = 20.2 - r * 7.2;
-      return [
-        onY('cell on', 0, 39, 44.5, z, z + 5.4),
-        onY('line', 0, 47.5, 66, z + 3.4, z + 4.5),
-        onY('line', 0, 47.5, 60, z + 0.9, z + 2),
-        ...[0, 1, 2].map((d) =>
-          onY(
-            d <= [1, 2, 0][r] ? 'cell on' : 'cell',
-            0,
-            69.5 + d * 3.6,
-            72.1 + d * 3.6,
-            z + 1.5,
-            z + 3.9,
-          ),
-        ),
-        onY(r === 1 ? 'cell on' : 'cell', 0, 83, 93, z + 1, z + 4.4),
-      ];
-    }),
-    onY('pick pop-c', 0, 37.3, 94.7, 12.1, 19.3),
-    // Buyer's desk: laptop with the order, paperwork, chair.
-    box(16, 40, 0, 14, 28, 10, 'paper'),
-    onTop('ink', 10.1, 19, 48, 7, 12),
-    onX('screen', 19, 48, 60, 10.2, 18),
-    onX('tile on', 19, 49.5, 58.5, 15.2, 16.4),
-    onX('tile', 19, 49.5, 56, 13.2, 14.4),
-    onX('tile', 19, 49.5, 57.5, 11.2, 12.4),
-    onTop('sheet', 10.1, 19, 62, 8, 4.5),
-    onTop('ink-line', 10.15, 20.5, 63.2, 5, 0.8),
-    box(33, 50, 0, 6, 8, 6, 'stone'),
-    // The supplier's van pulls in once the offer is chosen.
-    group(
-      'slide',
-      onTop('ground', 0.05, 53, 72, 42, 16),
-      box(54, 72, 3, 27, 14, 14, 'accent'),
-      onY('sheet', 86, 59, 70, 8.5, 14),
-      onY('ink-line', 86, 60.5, 68.5, 11.8, 12.7),
-      onY('ink-line', 86, 60.5, 66, 9.8, 10.7),
-      box(81, 72, 3, 12, 14, 10, 'paper'),
-      onY('screen', 86, 84.5, 91, 8.3, 11.8),
-      onX('screen', 93, 73.5, 84.5, 8.3, 11.8),
-      wheel(60, 86),
-      wheel(87, 86),
-    ),
-  ].join(''),
-
-  // Cellar and store room: stock on the shelves, a crate being put away.
-  scorte: [
-    onTop('zone', 0.05, 42, 40, 30, 30),
-    box(2, 8, 0, 10, 60, 25, 'stone'),
-    onX('line', 12, 8, 68, 8, 8.8),
-    onX('line', 12, 8, 68, 16.5, 17.3),
-    ...[
-      [12, 1],
-      [20, 1],
-      [36, 1],
-      [52, 1],
-      [14, 9.5],
-      [30, 9.5],
-      [46, 9.5],
-      [56, 9.5],
-      [22, 18],
-      [40, 18],
-    ].map(([y, z], i) =>
-      onX(i === 6 ? 'cell on pop-c' : 'cell on', 12, y, y + 6, z, z + 5.5),
-    ),
-    box(30, 2, 0, 58, 10, 20, 'stone'),
-    ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((c) =>
-      [0, 1, 2].map((r) =>
-        onY(
-          (c * 3 + r) % 4 === 1
-            ? 'cell'
-            : c === 5 && r === 1
-              ? 'cell on pop-b'
-              : 'cell on',
-          12,
-          34 + c * 6.5,
-          37.6 + c * 6.5,
-          3 + r * 5.6,
-          6.6 + r * 5.6,
-        ),
-      ),
-    ),
-    // Barrels.
-    cyl(89, 36, 0, 5, 11, 'accent'),
-    cyl(85, 49, 0, 5, 11, 'accent'),
-    // Pallet with labelled crates; one more is lowered onto the stack.
-    box(45, 43, 0, 24, 24, 1.5, 'stone'),
-    box(48, 46, 1.5, 18, 18, 11, 'accent'),
-    onY('sheet', 64, 53, 59, 6.5, 10.5),
-    group(
-      'drop',
-      box(50, 48, 12.5, 14, 14, 9, 'accent'),
-      onY('sheet', 62, 54.5, 59.5, 16, 19.5),
-    ),
-    box(30, 70, 0, 14, 14, 9, 'paper'),
-    box(32, 72, 9, 9, 9, 6, 'paper'),
-    box(72, 64, 0, 16, 16, 10, 'accent'),
-    onY('sheet', 80, 77, 83, 4, 8),
-  ].join(''),
-};
-
-const floors = ORDER.map((slug, i) => {
-  const solution = SOLUTIONS.find((s) => s.slug === slug)!;
-  const y = FIRST_FLOOR_Y + i * FLOOR_GAP;
-  return { ...solution, i, y, top: ((y + LAYER.y) / SCENE.h) * 100 };
-});
-
-const centerX = -LAYER.x;
-const lastY = floors[floors.length - 1].y;
-const guide = (x: number) =>
-  `M${x} ${FIRST_FLOOR_Y + SIZE / 2}V${lastY + SIZE / 2}`;
+const art = { lavoro, comande, procuro, scorte };
+const products: { slug: Solution['slug']; note: string }[] = [
+  { slug: 'lavoro', note: 'Personale stagionale' },
+  { slug: 'comande', note: 'Sala e cucina' },
+  { slug: 'procuro', note: 'Fornitori e ordini' },
+  { slug: 'scorte', note: 'Cantina e magazzino' },
+];
 ---
 
-<div class="eco">
-  <svg
-    class="eco-backdrop"
-    viewBox={`0 0 ${SCENE.w} ${SCENE.h}`}
-    aria-hidden="true"
-  >
-    <polygon
-      class="eco-shadow"
-      points={[
-        `${centerX},${lastY + 12}`,
-        `${centerX + SIZE + 6},${lastY + SIZE / 2 + 15}`,
-        `${centerX},${lastY + SIZE + 18}`,
-        `${centerX - SIZE - 6},${lastY + SIZE / 2 + 15}`,
-      ].join(' ')}
-    ></polygon>
-    <path
-      class="eco-guide"
-      d={`${guide(centerX - SIZE + 7)}${guide(centerX + SIZE - 7)}`}
-    ></path>
-  </svg>
-
-  <ul class="eco-floors" aria-label="I prodotti dell’ecosistema SeasonsJob">
-    {floors.map((floor) => (
-      <li
-        class="eco-row"
-        style={`--i:${floor.i};--top:${floor.top}%;--accent:var(--color-${floor.slug});--tint:var(--color-${floor.slug}-tint)`}
-      >
-        <a href={floor.href} class="eco-link">
-          <span class="eco-label">
-            <span class="eco-text">
-              <span class="eco-name">
-                <span class="eco-icon">
-                  <Icon name={floor.icon} class="size-full" />
-                </span>
-                {floor.name}
-              </span>
-              <span class="eco-area">{NOTES[floor.slug]}</span>
-              {floor.status === 'in-sviluppo' && (
-                <span class="eco-status">In sviluppo</span>
-              )}
-            </span>
-            <span class="eco-leader" aria-hidden="true" />
+<ul class="products" aria-label="I prodotti SeasonsJob">
+  {products.map(({ slug, note }, index) => {
+    const product = SOLUTIONS.find((solution) => solution.slug === slug)!;
+    return (
+      <li>
+        <a href={product.href} style={`--accent:var(--color-${slug});--delay:${0.25 + index * 0.35}s`}>
+          <span class="scene" aria-hidden="true">
+            <svg class="orbit" viewBox="0 0 200 150" fill="none">
+              <g transform={`rotate(${index % 2 ? 22 : -22} 100 75)`}>
+                <ellipse cx="100" cy="75" rx="105" ry="47" stroke="currentColor" opacity=".24" stroke-dasharray="3 4" />
+                <circle cx="7" cy="53" r="3" fill="currentColor" />
+                <circle cx="193" cy="97" r="3" stroke="currentColor" />
+              </g>
+            </svg>
+            <span class="model" set:html={art[slug]} />
+            <svg class="spark" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" />
+            </svg>
           </span>
-          <span class="eco-bob" aria-hidden="true">
-            <span class="eco-lift">
-              <svg
-                class="eco-floor"
-                viewBox={`${LAYER.x} ${LAYER.y} ${LAYER.w} ${LAYER.h}`}
-                set:html={shell + ROOMS[floor.slug]}
-              />
-            </span>
+          <span class="name">
+            {product.name}
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16 16 4M5 4h11v11" />
+            </svg>
           </span>
+          <span class="note">{note}</span>
+          {product.status === 'in-sviluppo' && <span class="status">In sviluppo</span>}
         </a>
       </li>
-    ))}
-  </ul>
-</div>
+    );
+  })}
+</ul>
 
 <style>
-  .eco {
-    --cycle: 16s;
-    position: relative;
-    container-type: inline-size;
+  .products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.625rem, 1.3vw, 1.125rem);
     width: 100%;
-    max-width: 28.5rem;
+    max-width: 30rem;
     margin-inline: auto;
-    aspect-ratio: 360 / 480;
+    container-type: inline-size;
   }
 
-  .eco-backdrop,
-  .eco-floor {
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 3cqw 4cqw 4cqw;
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 5cqw;
+    box-shadow: 0 2px 3px rgb(40 32 24 / 3%), 0 12px 30px -12px rgb(40 32 24 / 10%);
+  }
+
+  .scene {
     display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    color: var(--accent);
+    margin: 1cqw 0 2.5cqw;
+  }
+
+  .scene::before {
+    content: '';
+    position: absolute;
+    inset: -8%;
+    background: radial-gradient(#dedbd5 0.85px, transparent 1px) center / 12px 12px;
+    mask-image: radial-gradient(ellipse, black 30%, transparent 75%);
+  }
+
+  .orbit, .model, .model :global(svg) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
   }
 
-  .eco-backdrop {
+  .spark {
     position: absolute;
-    inset: 0;
+    top: 8%;
+    left: 4%;
+    width: 9%;
   }
 
-  .eco-shadow {
-    fill: var(--color-neutral-900);
-    opacity: 0.06;
-  }
+  li:nth-child(odd) .spark { left: 88%; top: 20%; }
 
-  .eco-guide {
-    fill: none;
-    stroke: var(--color-neutral-300);
-    stroke-width: 1;
-    stroke-dasharray: 2 5;
-    stroke-linecap: round;
-  }
-
-  .eco-floors {
-    position: absolute;
-    inset: 0;
-  }
-
-  /* Each row is a full-width layer; upper floors sit above the lower ones. */
-  .eco-row {
-    --delay: calc(1.8s + var(--i) * var(--cycle) / 4);
-    position: absolute;
-    inset-inline: 0;
-    top: var(--top);
-    height: calc(100% / 3);
-    z-index: calc(4 - var(--i));
-    pointer-events: none;
-  }
-
-  /* Only the label and the painted floor react to the pointer, so the
-     transparent corners of a layer never cover the floor underneath. */
-  .eco-link {
-    display: block;
-    height: 100%;
-    outline: none;
-  }
-
-  .eco-label,
-  .eco-floor :global(*) {
-    pointer-events: auto;
-    cursor: pointer;
-  }
-
-  .eco-label {
-    position: absolute;
-    top: 56.25%;
-    left: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 40.5%;
-    min-height: 2.75rem;
-    transform: translateY(-50%);
-    border-radius: 0.5rem;
-  }
-
-  .eco-link:focus-visible .eco-label {
-    outline: 2px solid var(--color-brand-500);
-    outline-offset: 4px;
-  }
-
-  .eco-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    line-height: 1.2;
-    /* Leaves room for the leader; longer notes wrap instead. */
-    min-width: 0;
-    max-width: calc(100% - 1.5rem);
-  }
-
-  .eco-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    font-size: clamp(1.0625rem, 5cqw, 1.375rem);
-    font-weight: 700;
-    color: var(--color-ink);
-  }
-
-  /* Product icon in its accent, on the matching tint. */
-  .eco-icon {
-    flex: none;
-    width: 1.3em;
-    height: 1.3em;
-    border-radius: 0.3em;
-    background-color: var(--tint);
-    padding: 0.22em;
+  .name svg {
+    padding: 0.35rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 9%, white);
     color: var(--accent);
   }
 
-  .eco-link:hover .eco-name {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+  .name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(1.125rem, 5.3cqw, 1.625rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
-  .eco-area {
-    margin-top: 0.125rem;
-    font-size: clamp(0.8125rem, 3.9cqw, 1rem);
+  .note, .status {
     color: var(--color-neutral-600);
-    text-wrap: balance;
+    line-height: 1.3;
   }
 
-  .eco-status {
-    margin-top: 0.3rem;
-    border: 1px solid var(--color-neutral-200);
-    border-radius: 999px;
-    background-color: #fff;
-    padding: 0.05rem 0.5rem;
-    font-size: 0.75rem;
-    color: var(--color-neutral-600);
-    white-space: nowrap;
+  .note {
+    font-size: clamp(0.8125rem, 3.7cqw, 1.0625rem);
+    margin-top: 0.2rem;
   }
 
-  /* Dashed leader from the label to the left corner of its floor. */
-  .eco-leader {
-    position: relative;
-    flex: 1;
-    min-width: 0.75rem;
-    border-top: 1px dashed var(--color-neutral-300);
-  }
-
-  .eco-leader::after {
-    content: '';
+  .status {
     position: absolute;
-    top: -0.25rem;
-    right: -0.1875rem;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 2px;
-    background-color: var(--accent);
+    top: 2cqw;
+    left: 2cqw;
+    padding: 0.125rem 0.45rem;
+    background: var(--color-neutral-50);
+    border-radius: 1rem;
+    font-size: 0.75rem;
   }
 
-  .eco-bob,
-  .eco-lift {
-    display: block;
-    height: 100%;
+  a:is(:active, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
-  .eco-floor {
-    transition: transform 200ms ease-out;
+  @media (hover: hover) {
+    a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   }
 
-  .eco-link:hover .eco-floor,
-  .eco-link:focus-visible .eco-floor {
-    transform: translateY(-3%);
+  @media (width < 40rem) {
+    .scene { margin: 0 0 1.5cqw; }
+    .status { top: 1.4cqw; left: 1.4cqw; font-size: 0.6875rem; }
+    a { padding: 3cqw 3.5cqw; }
   }
 
-  /* ---- Faces ---- */
-  .eco-floor :global(polygon),
-  .eco-floor :global(path),
-  .eco-floor :global(circle),
-  .eco-floor :global(ellipse) {
-    stroke: color-mix(in srgb, var(--color-neutral-900) 16%, transparent);
-    stroke-width: 0.5;
-    stroke-linejoin: round;
+  @media (min-width: 64rem) {
+    .products { padding-block: 3.25rem; }
+    li:nth-child(odd) { transform: translateY(-1rem); }
+    li:nth-child(even) { transform: translateY(1rem); }
   }
 
-  .eco-floor :global(.slab.top) {
-    fill: #fff;
-    stroke: var(--color-neutral-300);
-  }
-  .eco-floor :global(.slab.left) {
-    fill: var(--color-neutral-200);
-  }
-  .eco-floor :global(.slab.right) {
-    fill: var(--color-neutral-300);
-  }
-
-  .eco-floor :global(.wall) {
-    stroke: color-mix(in srgb, var(--accent) 22%, transparent);
-  }
-  .eco-floor :global(.wall.top) {
-    fill: color-mix(in srgb, var(--accent) 26%, #fff);
-  }
-  .eco-floor :global(.wall.left) {
-    fill: var(--tint);
-  }
-  .eco-floor :global(.wall.right) {
-    fill: color-mix(in srgb, var(--accent) 13%, #fff);
-  }
-
-  .eco-floor :global(.stone.top) {
-    fill: #f1f0ec;
-  }
-  .eco-floor :global(.stone.left) {
-    fill: var(--color-neutral-200);
-  }
-  .eco-floor :global(.stone.right) {
-    fill: #cfcdc8;
-  }
-
-  .eco-floor :global(.paper.top) {
-    fill: #fff;
-  }
-  .eco-floor :global(.paper.left) {
-    fill: #efeeea;
-  }
-  .eco-floor :global(.paper.right) {
-    fill: var(--color-neutral-200);
-  }
-
-  .eco-floor :global(.accent.top) {
-    fill: color-mix(in srgb, var(--accent) 48%, #fff);
-  }
-  .eco-floor :global(.accent.left) {
-    fill: color-mix(in srgb, var(--accent) 78%, #fff);
-  }
-  .eco-floor :global(.accent.right) {
-    fill: var(--accent);
-  }
-
-  .eco-floor :global(.sheet) {
-    fill: #fff;
-  }
-  .eco-floor :global(.mark) {
-    fill: color-mix(in srgb, var(--accent) 70%, #fff);
-  }
-  .eco-floor :global(.sheet.mark) {
-    fill: #fff;
-    stroke: var(--accent);
-    stroke-width: 1;
-  }
-  .eco-floor :global(.line) {
-    fill: var(--color-neutral-300);
-    stroke: none;
-  }
-  .eco-floor :global(.cell) {
-    fill: color-mix(in srgb, var(--accent) 14%, #fff);
-    stroke: none;
-  }
-  .eco-floor :global(.cell.on) {
-    fill: color-mix(in srgb, var(--accent) 82%, #fff);
-  }
-  .eco-floor :global(.ground) {
-    fill: var(--color-neutral-900);
-    stroke: none;
-    opacity: 0.1;
-  }
-
-  .eco-floor :global(.ink.top) {
-    fill: #5a5854;
-  }
-  .eco-floor :global(.ink.left) {
-    fill: #3b3a37;
-  }
-  .eco-floor :global(.ink.right) {
-    fill: #262524;
-  }
-  .eco-floor :global(.screen) {
-    fill: #2a2d2b;
-  }
-  .eco-floor :global(.tile) {
-    fill: rgb(255 255 255 / 0.16);
-    stroke: none;
-  }
-  .eco-floor :global(.tile.on) {
-    fill: color-mix(in srgb, var(--accent) 50%, #fff);
-  }
-  .eco-floor :global(.ink-line) {
-    fill: var(--color-neutral-500);
-    stroke: none;
-  }
-  .eco-floor :global(.plate) {
-    fill: #fff;
-    stroke: color-mix(in srgb, var(--accent) 55%, #fff);
-    stroke-width: 0.8;
-  }
-  /* Floor marking: a rug in the dining room, a bay in the store room. */
-  .eco-floor :global(.zone) {
-    fill: color-mix(in srgb, var(--accent) 6%, #fff);
-    stroke: color-mix(in srgb, var(--accent) 40%, #fff);
-    stroke-dasharray: 2.5 2.5;
-  }
-  /* Outline around the chosen supplier. */
-  .eco-floor :global(.pick) {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 0.9;
-  }
-
-  /* ---- Motion ---- */
   @media (prefers-reduced-motion: no-preference) {
-    .eco-row {
-      animation: eco-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(250ms + (3 - var(--i)) * 110ms);
+    a {
+      transition: transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
     }
 
-    .eco-bob {
-      animation: eco-bob 7s ease-in-out infinite alternate;
-      animation-delay: calc(var(--i) * -2.3s);
-      will-change: transform;
+    a:active {
+      transform: scale(0.96);
+      transition-duration: 90ms;
     }
 
-    /* One floor at a time comes forward while its room plays. */
-    .eco-lift {
-      animation: eco-lift var(--cycle) ease-in-out var(--delay) infinite;
-      will-change: transform;
+    .model, .orbit, .spark, .model :global(.piece) {
+      transition: transform 550ms cubic-bezier(.2,.85,.25,1.2);
     }
 
-    .eco-floor :global(.slab.top) {
-      animation: eco-tint var(--cycle) ease-in-out var(--delay) infinite;
-    }
-
-    .eco-leader::after {
-      animation: eco-dot var(--cycle) ease-in-out var(--delay) infinite;
-    }
-
-    .eco-floor :global(.pop-a),
-    .eco-floor :global(.pop-b),
-    .eco-floor :global(.pop-c) {
+    .model :global(.piece) {
       transform-box: fill-box;
-      transform-origin: 50% 100%;
-      animation: eco-pop-a var(--cycle) cubic-bezier(0.34, 1.4, 0.64, 1)
-        var(--delay) infinite;
-    }
-    .eco-floor :global(.pop-b) {
-      animation-name: eco-pop-b;
-    }
-    .eco-floor :global(.pop-c) {
-      animation-name: eco-pop-c;
+      transform-origin: center;
     }
 
-    .eco-floor :global(.feed) {
-      animation: eco-feed var(--cycle) linear var(--delay) infinite;
+    .visible .model :global(.piece) {
+      animation: demonstrate 1.6s var(--delay) ease-in-out;
     }
-    .eco-floor :global(.slide) {
-      animation: eco-slide var(--cycle) cubic-bezier(0.22, 1, 0.36, 1)
-        var(--delay) infinite;
-    }
-    .eco-floor :global(.drop) {
-      animation: eco-drop var(--cycle) cubic-bezier(0.34, 1.3, 0.64, 1)
-        var(--delay) infinite;
-    }
-  }
 
-  @keyframes eco-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-14%);
+    @media (hover: none) {
+      .visible .model :global(.piece) {
+        animation-delay: 200ms;
+      }
+      li:nth-child(even) .visible .model :global(.piece) {
+        animation-delay: 650ms;
+      }
     }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 
-  @keyframes eco-bob {
-    from {
-      transform: translateY(-1.3%);
-    }
-    to {
-      transform: translateY(1.3%);
-    }
-  }
+    @media (hover: hover) {
+      a:is(:hover, :focus-visible):not(:active) {
+        transform: perspective(700px) translateY(-4px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+        box-shadow: 0 20px 38px -16px rgb(40 32 24 / 22%);
+      }
 
-  @keyframes eco-lift {
-    0%,
-    25%,
-    100% {
-      transform: none;
-    }
-    3%,
-    21% {
-      transform: translateY(-5.5%);
-    }
-  }
+      a:is(:hover, :focus-visible) .model :global(.piece) {
+        /* Let interaction take priority without restarting the intro on exit. */
+        transform: var(--pose) !important;
+      }
 
-  @keyframes eco-tint {
-    0%,
-    25%,
-    100% {
-      fill: #fff;
+      a:is(:hover, :focus-visible) .model { transform: translateY(3%) scale(1.04); }
+      a:is(:hover, :focus-visible) .orbit { transform: rotate(26deg); }
+      a:is(:hover, :focus-visible) .spark { transform: rotate(180deg) scale(1.3); }
     }
-    3%,
-    21% {
-      fill: var(--tint);
-    }
-  }
 
-  @keyframes eco-dot {
-    0%,
-    25%,
-    100% {
-      transform: none;
-    }
-    3%,
-    21% {
-      transform: scale(1.7);
-    }
-  }
-
-  @keyframes eco-pop-a {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5%,
-    5% {
-      opacity: 0;
-      transform: scale(0.3);
-    }
-    8%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes eco-pop-b {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5%,
-    10% {
-      opacity: 0;
-      transform: scale(0.3);
-    }
-    13%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes eco-pop-c {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5%,
-    14% {
-      opacity: 0;
-      transform: scale(0.3);
-    }
-    17%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Printer: the slip feeds out from behind the printer body. */
-  @keyframes eco-feed {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5% {
-      opacity: 0;
-      transform: none;
-    }
-    3% {
-      opacity: 0;
-      transform: translateY(8.5px);
-    }
-    4% {
-      opacity: 1;
-      transform: translateY(8.5px);
-    }
-    9.5%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Delivery: the van pulls in once the supplier is chosen. */
-  @keyframes eco-slide {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5% {
-      opacity: 0;
-      transform: none;
-    }
-    3%,
-    15.5% {
-      opacity: 0;
-      transform: translate(-30px, -15px);
-    }
-    17% {
-      opacity: 1;
-      transform: translate(-30px, -15px);
-    }
-    21.5%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Crate lowered onto the stack. */
-  @keyframes eco-drop {
-    0%,
-    1% {
-      opacity: 1;
-      transform: none;
-    }
-    2.5% {
-      opacity: 0;
-      transform: none;
-    }
-    3%,
-    5% {
-      opacity: 0;
-      transform: translateY(-24px);
-    }
-    9%,
-    100% {
-      opacity: 1;
-      transform: none;
+    @keyframes demonstrate {
+      35%, 60% { transform: var(--pose); }
     }
   }
 </style>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  // Play once, when each illustration is actually visible on small screens.
+  const intro = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < 0.6) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll<HTMLAnchorElement>('.products a').forEach((card) => {
+    if (motion.matches) intro.observe(card);
+    if (!matchMedia('(any-hover: hover)').matches) return;
+    card.addEventListener('pointermove', (event) => {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--pitch', `${-y * 14}deg`);
+      card.style.setProperty('--yaw', `${x * 14}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--pitch');
+      card.style.removeProperty('--yaw');
+    });
+  });
+</script>

@@ -4,18 +4,12 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   /** Render the logo as a plain image instead of a link to the homepage. */
   static?: boolean;
-  /**
-   * Show the bell with eyes while the page is at the top, then swap to the
-   * full logo on scroll (homepage header, where the hero carries the logo).
-   */
-  swapOnScroll?: boolean;
   class?: string;
 }
 
 const {
   size = 'md',
   static: isStatic = false,
-  swapOnScroll = false,
   class: className,
 } = Astro.props;
 
@@ -27,17 +21,13 @@ const tagProps = isStatic
 const heights = {
   sm: 'h-7',
   md: 'h-8',
-  lg: 'h-16 sm:h-20',
+  lg: 'h-14 sm:h-16',
 };
 ---
 
 <Tag
   {...tagProps}
-  class:list={[
-    'relative inline-flex items-center rounded-lg',
-    swapOnScroll && 'brand-swap',
-    className,
-  ]}
+  class:list={['inline-flex items-center rounded-lg', className]}
 >
   <img
     src="/images/brand/seasonsjob-logo.svg"
@@ -45,16 +35,6 @@ const heights = {
     width="2483"
     height="836"
     decoding="async"
-    class:list={['brand-logo w-auto', heights[size]]}
+    class:list={['w-auto', heights[size]]}
   />
-  {swapOnScroll && (
-    <img
-      src="/images/brand/seasonsjob-bell-eyes-centred.svg"
-      alt=""
-      width="560"
-      height="500"
-      decoding="async"
-      class="brand-mark absolute inset-y-0 left-0 my-auto h-9 w-auto"
-    />
-  )}
 </Tag>

@@ -6,39 +6,44 @@ import HeroEcosystem from '@/components/sections/HeroEcosystem.astro';
 ---
 
 <section
-  class="border-b border-neutral-200 bg-surface-warm"
+  class="overflow-clip border-b border-neutral-200 bg-surface-warm"
   aria-labelledby="hero-title"
 >
-  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-6">
-    <div>
-      <div data-page-enter="eyebrow">
-        <div>
-          <Brand size="lg" static />
-        </div>
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 pt-7 pb-8 sm:gap-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:py-6">
+    <div class="@container relative z-10 text-center lg:text-left">
+      <div class="hidden lg:flex" data-page-enter="eyebrow">
+        <Brand size="lg" static />
       </div>
       <h1
         id="hero-title"
-        class="mt-8 text-[2.5rem] sm:text-[3rem] lg:text-[3.5rem]"
+        class="lg:mt-7 text-[min(11cqw,3.875rem)] leading-[1.06] tracking-[-0.035em]"
         data-page-enter="title"
       >
-        Un unico ecosistema <em>per la tua struttura</em>
+        Un unico ecosistema <em class="block">per la tua <span class="relative inline-block">struttura<svg
+            aria-hidden="true"
+            class="absolute -bottom-[0.15em] left-0 h-[0.2em] w-full text-brand-300"
+            viewBox="0 0 240 14"
+            preserveAspectRatio="none"
+          >
+            <path fill="currentColor" d="M1 11Q95 -7 235 6Q243 8 237 10Q118 3 4 14Q0 14 1 11Z" />
+          </svg></span></em>
       </h1>
       <p
-        class="mt-6 text-lg leading-relaxed text-neutral-600 sm:text-xl"
+        class="mx-auto mt-5 max-w-[28rem] text-[1.0625rem] leading-snug text-neutral-600 sm:text-xl sm:leading-relaxed lg:mx-0 lg:mt-7"
         data-page-enter="copy"
       >
-        Software per personale, comande, acquisti e cantina. Pensato per chi
-        lavora in hotel e ristoranti.
+        Gestisci personale, comande, acquisti e cantina con software pensati per hotel e ristoranti.
       </p>
       <div
-        class="mt-8 flex flex-col gap-3 sm:flex-row"
+        class="actions mt-5 flex justify-center gap-2 sm:gap-3 lg:mt-8 lg:justify-start"
         data-page-enter="actions"
       >
         <Button href="#soluzioni" size="lg">
-          Scopri le soluzioni <Icon name="arrow-right" class="size-4" />
+          Scopri le soluzioni <Icon name="arrow-right" class="size-4 rotate-90 lg:rotate-0" />
         </Button>
         <Button href="/contatti/" variant="secondary" size="lg">
-          Richiedi informazioni
+          <span class="sm:hidden">Contattaci</span>
+          <span class="hidden sm:inline">Richiedi informazioni</span>
         </Button>
       </div>
     </div>
@@ -46,3 +51,13 @@ import HeroEcosystem from '@/components/sections/HeroEcosystem.astro';
     <HeroEcosystem />
   </div>
 </section>
+
+<style>
+  @media (width < 40rem) {
+    .actions :global(a) {
+      padding-inline: clamp(0.5rem, 4cqw, 1.25rem);
+      font-size: clamp(0.875rem, 4.5cqw, 1rem);
+      white-space: nowrap;
+    }
+  }
+</style>

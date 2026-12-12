@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <defs>
+    <radialGradient id="scorte-shadow"><stop stop-color="#362416" stop-opacity=".25"/><stop offset="1" stop-color="#362416" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass"><stop offset="0%" stop-color="#182d27"/><stop offset="25%" stop-color="#507364"/><stop offset="50%" stop-color="#233e34"/><stop offset="75%" stop-color="#10251f"/><stop offset="100%" stop-color="#36534a"/></linearGradient>
+    <linearGradient id="foil"><stop offset="0%" stop-color="#813e1a"/><stop offset="33%" stop-color="#ffc66c"/><stop offset="67%" stop-color="#c17724"/><stop offset="100%" stop-color="#803e12"/></linearGradient>
+    <linearGradient id="wood"><stop offset="0%" stop-color="#ffd692"/><stop offset="100%" stop-color="#e6a755"/></linearGradient>
+    <linearGradient id="end"><stop offset="0%" stop-color="#a75a21"/><stop offset="100%" stop-color="#cd7b31"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="126" rx="87" ry="17" fill="url(#scorte-shadow)"/>
+  <path d="m27 67 59-25 87 22-54 33Z" fill="#81441e"/>
+  <defs><g id="wine">
+    <path d="M-6 0H6v23c0 10 10 10 10 23v42q0 8-16 8t-16-8V46c0-13 10-13 10-23Z" fill="url(#glass)"/>
+    <rect x="-7" y="-1" width="14" height="18" rx="2" fill="url(#foil)"/>
+    <ellipse rx="7" ry="2" fill="#ffe1a2"/>
+    <path d="M-16 50q16 6 32 0v23q-16 6-32 0Z" fill="#faf0d8"/>
+    <circle cy="62" r="6" fill="#a3692b"/>
+    <path d="M-10 45q0-5 4-9" stroke="#b2cfb8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+    <clipPath id="inside"><path d="M20 -30h160V93l-61 34-99-26Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#inside)">
+  <use href="#wine" x="88" y="9"/><use href="#wine" x="121" y="18"/><use href="#wine" x="151" y="26"/>
+  <use href="#wine" x="50" y="25"/><g class="piece" style="--pose:translateY(-43px) rotate(-9deg)"><use href="#wine" x="83" y="34"/></g><use href="#wine" x="116" y="43"/>
+  </g>
+  <path d="m27 67 92 24v46l-92-24Z" fill="url(#wood)"/>
+  <path d="m119 91 54-27v46l-54 27Z" fill="url(#end)"/>
+  <path d="m27 89 92 24 54-27" fill="none" stroke="#81441e" stroke-width="3"/>
+  <path d="m27 68 92 24 54-27" fill="none" stroke="#ffdc99" stroke-width="3"/>
+  <path d="m136 94 20-10" stroke="#693a17" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(72 102) skewY(15)">
+    <rect x="-17" y="-14" width="34" height="28" rx="3" fill="#fff1ca" stroke="#bd7929"/>
+    <path d="M-6-8h12v4a6 6 0 0 1-12 0ZM0 2v6m-5 1H5" fill="none" stroke="#954916" stroke-width="2"/>
+    <path d="M-5-4H5q-5 10-10 0" fill="#954916"/>
+  </g>
+  <path d="m35 76v33m76-13v33m55-55v33" stroke="#844818" stroke-dasharray="3 27" stroke-width="3"/>
+</svg>

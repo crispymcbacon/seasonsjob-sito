@@ -19,8 +19,13 @@ export default defineConfig({
   ],
 
   // Product renamed from Wine to Scorte; keep the old URL working.
+  // Short Lavoro URLs lead to the audience pages (nginx mirrors these as 301s,
+  // together with the old lavoro.seasonsjob.it/site/... pages).
   redirects: {
     '/soluzioni/wine': '/soluzioni/scorte',
+    '/lavoro': '/lavoro/dipendenti/',
+    '/dipendenti': '/lavoro/dipendenti/',
+    '/datori': '/lavoro/datori/',
   },
 
   vite: {

@@ -5,7 +5,7 @@
  * integrated platform: they are independent tools that can be adopted separately.
  */
 import type { IconName } from '@/components/ui/icon-set';
-import { LAVORO_APP } from '@/config/site';
+import { LAVORO_PAGES } from '@/config/site';
 
 export interface Solution {
   slug: 'lavoro' | 'comande' | 'procuro' | 'scorte';
@@ -22,7 +22,7 @@ export interface Solution {
   /** Three short, concrete benefits. */
   benefits: readonly string[];
   href: string;
-  /** Live product origin, when the tool is already reachable online. */
+  /** Where the product's "Apri" button leads, when the tool is already live. */
   appHref?: string;
   icon: IconName;
   /** Set only for products that are not generally available yet. */
@@ -82,7 +82,7 @@ export const SOLUTIONS: Solution[] = [
       'Contatto diretto con i candidati',
     ],
     href: '/soluzioni/lavoro/',
-    appHref: LAVORO_APP.url,
+    appHref: LAVORO_PAGES.dipendenti,
     icon: 'users',
   },
   {

@@ -1,0 +1,71 @@
+---
+/*
+  Closing sign-up banner for the Lavoro audience pages: the page's single dark
+  section, same treatment as the site-wide ContactCta.
+*/
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Action {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  primary: Action;
+  secondary: Action;
+}
+
+const { eyebrow, title, description, primary, secondary } = Astro.props;
+---
+
+<section class="bg-neutral-50" aria-labelledby="iscriviti-title">
+  <div class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 sm:pt-16">
+    <div class="relative overflow-hidden rounded-2xl border border-night-border bg-night px-6 py-12 text-center shadow-md sm:px-10 sm:py-14 lg:px-12 lg:py-16">
+      <div
+        class="pointer-events-none absolute -top-24 left-1/2 h-48 w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div class="relative mx-auto max-w-2xl">
+        <p class="eyebrow text-night-ink-secondary" data-reveal="fade">
+          <span
+            class="size-1.5 rounded-[2px] bg-brand-400"
+            aria-hidden="true"
+          ></span>
+          {eyebrow}
+        </p>
+        <h2
+          id="iscriviti-title"
+          class="mx-auto mt-4 max-w-2xl text-[2rem] text-white sm:text-[2.375rem] md:text-[2.75rem]"
+          data-reveal="title"
+        >
+          {title}
+        </h2>
+        <p
+          class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-night-ink-secondary"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          {description}
+        </p>
+        <div
+          class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          <Button href={primary.href} variant="inverted" size="lg">
+            {primary.label}
+            <Icon name="arrow-right" class="size-4" />
+          </Button>
+          <Button href={secondary.href} variant="inverted-secondary" size="lg">
+            <Icon name="log-in" class="size-4" />
+            {secondary.label}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

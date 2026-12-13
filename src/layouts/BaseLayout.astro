@@ -31,6 +31,8 @@ const canonicalPath = canonical ?? Astro.url.pathname;
 const canonicalUrl = new URL(canonicalPath, SITE.url).href;
 const ogImageUrl = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+// The Lavoro pages already are the place the notice would send people to.
+const showMoveNotice = !Astro.url.pathname.startsWith('/lavoro/');
 ---
 
 <!doctype html>
@@ -60,7 +62,7 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
     <a class="skip-link" href="#main">
       Vai al contenuto
     </a>
-    <MoveNotice />
+    {showMoveNotice && <MoveNotice />}
     <Header />
     <main id="main" class="flex-1">
       <slot />

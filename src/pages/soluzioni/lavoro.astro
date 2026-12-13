@@ -1,20 +1,23 @@
 ---
 import SolutionPage from '@/components/sections/SolutionPage.astro';
-import { LAVORO_APP } from '@/config/site';
+import { LAVORO_PAGES } from '@/config/site';
+
+const linkClass =
+  'font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-2 hover:text-brand-700';
 ---
 
 <SolutionPage
   slug="lavoro"
-  description="La piattaforma SeasonsJob Lavoro per il personale stagionale è ora su lavoro.seasonsjob.it."
+  description="SeasonsJob Lavoro mette in contatto strutture ricettive e lavoratori stagionali: ricerca, contatto e selezione in un unico flusso."
 >
   <p class="mx-auto mt-6 text-sm text-neutral-500">
-    Lavoro ora si trova su
-    <a
-      href={LAVORO_APP.url}
-      class="font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-2 hover:text-brand-700"
-    >
-      lavoro.seasonsjob.it
+    Cerchi lavoro?
+    <a href={LAVORO_PAGES.dipendenti} class={linkClass}>
+      Iscriviti gratis
     </a>
-    : aggiorna segnalibri e accessi precedenti.
+    · Cerchi personale?
+    <a href={LAVORO_PAGES.datori} class={linkClass}>
+      Scopri come trovarlo
+    </a>
   </p>
 </SolutionPage>

@@ -1,0 +1,456 @@
+---
+/*
+  SeasonsJob Lavoro for employers (moved here from lavoro.seasonsjob.it/site/datori).
+  Sign-up and login happen in the Lavoro app; this page only explains and links.
+*/
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LavoroHero from '@/components/lavoro/LavoroHero.astro';
+import BenefitCard from '@/components/lavoro/BenefitCard.astro';
+import LavoroSteps from '@/components/lavoro/LavoroSteps.astro';
+import LavoroFinalCta from '@/components/lavoro/LavoroFinalCta.astro';
+import AudienceCrossLink from '@/components/lavoro/AudienceCrossLink.astro';
+import { LAVORO_ACTIONS, LAVORO_PAGES } from '@/config/site';
+
+const actions = LAVORO_ACTIONS.datori;
+
+const FILTERS = ['Sala', 'Cameriere', 'Veneto', 'Mag – Set'];
+
+const CANDIDATES = [
+  {
+    initials: 'GR',
+    name: 'Giulia R.',
+    role: 'Cameriera di sala',
+    seasons: '4 stagioni',
+    rating: '5.0',
+    avatar: 'bg-brand-700',
+  },
+  {
+    initials: 'LB',
+    name: 'Luca B.',
+    role: 'Chef de rang',
+    seasons: '6 stagioni',
+    rating: '4.9',
+    avatar: 'bg-neutral-700',
+  },
+  {
+    initials: 'SM',
+    name: 'Sara M.',
+    role: 'Barista',
+    seasons: '2 stagioni',
+    rating: '4.8',
+    avatar: 'bg-brand-500',
+  },
+];
+
+const STEPS = [
+  {
+    icon: 'building-2',
+    title: 'Crea il profilo',
+    text: 'Presenta la tua struttura: tipo di locale, zona, cosa offri allo staff.',
+  },
+  {
+    icon: 'megaphone',
+    title: 'Pubblica un annuncio',
+    text: 'Descrivi il ruolo e il periodo: più dettagli dai, più talenti attiri.',
+  },
+  {
+    icon: 'message-circle',
+    title: 'Contatta i candidati',
+    text: 'Cerca tra i profili, scrivi in chat e fissa un colloquio conoscitivo.',
+  },
+  {
+    icon: 'users',
+    title: 'Completa la squadra',
+    text: 'Scegli il candidato più adatto e amplia il tuo organico.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Personale stagionale per hotel e ristoranti | SeasonsJob Lavoro"
+  description="Trova personale stagionale per hotel, ristoranti e locali: cerca tra i profili per ruolo, zona e disponibilità e contatta direttamente i candidati, senza agenzie."
+  canonical={LAVORO_PAGES.datori}
+>
+  <LavoroHero
+    audience="datori"
+    description="Cerca cuochi, camerieri e baristi per ruolo, zona e disponibilità, e contattali direttamente. Senza agenzie intermediarie."
+    primary={{ href: actions.register, label: 'Registra la tua struttura' }}
+    secondary={{ href: actions.login, label: 'Accedi' }}
+    highlights={['Profili stagionali', 'Contatto diretto', 'Nessuna agenzia']}
+  >
+    <Fragment slot="title">
+      Il personale giusto,{' '}
+      <em class="block">
+        per la tua{' '}
+        <span class="relative inline-block">
+          stagione
+          <svg
+            aria-hidden="true"
+            class="absolute -bottom-[0.12em] left-0 h-[0.2em] w-full text-brand-300"
+            viewBox="0 0 240 14"
+            preserveAspectRatio="none"
+          >
+            <path
+              fill="currentColor"
+              d="M1 11Q95 -7 235 6Q243 8 237 10Q118 3 4 14Q0 14 1 11Z"
+            ></path>
+          </svg>
+        </span>
+      </em>
+    </Fragment>
+
+    <div
+      slot="visual"
+      class="relative mx-auto w-full max-w-[33rem] pt-8 pb-14 sm:px-6"
+    >
+      <div class="relative overflow-hidden rounded-[1.75rem] border border-neutral-200 bg-neutral-100 shadow-[0_2px_3px_rgb(40_32_24/3%),0_30px_60px_-20px_rgb(40_32_24/25%)]">
+        <img
+          src="/images/lavoro/camerieri-servizio.webp"
+          alt="Due camerieri servono i piatti in sala"
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[6/5] w-full object-cover object-[center_35%]"
+        />
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent"
+          aria-hidden="true"
+        ></div>
+      </div>
+
+      <!-- Search -->
+      <div
+        data-float
+        class="absolute top-0 -left-1 w-[15rem] rounded-2xl border border-neutral-200 bg-white/95 p-3 text-left shadow-[0_18px_40px_-16px_rgb(40_32_24/30%)] backdrop-blur sm:-left-4 sm:w-[16.5rem]"
+        aria-hidden="true"
+      >
+        <p class="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs text-neutral-500">
+          <Icon name="search" class="size-3.5" />
+          Cerca dipendenti
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-1 text-[0.6875rem] font-semibold">
+          {FILTERS.map((filter) => (
+            <li class="rounded-md bg-lavoro-tint px-2 py-0.5 text-lavoro-on-tint">
+              {filter}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-2.5 flex items-baseline gap-1.5 border-t border-neutral-100 pt-2">
+          <span class="font-display text-xl font-semibold text-ink">28</span>
+          <span class="text-xs text-neutral-600">profili disponibili</span>
+        </p>
+      </div>
+
+      <!-- Candidate -->
+      <div
+        data-float
+        style="--float-delay:-3s"
+        class="absolute right-0 bottom-0 w-[14.5rem] rounded-2xl border border-neutral-200 bg-white p-3.5 text-left shadow-[0_18px_40px_-16px_rgb(40_32_24/30%)] sm:-right-2 sm:w-[15.5rem]"
+        aria-hidden="true"
+      >
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/images/lavoro/candidate-avatar.webp"
+            alt=""
+            width="240"
+            height="240"
+            class="size-10 shrink-0 rounded-full object-cover"
+          />
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-ink">Matteo M.</p>
+            <p class="text-xs text-neutral-500">Chef de partie · Cucina</p>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1 text-xs font-semibold text-neutral-700">
+            <Icon
+              name="star"
+              class="size-3.5 text-warning [&_svg]:fill-current"
+            />
+            5.0 · 6 stagioni
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-md bg-ink px-2 py-1 text-[0.6875rem] font-semibold text-white">
+            <Icon name="send" class="size-3" />
+            Scrivi
+          </span>
+        </div>
+      </div>
+    </div>
+  </LavoroHero>
+
+  <!-- Advantages -->
+  <section
+    class="border-b border-neutral-200 bg-white"
+    aria-labelledby="vantaggi-title"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+      <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <p class="eyebrow" data-reveal="fade">
+          <span
+            class="size-1.5 rounded-[2px] bg-brand-500"
+            aria-hidden="true"
+          ></span>
+          Perché SeasonsJob Lavoro
+        </p>
+        <h2
+          id="vantaggi-title"
+          class="mt-4 text-[2rem] text-ink sm:text-[2.375rem] md:text-[2.75rem]"
+          data-reveal="title"
+        >
+          Meno tempo a selezionare, più tempo per gli ospiti
+        </h2>
+        <p
+          class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          Profili pensati per il lavoro stagionale e un contatto diretto con chi
+          cerca la prossima stagione.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 sm:mt-16">
+        <BenefitCard
+          class="md:col-span-2"
+          icon="search"
+          title="Candidati qualificati in pochi filtri"
+          text="Cerca per settore, posizione, regione e periodo di disponibilità: trovi professionisti pronti e riduci i tempi di ricerca."
+        >
+          <div class="w-full max-w-md" aria-hidden="true">
+            <div class="flex flex-wrap gap-1.5">
+              {FILTERS.map((filter) => (
+                <span class="inline-flex items-center gap-1 rounded-full border border-lavoro/30 bg-lavoro-tint px-2.5 py-1 text-xs font-semibold text-lavoro-on-tint">
+                  <Icon name="check" class="size-3" />
+                  {filter}
+                </span>
+              ))}
+            </div>
+            <ul class="mt-3 space-y-2">
+              {CANDIDATES.map((candidate, index) => (
+                <li
+                  data-reveal="right"
+                  data-reveal-delay={String(index + 1)}
+                  class="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 shadow-xs"
+                >
+                  <span
+                    class:list={[
+                      'grid size-9 shrink-0 place-items-center rounded-full text-xs font-bold text-white',
+                      candidate.avatar,
+                    ]}
+                  >
+                    {candidate.initials}
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-[0.8125rem] font-bold text-ink">
+                      {candidate.name}
+                      <span class="font-normal text-neutral-500">
+                        {' · '}
+                        {candidate.role}
+                      </span>
+                    </span>
+                    <span class="mt-0.5 flex items-center gap-2 text-xs text-neutral-600">
+                      <span class="inline-flex items-center gap-1 font-semibold text-brand-700">
+                        <span class="size-1.5 rounded-full bg-brand-500" />
+                        Disponibile
+                      </span>
+                      {candidate.seasons}
+                    </span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-neutral-700">
+                    <Icon
+                      name="star"
+                      class="size-3.5 text-warning [&_svg]:fill-current"
+                    />
+                    {candidate.rating}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </BenefitCard>
+
+        <BenefitCard
+          icon="handshake"
+          title="Meno costi di assunzione"
+          text="Evita costose agenzie intermediarie: trovi e contatti direttamente il personale."
+        >
+          <div
+            class="flex w-full max-w-[16rem] flex-col items-center gap-3"
+            aria-hidden="true"
+          >
+            <span class="rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-semibold text-neutral-400 line-through decoration-danger/70 decoration-2">
+              Agenzia intermediaria
+            </span>
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="flex flex-col items-center gap-1.5 text-[0.6875rem] font-semibold text-neutral-600">
+                <span class="grid size-11 place-items-center rounded-xl bg-ink text-white shadow-md">
+                  <Icon name="building-2" class="size-5" />
+                </span>
+                La tua struttura
+              </span>
+              <span class="relative mb-5 flex-1 border-t-2 border-dashed border-brand-400">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-2 py-0.5 text-[0.625rem] font-bold whitespace-nowrap text-white">
+                  Diretto
+                </span>
+              </span>
+              <span class="flex flex-col items-center gap-1.5 text-[0.6875rem] font-semibold text-neutral-600">
+                <span class="grid size-11 place-items-center rounded-xl bg-lavoro-tint text-lavoro shadow-md">
+                  <Icon name="chef-hat" class="size-5" />
+                </span>
+                Candidato
+              </span>
+            </div>
+          </div>
+        </BenefitCard>
+
+        <BenefitCard
+          icon="message-circle"
+          title="Chat con i candidati"
+          text="Scrivi ai profili che ti interessano e fissa il colloquio senza uscire dalla piattaforma."
+        >
+          <div
+            class="w-full max-w-[16rem] space-y-2 text-[0.8125rem]"
+            aria-hidden="true"
+          >
+            <p
+              data-reveal="left"
+              class="mr-6 rounded-2xl rounded-bl-sm border border-neutral-200 bg-white px-3 py-2 leading-snug text-neutral-700 shadow-xs"
+            >
+              Ciao Matteo, ti va un colloquio giovedì?
+            </p>
+            <p
+              data-reveal="right"
+              data-reveal-delay="2"
+              class="ml-6 rounded-2xl rounded-br-sm bg-ink px-3 py-2 leading-snug text-white"
+            >
+              Certo! Alle 15 va bene?
+            </p>
+            <p class="text-right text-[0.6875rem] text-neutral-500">
+              Letto · 10:42
+            </p>
+          </div>
+        </BenefitCard>
+
+        <BenefitCard
+          icon="star"
+          title="Profili con recensioni"
+          text="Valutazioni lasciate da altre strutture e dai clienti: sai con chi parli già prima del colloquio."
+        >
+          <div class="text-center" aria-hidden="true">
+            <p class="font-display text-[4rem] leading-none font-semibold tracking-[-0.03em] text-ink">
+              4.9
+            </p>
+            <span class="mt-2 flex justify-center gap-0.5 text-warning">
+              {Array.from({ length: 5 }).map(() => (
+                <Icon name="star" class="size-4 [&_svg]:fill-current" />
+              ))}
+            </span>
+            <p class="mt-2 text-xs font-semibold text-neutral-600">
+              12 recensioni · 3 strutture
+            </p>
+          </div>
+        </BenefitCard>
+
+        <BenefitCard
+          icon="megaphone"
+          title="Annunci su misura"
+          text="Pubblica annunci per l’alta stagione, un evento o una sostituzione, e rendili visibili a chi cerca lavoro."
+        >
+          <div
+            class="w-full max-w-[16rem] rounded-xl border border-neutral-200 bg-white p-3.5 shadow-md"
+            aria-hidden="true"
+          >
+            <p class="micro-label text-lavoro">Annuncio</p>
+            <p class="mt-1 text-sm font-bold text-ink">
+              Cercasi Chef de partie
+            </p>
+            <p class="mt-0.5 text-xs text-neutral-600">
+              Hotel 4★ · Riva del Garda
+            </p>
+            <ul class="mt-2.5 flex flex-wrap gap-1 text-[0.6875rem] font-semibold">
+              <li class="inline-flex items-center gap-1 rounded-md bg-neutral-100 px-2 py-0.5 text-neutral-700">
+                <Icon name="calendar-days" class="size-3" />
+                Mag – Ott
+              </li>
+              <li class="inline-flex items-center gap-1 rounded-md bg-lavoro-tint px-2 py-0.5 text-lavoro-on-tint">
+                <Icon name="bed-double" class="size-3" />
+                Vitto e alloggio
+              </li>
+            </ul>
+          </div>
+        </BenefitCard>
+
+        <BenefitCard
+          class="md:col-span-2 lg:col-span-3"
+          layout="wide"
+          icon="tag"
+          title="Più visibilità tra chi cerca lavoro"
+          text="Offri sconti nella tua struttura ai lavoratori iscritti, validati con un QR code: fai conoscere il tuo locale a chi sceglie dove passare la prossima stagione."
+        >
+          <div
+            class="flex w-full max-w-lg flex-col items-center gap-4 sm:flex-row sm:justify-center"
+            aria-hidden="true"
+          >
+            <div class="flex w-full max-w-[16rem] -rotate-2 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-md transition-transform duration-500 group-hover:rotate-0">
+              <div class="flex-1 p-3.5">
+                <p class="micro-label">Sconto staff</p>
+                <p class="font-display mt-1 text-[2rem] leading-none font-semibold text-brand-700">
+                  -20%
+                </p>
+                <p class="mt-1.5 text-xs text-neutral-600">
+                  Aperitivo al bar della terrazza
+                </p>
+              </div>
+              <div class="flex w-16 flex-col items-center justify-center gap-1 border-l-2 border-dashed border-neutral-200 bg-neutral-50">
+                <Icon name="tag" class="size-5 text-lavoro" />
+                <span class="text-[0.625rem] font-semibold text-neutral-500">
+                  QR
+                </span>
+              </div>
+            </div>
+            <span
+              data-reveal="fade"
+              data-reveal-delay="2"
+              class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-success shadow-md"
+            >
+              <Icon name="badge-check" class="size-4" />
+              Sconto validato
+            </span>
+          </div>
+        </BenefitCard>
+      </div>
+    </div>
+  </section>
+
+  <LavoroSteps
+    title="Come funziona SeasonsJob Lavoro"
+    description="Dal profilo della struttura alla squadra completa, in quattro passi."
+    steps={STEPS}
+    cta={{ href: actions.register, label: 'Registra la tua struttura' }}
+  />
+
+  <LavoroFinalCta
+    eyebrow="Per hotel, ristoranti e locali"
+    title="La tua squadra per la prossima stagione."
+    description="Registra la tua struttura, pubblica un annuncio e inizia a contattare i candidati."
+    primary={{ href: actions.register, label: 'Registra la tua struttura' }}
+    secondary={{ href: actions.login, label: 'Hai già un account? Accedi' }}
+  />
+
+  <AudienceCrossLink
+    eyebrow="Per chi cerca lavoro"
+    title="Cerchi lavoro nel settore?"
+    text="Crea il tuo profilo gratis e fatti trovare da hotel, ristoranti e locali in tutta Italia."
+    href={LAVORO_PAGES.dipendenti}
+    label="Cerchi lavoro?"
+    icon="chef-hat"
+    image={{
+      src: '/images/lavoro/chef-sorriso.webp',
+      alt: 'Un cuoco sorridente nella sala di un ristorante',
+      width: 1000,
+      height: 890,
+    }}
+  />
+</BaseLayout>

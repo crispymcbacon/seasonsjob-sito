@@ -1,0 +1,54 @@
+---
+/*
+  One advantage in the Lavoro bento grid: a small product fragment (default
+  slot) above a short title and text, same card language as "Perché SeasonsJob".
+  `layout="wide"` puts the fragment beside the copy for full-width cards.
+*/
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icon-set';
+
+interface Props {
+  icon: IconName;
+  title: string;
+  text: string;
+  layout?: 'stacked' | 'wide';
+  class?: string;
+}
+
+const { icon, title, text, layout = 'stacked', class: className } = Astro.props;
+---
+
+<article
+  data-reveal="scale"
+  class:list={[
+    'group flex min-w-0 rounded-2xl border border-neutral-200 bg-white p-6 transition-colors duration-300 hover:border-neutral-300 sm:p-7',
+    layout === 'wide'
+      ? 'flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12'
+      : 'flex-col justify-between gap-8',
+    className,
+  ]}
+>
+  <div
+    class:list={[
+      'relative flex items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5',
+      layout === 'wide' ? 'min-h-[200px] lg:order-2' : 'min-h-[190px] flex-1',
+    ]}
+  >
+    <slot />
+  </div>
+
+  <div>
+    <span class="grid size-10 place-items-center rounded-xl bg-lavoro-tint text-lavoro">
+      <Icon name={icon} class="size-5" />
+    </span>
+    <h3
+      class:list={[
+        'mt-4 font-bold text-ink',
+        layout === 'wide' ? 'text-2xl' : 'text-lg',
+      ]}
+    >
+      {title}
+    </h3>
+    <p class="mt-2 text-[0.9375rem] leading-relaxed text-neutral-600">{text}</p>
+  </div>
+</article>

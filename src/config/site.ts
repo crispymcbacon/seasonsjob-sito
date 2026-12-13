@@ -38,3 +38,25 @@ export const LAVORO_APP = {
   url: 'https://lavoro.seasonsjob.it',
   label: 'Accedi a Lavoro',
 } as const;
+
+/**
+ * Public Lavoro pages on this site, one per audience. The site's Lavoro links
+ * point to `dipendenti`; the app root (lavoro.seasonsjob.it) redirects there
+ * too when nobody is logged in.
+ */
+export const LAVORO_PAGES = {
+  dipendenti: '/lavoro/dipendenti/',
+  datori: '/lavoro/datori/',
+} as const;
+
+/** Sign-up and login entry points inside the Lavoro app, per audience. */
+export const LAVORO_ACTIONS = {
+  dipendenti: {
+    register: `${LAVORO_APP.url}/site/register/step0`,
+    login: `${LAVORO_APP.url}/site/home/login`,
+  },
+  datori: {
+    register: `${LAVORO_APP.url}/site/register/datore`,
+    login: `${LAVORO_APP.url}/site/home/login?from=datore`,
+  },
+} as const;

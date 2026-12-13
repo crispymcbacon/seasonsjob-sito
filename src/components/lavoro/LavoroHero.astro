@@ -1,0 +1,111 @@
+---
+/*
+  Hero shared by the Lavoro audience pages: switch, headline, sign-up actions
+  and a short list of highlights on the left; a page-specific visual on the
+  right (the `visual` slot). The headline comes from the `title` slot so pages
+  can use the italic `<em>` emphasis.
+*/
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import AudienceSwitch, { type Audience } from './AudienceSwitch.astro';
+
+interface Action {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  audience: Audience;
+  description: string;
+  primary: Action;
+  secondary: Action;
+  highlights: readonly string[];
+}
+
+const { audience, description, primary, secondary, highlights } = Astro.props;
+---
+
+<section
+  class="lavoro-hero relative overflow-clip border-b border-neutral-200 bg-surface-warm"
+  aria-labelledby="page-title"
+>
+  <div
+    class="pointer-events-none absolute -top-40 right-[-12%] size-[38rem] rounded-full bg-brand-50 opacity-80 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 pt-8 pb-14 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:py-20">
+    <div class="text-center lg:text-left">
+      <div data-page-enter="eyebrow">
+        <AudienceSwitch current={audience} />
+      </div>
+
+      <h1
+        id="page-title"
+        class="mt-8 text-[clamp(2.5rem,5.4vw,4rem)] leading-[1.04] tracking-[-0.035em] text-ink"
+        data-page-enter="title"
+      >
+        <slot name="title" />
+      </h1>
+
+      <p
+        class="mx-auto mt-6 max-w-[32rem] text-lg leading-relaxed text-neutral-600 sm:text-xl lg:mx-0"
+        data-page-enter="copy"
+      >
+        {description}
+      </p>
+
+      <div
+        class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
+        data-page-enter="actions"
+      >
+        <Button href={primary.href} size="lg" class="shadow-md">
+          {primary.label}
+          <Icon name="arrow-right" class="size-4" />
+        </Button>
+        <Button href={secondary.href} variant="secondary" size="lg">
+          <Icon name="log-in" class="size-4" />
+          {secondary.label}
+        </Button>
+      </div>
+
+      <ul
+        class="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.9375rem] text-neutral-600 lg:justify-start"
+        data-page-enter="actions"
+      >
+        {highlights.map((item) => (
+          <li class="inline-flex items-center gap-2">
+            <span class="grid size-5 place-items-center rounded-full bg-brand-100 text-brand-700">
+              <Icon name="check" class="size-3" />
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div data-page-enter="copy">
+      <slot name="visual" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Floating UI fragments over the hero photo bob gently, out of phase. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lavoro-hero :global([data-float]) {
+      animation: lavoro-float 6s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+  }
+
+  @keyframes lavoro-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.5rem);
+    }
+  }
+</style>
